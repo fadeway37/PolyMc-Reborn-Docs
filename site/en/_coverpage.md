@@ -1,9 +1,9 @@
-![PMR Docs](/assets/images/pmr-docs.svg)
+![PolyMc Reborn documentation](/assets/images/pmr-docs.svg)
 
-# PolyMc Reborn Docs
+# PolyMc Reborn
 
-Complete bilingual documentation for server operators, players, and extension developers
+Run supported server-side Fabric content for players who do not install the same content mods.
 
-[Get started](/en/getting-started/overview.md)
-[Requirements and installation](/en/getting-started/requirements-and-installation.md)
+[Ten-minute quick start](/en/getting-started/quick-start.md)
+[Install from scratch](/en/getting-started/install-from-scratch.md)
 [简体中文](/zh-cn/README.md)

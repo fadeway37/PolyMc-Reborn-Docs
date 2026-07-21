@@ -1,27 +1,30 @@
-# PolyMc Reborn Docs
+# PolyMc Reborn documentation
 
-This repository contains the complete Simplified Chinese and English documentation for [PolyMc Reborn](https://github.com/fadeway37/PolyMc-Reborn). The site covers installation, server administration, troubleshooting, extension development, reference material, and project policy. It is an independent Docsify site deployed through Cloudflare Pages.
+This repository is the source for the official Simplified Chinese and English documentation for [PolyMc Reborn](https://github.com/fadeway37/PolyMc-Reborn). The published site is intended for people setting up their first Fabric server, experienced server administrators, and developers writing compatibility extensions.
 
-- Production site: <https://polymc-reborn-docs.pages.dev>
-- Chinese entry: <https://polymc-reborn-docs.pages.dev/#/zh-cn/>
-- English entry: <https://polymc-reborn-docs.pages.dev/#/en/>
+- [简体中文文档](https://polymc-reborn-docs.pages.dev/#/zh-cn/)
+- [English documentation](https://polymc-reborn-docs.pages.dev/#/en/)
+- [Product repository](https://github.com/fadeway37/PolyMc-Reborn)
 
-## Local preview
+## Preview locally
 
-Python 3 is the only local requirement:
-
-```text
-python scripts/serve.py
-```
-
-Open `http://127.0.0.1:3000`. The server exposes only `site/` and binds only to loopback by default. Validate the bilingual page set and internal links with:
+Python 3 is the only preview dependency:
 
 ```text
 python scripts/check_docs.py
+python scripts/serve.py
 ```
+
+Open `http://127.0.0.1:3000`. To start the server, request the key pages, and shut it down automatically, run:
+
+```text
+python scripts/serve.py --check
+```
+
+The preview exposes only `site/` and listens on loopback by default.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [TERMINOLOGY.md](TERMINOLOGY.md), and [MAINTAINING.md](MAINTAINING.md). Update both language versions and `content-manifest.json` in the same pull request. Product behavior must be sourced from the current [PolyMc Reborn repository](https://github.com/fadeway37/PolyMc-Reborn), with current code and schemas taking priority over older prose.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [TERMINOLOGY.md](TERMINOLOGY.md), and [MAINTAINING.md](MAINTAINING.md) before editing. A content change normally updates both languages and both copies of `content-manifest.json` in the same pull request.
 
-Documentation is licensed under `LGPL-3.0-or-later`.
+Product facts come from the current [PolyMc Reborn source](https://github.com/fadeway37/PolyMc-Reborn). Source code and schemas take priority over older prose. Documentation is licensed under `LGPL-3.0-or-later`.
