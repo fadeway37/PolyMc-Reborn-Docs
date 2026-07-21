@@ -1,28 +1,31 @@
-# PolyMc Reborn 文档
+# PolyMc Reborn
 
-> Language: [English](/en/README.md)
+> **适合：** 新手服主、服务器管理员
 
-PolyMc Reborn 是面向 Minecraft `26.1.2` Fabric 服务端的保守兼容层。真实的模组物品、方块、实体、菜单与游戏逻辑始终由服务端权威对象处理；Polymer 只为原版式客户端提供经过边界检查的载体、投影和序列化视图。
+PolyMc Reborn 让 Fabric 服务器继续保存真实的模组物品和玩法，同时把受支持的内容显示成普通 Minecraft 客户端能理解的形式。玩家通过这条兼容路径连接时，不必安装 PolyMc Reborn，也不必安装服务器上的内容模组。服务器会为物品、方块、菜单或实体选择安全的原版外观，并可发送资源包补充名称和模型。
 
-## 适用场景
+Fabric 是服务器加载模组的工具。Polymer 是把服务端内容转换成客户端可见形式的服务端工具包。PolyMc Reborn 在 Polymer 之上增加兼容规划、持久映射、诊断报告和恢复能力；真实对象和游戏逻辑始终由服务器决定。
 
-它适合希望让未安装服务端内容模组的客户端加入，同时愿意逐项核对兼容报告、接受降级表现并测试固定模组集合的管理员。客户端不需要安装 PolyMc Reborn、Polymer、Fabric Loader 或服务端内容模组；部分视觉效果需要接受服务端资源包。
+## 它适合你的服务器吗？
 
-它不保证所有模组可用，也不会猜测任意 GUI、实体、复杂方块或客户端渲染器。Quilt、NeoForge、Geyser/Bedrock、强制伴生客户端、通用数据包改写均不在当前范围。`packet_fallback_enabled` 不会启用通用转换，`creative_reverse_mapping_enabled` 设为 `true` 会安全关闭并阻止启动。
+如果你使用完全匹配的 Minecraft 和 Fabric 版本，并准备逐项验证要加入的服务端内容，可以考虑使用。它能处理不少普通物品和安全方块状态，会优先保留模组自带的 Polymer 支持，也允许开发者为特殊内容编写明确的 Adapter。
 
-## 当前平台
+它不保证任意 Fabric 模组都能工作。客户端专用渲染器无法自动复制，复杂方块、交互界面和实体通常需要专门支持。遇到无法安全处理的内容时，系统会拒绝或采用保守外观，不会凭空猜测。准备公开开服前，请先看[已知限制](reference/known-limitations.md)。
 
-当前候选版本是 `0.4.0-rc.2+26.1.2`，精确目标为 Minecraft `26.1.2`、Java `25`、Fabric Loader `0.19.3`、Fabric API `0.155.2+26.1.2`、Polymer `0.16.5+26.1.2`。它是预发布软件；GitHub 尚无已发布稳定 Release，下载前必须检查 [Releases](https://github.com/fadeway37/PolyMc-Reborn/releases) 的实际状态。
+## 从哪里开始
 
-## 入口
+- 已经有 Fabric 服务端：走一遍[十分钟快速开始](getting-started/quick-start.md)。
+- 第一次搭服务器：从[从零安装](getting-started/install-from-scratch.md)开始。
+- 想做一次完整实测：使用[Farmer’s Delight 实战教程](getting-started/farmers-delight-tutorial.md)。
+- 遇到故障：从[排障决策树](troubleshooting/start-here.md)开始。
+- 准备开发扩展：先看[开发环境](development/setup.md)。
 
-- [环境要求与安装](/zh-cn/getting-started/requirements-and-installation.md)
-- [首次启动](/zh-cn/getting-started/first-start.md)
-- [客户端与资源包](/zh-cn/getting-started/client-and-resource-pack.md)
-- [疑难解答决策树](/zh-cn/troubleshooting/start-here.md)
-- [扩展开发环境与架构](/zh-cn/development/setup-and-architecture.md)
-- [版本与支持矩阵](/zh-cn/reference/version-and-support-matrix.md)
+## 下载状态
 
-> **重要安全边界：** 原生 Polymer 行为默认优先；映射损坏不会触发空白重建；未知客户端永远按 `VANILLA` 处理；兼容档案不能执行脚本或下载代码；不安全内容会降级、隔离或标记为 `UNSUPPORTED`/`ERROR`，而不是伪装成成功。
+正式下载入口是 [PolyMc Reborn Releases 页面](https://github.com/fadeway37/PolyMc-Reborn/releases)。当前产品版本为 `0.4.0-rc.2+26.1.2`，但对应 GitHub Release 仍是草稿。草稿不会作为普通公开下载显示，因此目前没有可供一般用户直接安装的公开稳定版或候选版 JAR。不要从随机转载站获取同名文件。[版本要求](reference/requirements-and-versions.md)记录了准确的软件组合；公开 Release 可用后也会在那里更新。
 
-产品源码位于 [fadeway37/PolyMc-Reborn](https://github.com/fadeway37/PolyMc-Reborn)。PolyMc Reborn 最初源自 TheEpicBlock/PolyMc，现独立维护，不代表原作者认可或参与。项目和本文档使用 `LGPL-3.0-or-later`；详见[历史、安全与许可证](/zh-cn/project/history-security-and-license.md)。
+## 项目关系
+
+PolyMc Reborn 最初 Fork 自 TheEpicBlock/PolyMc，目前由独立团队维护；这不表示原作者认可或参与本项目。Polymer 是本项目使用的独立上游后端。PolyMc-Extra 也是不同的项目，而且会与本模组冲突。
+
+源码和问题跟踪位于[产品仓库](https://github.com/fadeway37/PolyMc-Reborn)。项目沿革、署名与许可见[项目信息](project/about-history-license.md)。
