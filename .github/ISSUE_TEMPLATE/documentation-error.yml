@@ -1,0 +1,42 @@
+name: Documentation error / 文档错误
+description: Report inaccurate or unsafe documentation / 报告不准确或不安全的文档
+title: "[Docs error] "
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL / 页面 URL
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / 语言
+      options: [简体中文, English, Both / 两者]
+    validations:
+      required: true
+  - type: textarea
+    id: incorrect
+    attributes:
+      label: Incorrect content / 错误内容
+      description: Quote only the relevant passage / 仅引用相关段落
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested correction / 建议内容
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PolyMc Reborn version / 对应版本
+      placeholder: 0.4.0-rc.2+26.1.2
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Product source or release link / 产品仓库或 Release 链接

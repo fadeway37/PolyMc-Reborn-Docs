@@ -1,0 +1,36 @@
+name: Documentation request / 文档请求
+description: Request missing or clearer documentation / 请求补充或改进文档
+title: "[Docs request] "
+labels: [documentation]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic or page URL / 主题或页面 URL
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / 语言
+      options: [Both / 两者, 简体中文, English]
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What should be documented? / 需要说明什么？
+      description: Describe the task, symptom, or decision the page should support / 描述希望文档支持的任务、症状或决策
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PolyMc Reborn version / 对应版本
+      placeholder: 0.4.0-rc.2+26.1.2
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Product source or release link / 产品仓库或 Release 链接
