@@ -1,33 +1,48 @@
-# GUI and Entity Adapters
+# GUI and entity adapters
 
-> Language: [简体中文](/zh-cn/development/gui-and-entity-adapters.md)
+> **For:** adapter authors
 
-GUI and entity APIs are `@Experimental`, explicitly registered, and narrowly safe. Never infer them from a registry type.
+A custom GUI or entity carries behavior that cannot be inferred from its registry type. An adapter must state both the client form and the interactions that remain valid. Visual similarity alone is insufficient.
 
-## GUI
+## GUI projection
 
-`GuiProjectionAdapter` implements `Identifier id()`, `MenuType<?> serverMenuType()`, and `GuiProjection project(AbstractContainerMenu sourceMenu, ServerPlayer player)`. Register in the entrypoint:
-
-```java
-@Override
-public void registerGuiProjections(GuiProjectionRegistry registry) {
-    registry.register(new ExampleGuiAdapter());
-}
-```
-
-`GuiProjection` must retain the real authoritative `Container`. Standard containers use 1–6 rows, a complete bijective `GuiSlotMapping`, and explicit `GuiInteractionPolicy`; `GuiProjection.furnace` requires three real slots and at least four `ContainerData` properties. Client prediction is never copied into authoritative inventory; illegal slot/button values cause resync. Paging, custom buttons, dynamic layouts, arbitrary Slots, and creative clone are unsupported.
-
-## Entity
-
-`EntityProjectionAdapter<T>` supplies namespaced `id()`, real `targetType()`, registered vanilla `surrogateType()`, bounded distance, finite offset, and explicit interaction. Register it:
+`GuiProjectionAdapter` targets one registered server `MenuType`. Its `project` method receives the real `AbstractContainerMenu` and player, then returns a bounded vanilla projection. The supplied `Container` must be the actual authoritative container, never a copied inventory.
 
 ```java
-@Override
-public void registerEntityProjections(EntityProjectionRegistry registry) {
-    registry.register(new ExampleEntityAdapter());
-}
+registry.register(new GuiProjectionAdapter() {
+    public Identifier id() {
+        return Identifier.fromNamespaceAndPath("examplemod", "storage_gui");
+    }
+
+    public MenuType<?> serverMenuType() {
+        return EXAMPLE_MENU_TYPE;
+    }
+
+    public GuiProjection project(AbstractContainerMenu menu, ServerPlayer player) {
+        ExampleMenu source = (ExampleMenu) menu;
+        return new GuiProjection(source.container(), 1,
+                GuiSlotMapping.identity(9),
+                GuiInteractionPolicy.safeStandard());
+    }
+});
 ```
 
-The surrogate is presentation only; the real entity owns position, lifetime, health, AI, damage, and persistence. Use/attack needs current generation, same level, active tracking, finite hit data, and Adapter distance within 0–16. One explicit vanilla passenger and bounded vanilla equipment are available. Automatic choice, leashes, arbitrary metadata/animations, and dimension specialization are unsupported.
+Use `readOnly()` when observation is all you can prove. `safeStandard()` permits ordinary chest-like actions but deliberately excludes creative clone. Test pickup, shift-click, drag, hotbar/offhand swap, throw, pickup-all, close, disconnect, permission rejection, and simultaneous viewers. Never accept a client result without revalidating the real menu transaction.
 
-Test GUI pickup/quick move/drag/hotbar/offhand/throw/pickup-all, rejection of clone/malformed/replay, close/disconnect cleanup, and inventory conservation. Test entity spawn/move/name/glow, accepted/rejected interactions, distance, Adapter exceptions, unload/replacement/stop/reconnect cleanup, and capacity. Late, duplicate, unregistered, or non-vanilla registration must fail.
+## Entity projection
+
+An `EntityProjectionAdapter` connects a real registered entity type to a vanilla surrogate. Interactions deny all by default:
+
+```java
+registry.register(EntityProjectionAdapter.of(
+        "examplemod:example_entity",
+        EXAMPLE_ENTITY_TYPE,
+        EntityType.ARMOR_STAND,
+        EntityProjectionInteraction.denyAll()));
+```
+
+Register through `registerEntityProjections`. The backend still checks session, tracking, dimension, liveness, and distance. If you allow use or attack, implement the explicit interaction and invoke behavior on the real target only after those guards. Keep `maxInteractionDistance` conservative.
+
+Test spawn, tracking range, movement, metadata changes, dimension/reconnect, removal, damage, use, attack, passengers, and equipment you actually declare. A surrogate that remains after the real entity is removed is a failure.
+
+Both projection APIs are explicit and currently experimental. Do not automatically classify unknown menus or entities. Unsupported is safer than an exploitable inventory or interaction.
