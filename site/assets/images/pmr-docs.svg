@@ -1,0 +1,9 @@
+<!-- Original PMR Docs geometric wordmark created for this documentation repository. It uses no PolyMc, Mojang, or Minecraft artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+  <title id="title">PMR Docs</title>
+  <desc id="desc">A blue geometric PMR monogram beside the words PMR Docs.</desc>
+  <rect width="120" height="120" rx="24" fill="#3468d4"/>
+  <path d="M24 88V32h24c20 0 30 9 30 25 0 15-10 24-30 24h-8v7H24zm16-22h9c9 0 13-3 13-10s-4-10-13-10h-9v20z" fill="#fff"/>
+  <path d="M77 88V32h19l12 23 12-23h19v56h-16V56l-15 27-15-27v32H77z" fill="#dce8ff" transform="translate(-7)"/>
+  <text x="150" y="76" font-family="system-ui, sans-serif" font-size="48" font-weight="700" fill="#3468d4">PMR Docs</text>
+</svg>

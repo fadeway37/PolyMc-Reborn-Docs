@@ -1,0 +1,8 @@
+- [Home](/en/README.md)
+- [Installation](/en/getting-started/requirements-and-installation.md)
+- [Troubleshooting](/en/troubleshooting/start-here.md)
+- [Development](/en/development/setup-and-architecture.md)
+- [简体中文](/zh-cn/README.md)
+- [Product Repository](https://github.com/fadeway37/PolyMc-Reborn)
+- [Releases](https://github.com/fadeway37/PolyMc-Reborn/releases)
+- [Issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)

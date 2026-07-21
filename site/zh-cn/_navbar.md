@@ -1,0 +1,8 @@
+- [首页](/zh-cn/README.md)
+- [安装](/zh-cn/getting-started/requirements-and-installation.md)
+- [疑难解答](/zh-cn/troubleshooting/start-here.md)
+- [开发](/zh-cn/development/setup-and-architecture.md)
+- [English](/en/README.md)
+- [产品仓库](https://github.com/fadeway37/PolyMc-Reborn)
+- [Releases](https://github.com/fadeway37/PolyMc-Reborn/releases)
+- [Issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
