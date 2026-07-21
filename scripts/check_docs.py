@@ -174,6 +174,9 @@ def main() -> int:
             fail("language switcher is not backed by paired manifest paths")
 
         index = read(SITE / "index.html")
+        site_script = read(SITE / "assets/js/site.js")
+        if "relativePath: true" not in site_script:
+            fail("Docsify relative link routing is not enabled")
         required_versions = ("docsify-5.0.0-rc.4", "docsify-copy-code-3.0.2", "prismjs-1.30.0")
         if any(version not in index for version in required_versions):
             fail("index.html does not pin every runtime dependency")

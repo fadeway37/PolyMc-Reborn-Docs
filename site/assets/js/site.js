@@ -37,6 +37,7 @@
       loadNavbar: true,
       coverpage: true,
       auto2top: true,
+      relativePath: true,
       maxLevel: 3,
       subMaxLevel: 2,
       notFoundPage: '/_404.md',
