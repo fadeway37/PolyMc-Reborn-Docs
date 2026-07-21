@@ -15,7 +15,7 @@
 | Polymer | `0.16.5+26.1.2`（bundled JAR） |
 | PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
 
-!> RC2 是草稿版本。确保你的 JAR 来自可信的项目构建产物，不是转载站。
+!> RC2 是已公开的预发布版本，尚不是稳定版。请从 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)获取确切的安装 JAR，不要使用转载站文件。
 
 **动手前先备份：** 停止服务器，复制整个服务器目录。至少备份世界、`mods/` 和 `config/`。备份放在这次不会改动的位置。
 

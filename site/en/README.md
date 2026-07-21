@@ -41,7 +41,7 @@ Read [known limitations](reference/known-limitations.md) before planning a publi
 | Polymer | `0.16.5+26.1.2` |
 | PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
 
-!> **Download note:** RC2 is currently a draft release — there's no public download yet. When one becomes available, you'll get it from the [GitHub Releases page](https://github.com/fadeway37/PolyMc-Reborn/releases). Don't grab similarly-named files from mirror sites.
+!> **Download note:** RC2 is publicly available as a prerelease, not a stable release. Download only `polymc-reborn-0.4.0-rc.2+26.1.2.jar` from the [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2). Don't grab similarly named files from mirror sites.
 
 ## Project background
 

@@ -41,7 +41,7 @@ PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和�
 | Polymer | `0.16.5+26.1.2` |
 | PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
 
-!> **下载说明：** RC2 目前是草稿版本——还没有公开下载。等正式发布后，从 [GitHub Releases 页面](https://github.com/fadeway37/PolyMc-Reborn/releases) 获取。别去镜像转载站下载同名文件。
+!> **下载说明：** RC2 已作为预发布版本公开，尚不是稳定版。只从 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)下载 `polymc-reborn-0.4.0-rc.2+26.1.2.jar`。别去镜像转载站下载同名文件。
 
 ## 项目背景
 

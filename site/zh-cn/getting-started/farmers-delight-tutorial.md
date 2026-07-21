@@ -26,7 +26,7 @@
 
 ## 第一步：下载模组
 
-PolyMc Reborn 从 [GitHub Releases](https://github.com/fadeway37/PolyMc-Reborn/releases) 获取。RC2 目前是草稿——如果你没有可信渠道获取产物，就在这里停住。
+从公开的 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)下载 `polymc-reborn-0.4.0-rc.2+26.1.2.jar`。RC2 是预发布版本，尚不是稳定版；不要用镜像站上的同名文件替代。
 
 Farmer's Delight Refabricated 从 [Modrinth 页面](https://modrinth.com/mod/farmers-delight-refabricated)下载。选 Fabric 文件，Minecraft `26.1.2`，版本 `26.1-3.6.7+refabricated`。验证过的文件名为：
 

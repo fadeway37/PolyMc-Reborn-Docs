@@ -24,7 +24,7 @@ PolyMc Reborn translates presentation — not arbitrary client code. These bound
 
 **Mappings have finite capacity.** Carriers and block states aren't unlimited. Don't delete the Mapping Store to "free up space" — that's not how it works.
 
-**RC2 is a draft.** No public stable download exists yet.
+**RC2 remains prerelease software.** It is publicly downloadable, but it is not a stable release. Back up your server and validate your exact mod set before production use.
 
 **Runtime version text is inconsistent.** The log prints `0.4.0-rc.1` while build metadata says `0.4.0-rc.2`. This is cosmetic — verify your artifact from its source.
 

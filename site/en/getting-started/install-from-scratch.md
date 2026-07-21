@@ -7,7 +7,7 @@ Building your first server? This guide takes you from zero to a running PolyMc R
 - **Java 25** (64-bit). Run `java -version` to check. If it says anything else, fix that first.
 - The [Fabric installer](https://fabricmc.net/use/server/) — choose the server option.
 - **Fabric API** `0.155.2+26.1.2` and **Polymer** `0.16.5+26.1.2` — grab these from their official Modrinth pages.
-- **PolyMc Reborn** `0.4.0-rc.2+26.1.2` — from the [GitHub Releases page](https://github.com/fadeway37/PolyMc-Reborn/releases), when available.
+- **PolyMc Reborn** `0.4.0-rc.2+26.1.2` — download `polymc-reborn-0.4.0-rc.2+26.1.2.jar` from the public [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2). RC2 is a prerelease, not a stable release.
 - A clean Minecraft `26.1.2` client for testing connections.
 
 ## Step 1: Create the server directory

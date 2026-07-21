@@ -6,7 +6,7 @@ No. It can represent many ordinary items and safe block states, and it protects 
 
 ## Can I just download and install it right now?
 
-Not yet. The current version (RC2) is a draft release on GitHub — there's no public download. When one becomes available, it'll be on the [GitHub Releases page](https://github.com/fadeway37/PolyMc-Reborn/releases). Don't grab similarly-named files from mirror sites.
+Yes, with prerelease caution. RC2 is publicly available from the [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2), but it is not a stable release. Download only `polymc-reborn-0.4.0-rc.2+26.1.2.jar`, back up your server, and test your exact mod set before production use. Don't grab similarly named files from mirror sites.
 
 ## Do my players need to install anything?
 

@@ -6,7 +6,7 @@
 
 ## 我现在就能下载安装吗？
 
-还不行。目前的版本（RC2）在 GitHub 上是草稿——没有公开下载。等可用时会在 [GitHub Releases 页面](https://github.com/fadeway37/PolyMc-Reborn/releases)公布。别去镜像转载站找同名文件。
+可以，但要按预发布软件对待。RC2 已在 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)公开，但它还不是稳定版。只下载 `polymc-reborn-0.4.0-rc.2+26.1.2.jar`，先备份服务器，并在用于生产服前测试你的确切模组组合。别去镜像转载站找同名文件。
 
 ## 我的玩家需要安装什么吗？
 

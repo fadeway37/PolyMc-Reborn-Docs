@@ -26,7 +26,7 @@ You'll also need a clean Minecraft `26.1.2` test client — **no** Farmer's Deli
 
 ## Step 1: Download the mods
 
-Get PolyMc Reborn from the [GitHub Releases page](https://github.com/fadeway37/PolyMc-Reborn/releases). RC2 is currently a draft — stop here if you don't have trusted access to the artifact.
+Download `polymc-reborn-0.4.0-rc.2+26.1.2.jar` from the public [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2). RC2 is a prerelease, not a stable release; do not substitute a similarly named file from a mirror.
 
 Get Farmer's Delight Refabricated from [its Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated). Select the Fabric file for Minecraft `26.1.2`, version `26.1-3.6.7+refabricated`. The verified filename is:
 

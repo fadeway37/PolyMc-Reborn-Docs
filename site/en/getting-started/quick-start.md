@@ -15,7 +15,7 @@ You need these exact versions — "or newer" doesn't count:
 | Polymer | `0.16.5+26.1.2` (bundled JAR) |
 | PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
 
-!> RC2 is a draft release. Make sure your JAR came from a trusted project source, not a repost site.
+!> RC2 is a public prerelease, not a stable release. Get the exact installable JAR from the [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2), not a repost site.
 
 **Before you touch anything:** stop the server and back up the whole server directory. At minimum, copy the world, `mods/`, and `config/`. Keep the backup outside the directory you'll be editing.
 

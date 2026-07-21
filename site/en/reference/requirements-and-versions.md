@@ -9,13 +9,13 @@ This is the single source of truth for version requirements. Every value is exac
 | Fabric Loader | `0.19.3` | [Fabric installer](https://fabricmc.net/use/server/) |
 | Fabric API | `0.155.2+26.1.2` | [Modrinth](https://modrinth.com/mod/fabric-api/version/uLkEd5dr) |
 | Polymer | `0.16.5+26.1.2` (bundled) | [Modrinth](https://modrinth.com/mod/polymer/version/tqJUyql2) |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` | [GitHub Releases](https://github.com/fadeway37/PolyMc-Reborn/releases) |
+| PolyMc Reborn | `0.4.0-rc.2+26.1.2` | [RC2 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2) |
 
 PolyMc Reborn requires these specific Polymer modules at `0.16.5`: `polymer-core`, `polymer-blocks`, `polymer-resource-pack`, `polymer-virtual-entity`, and `polymer-registry-sync-manipulator`. The bundled Polymer JAR includes all of them.
 
 ## Release status
 
-RC2 is a **release candidate, not stable**. At the time we verified this page, the GitHub Release was still a draft — meaning there's no public download link. Don't substitute a mirror.
+RC2 is a **public release candidate, not stable**. The release has one installable asset: `polymc-reborn-0.4.0-rc.2+26.1.2.jar`. Its SHA-256 digest is `958a072f3851921c4a7dc9a77389c553d5e3786ec4ace6db7ef37f30716a7bef`. Download it from the linked release page; don't substitute a mirror.
 
 ?> **Known text bug:** The runtime's `about` command and startup log print `0.4.0-rc.1` even when your build metadata says `0.4.0-rc.2`. This is a cosmetic issue in the product — verify your artifact from its trusted source, not from the log output.
 

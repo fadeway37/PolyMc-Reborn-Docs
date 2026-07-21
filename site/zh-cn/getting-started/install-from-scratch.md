@@ -7,7 +7,7 @@
 - **Java 25**（64 位）。先跑 `java -version` 确认。如果不是 25，先搞定这个。
 - [Fabric 安装器](https://fabricmc.net/use/server/)——选服务端选项。
 - **Fabric API** `0.155.2+26.1.2` 和 **Polymer** `0.16.5+26.1.2`——从各自 Modrinth 页面下载。
-- **PolyMc Reborn** `0.4.0-rc.2+26.1.2`——从 [GitHub Releases](https://github.com/fadeway37/PolyMc-Reborn/releases) 获取（等发布后）。
+- **PolyMc Reborn** `0.4.0-rc.2+26.1.2`——从公开的 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)下载 `polymc-reborn-0.4.0-rc.2+26.1.2.jar`。RC2 是预发布版本，尚不是稳定版。
 - 一个干净的 Minecraft `26.1.2` 客户端，用来测试连接。
 
 ## 第一步：创建服务器目录
