@@ -1,27 +1,36 @@
 # Support and security
 
-> **For:** server administrators
+When something goes wrong, a support bundle collects the sanitized diagnostics another person needs to investigate — without handing over your world, logs, or private data. The command creates a local ZIP; it never uploads anything.
 
-A support bundle gathers the small set of sanitized diagnostics usually needed to investigate PolyMc Reborn. It is created locally; the command does not upload it.
+## Generate a bundle
 
-Generate it with:
-
-```text
+```
 /pmcr support bundle
 ```
 
-Use `/pmcr support bundle status` to inspect bundle work. The archive is written as `config/polymc-reborn/support/polymc-reborn-support.zip`.
+The archive lands at `config/polymc-reborn/support/polymc-reborn-support.zip`. To inspect the last bundle:
 
-## What it contains
+```
+/pmcr support bundle status
+```
 
-The service collects sanitized configuration, diagnostic policy and reports, a runtime summary, and a redaction manifest describing the filtering. It is designed to exclude worlds, player identifiers, network addresses, credentials, keys, mod JARs, the process environment, and raw logs.
+## What's inside
 
-Exclusion is a safety layer, not permission to upload without looking. Open the ZIP, read every file, remove anything inappropriate for the destination, and share only with the people investigating the issue. If a helper asks for a world, token, private key, or full unredacted environment as the first step, stop.
+The bundle includes sanitized configuration, diagnostic reports, a runtime summary, and a manifest describing what was redacted. It's designed to **exclude**:
 
-## Bug or vulnerability?
+- Worlds and player data
+- Player identifiers and IP addresses
+- Credentials, keys, and tokens
+- Mod JARs
+- Raw logs
+- Process environment variables
 
-For ordinary behavior problems, follow [ask for help](../troubleshooting/ask-for-help) and use the public issue tracker after redaction. Include exact versions, a minimal reproduction, the relevant registry ID, report, and what happened instead of what was expected.
+!> Exclusion is a safety layer, not permission to share without looking. Open the ZIP, read every file, and remove anything you're not comfortable sharing. If someone asks for your world, tokens, private keys, or full unredacted environment as step one — stop. That's not a legitimate support request.
 
-A security weakness is different: it may allow unauthorized access, data exposure, privilege bypass, or a harmful input. Report it privately through the product repository's [security advisory form](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new). Do not publish a working exploit or secret in a documentation issue.
+## Is it a bug or a security issue?
 
-The support bundle is not a world backup and cannot restore a server. Keep operational backups separately and use [mappings and recovery](mappings-and-recovery.md) for rollback.
+**For ordinary problems:** follow [ask for help](../troubleshooting/ask-for-help). Include exact versions, a minimal reproduction, the registry ID in question, your report, and what happened vs. what you expected.
+
+**For security issues** (unauthorized access, data exposure, privilege bypass, harmful inputs): report privately through the product repository's [security advisory form](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new). Don't post exploits or secrets in a public issue.
+
+?> The support bundle is not a world backup. Keep operational backups separately. For rollback use [mappings and recovery](mappings-and-recovery.md).

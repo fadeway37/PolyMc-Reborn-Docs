@@ -1,12 +1,10 @@
 # Common configuration and commands
 
-> **For:** server administrators
+The main config file is `config/polymc-reborn/config.json`. PolyMc Reborn validates it strictly — a typo or unknown field throws an error, not a silent ignore. Edit while the server is stopped, validate, and restart.
 
-The main file is `config/polymc-reborn/config.json`. PolyMc Reborn validates it strictly: a misspelled or unknown field is an error rather than a silently ignored setting. Edit while the server is stopped, validate, and restart.
+## Safe defaults
 
-## A safe starting point
-
-These defaults keep risky features closed:
+Here's what you get out of the box:
 
 ```json
 {
@@ -22,24 +20,52 @@ These defaults keep risky features closed:
 }
 ```
 
-`safe_mode` favors refusal or quarantine over an unsafe guess. `persistent_mappings` preserves stable assignments. `log_decision_chains` keeps explanations available.
+What each does:
 
-Do not enable `creative_reverse_mapping_enabled`; current startup validation rejects it. `packet_fallback_enabled` remains a warning-only no-op rather than a general packet transformer. `override_native_polymer` is a dangerous global gate and does nothing safely by itself; native behavior remains protected unless a narrow rule also authorizes replacement.
+- **`safe_mode=true`** — refuses or quarantines instead of guessing. Leave this on.
+- **`persistent_mappings=true`** — remembers assignments across restarts. Leave this on.
+- **`log_decision_chains=true`** — keeps explanations for reports and logs. Useful for debugging.
 
-## Commands used in normal operation
+!> **Three settings you should NOT touch:**
+- `creative_reverse_mapping_enabled=true` — startup validation rejects this. It's unfinished.
+- `packet_fallback_enabled=true` — warns but doesn't actually do anything. Not a real feature.
+- `override_native_polymer=true` — a dangerous global gate. Even if enabled, you also need a narrow rule to actually override anything.
 
-`/pmcr about` is available without administrator permission. Other management commands require game-master/operator permission.
+## Commands you'll use regularly
 
-- `/pmcr config validate` — validate current configuration; no state change.
-- `/pmcr scan` — inspect registered content and summarize the plan.
-- `/pmcr report [json|markdown]` — write compatibility reports.
-- `/pmcr why <registry-id>` — explain one mapping.
-- `/pmcr pack build` — request a resource-pack build.
-- `/pmcr mapping status`, `validate`, `diff`, and `dry-run` — inspect mapping state.
-- `/pmcr mapping backup` and `rollback <backup-id>` — recovery operations.
-- `/pmcr support bundle` — create a local sanitized archive.
-- `/pmcr stats` and `/pmcr client-profile <player>` — inspect runtime state.
+The root command is `/pmcr` (aliases: `/polymcreborn`, and `/polymc` if that name is free — but scripts should use `/pmcr`).
 
-The root alias is normally `/polymcreborn` or `/pmcr`. `/polymc` is registered only when that name is free, so scripts should use `/pmcr`.
+### Inspection (safe, read-only)
 
-Any setting that changes startup planning, resources, profiles, mappings, or safety policy needs a restart. Commands never mutate a frozen plan. Use the [configuration reference](../reference/configuration.md) and [command reference](../reference/commands.md) for every field and subcommand.
+| Command | What it does |
+|---|---|
+| `/pmcr about` | Shows version and backend summary. Anyone can run this. |
+| `/pmcr scan` | Inspects registered content and summarizes the plan. |
+| `/pmcr config validate` | Validates your config file. No changes made. |
+| `/pmcr diagnostics status` | Summarizes diagnostic policy and records. |
+| `/pmcr report` | Writes compatibility reports. |
+| `/pmcr why <registry-id>` | Explains how one piece of content is mapped. |
+| `/pmcr stats` | Shows mapping, cache, GUI, and entity counters. |
+| `/pmcr client-profile <player>` | Shows established client capabilities. |
+
+### Mapping management
+
+| Command | What it does |
+|---|---|
+| `/pmcr mapping status` | Store validity, hash, backup count. |
+| `/pmcr mapping validate` | Strict validation of `mappings-v1.json`. |
+| `/pmcr mapping diff` | What the plan changed since last time. |
+| `/pmcr mapping dry-run` | Evaluates proposed changes without committing. |
+| `/pmcr mapping backup` | Writes a validated backup, returns an ID. |
+| `/pmcr mapping rollback <backup-id>` | Stages a rollback for next restart. |
+
+### Other operations
+
+| Command | What it does |
+|---|---|
+| `/pmcr pack build` | Rebuilds the resource pack. |
+| `/pmcr support bundle` | Creates a sanitized support archive. |
+
+?> Any setting that affects startup planning, profiles, mappings, or safety needs a restart. Commands never change a frozen plan.
+
+For every field, subcommand, and edge case, see the [configuration reference](../reference/configuration.md) and [command reference](../reference/commands.md).

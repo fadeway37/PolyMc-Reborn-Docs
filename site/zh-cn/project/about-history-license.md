@@ -1,15 +1,26 @@
-# 项目、历史与许可
+# 项目、沿革与许可
 
-> **适合：** 服务器管理员、项目贡献者
+PolyMc Reborn 最初 Fork 自 [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc)，现在针对更新的 Minecraft 世代和架构独立维护。这个名字记录了那段历史——不表示原作者认可或参与本项目。
 
-PolyMc Reborn 最初 Fork 自 [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc)，目前针对不同的 Minecraft 世代和架构独立维护。项目名记录了这段历史，但不表示原作者认可、维护或参与这个 Fork。
+## 我们保留了什么
 
-项目延续的目标是：让未安装同款内容模组的客户端也能使用经过选择的服务端模组内容。当前设计让真实 Registry 对象保持权威，通过受控 Polymer Overlay、不可变规划、持久映射、明确 Projection 和安全关闭诊断实现；它不是把旧运行时完整复制回来。
+核心目标相同：让挑选过的服务端模组内容能被不装这些模组的玩家使用。当前设计保留真实注册物品的权威性，使用受控的 Polymer overlay，并增加了不可变计划、持久映射、显式投影和 fail-closed 诊断。
 
-[Polymer](https://github.com/Patbox/polymer) 是独立上游项目，提供客户端显示后端。PolyMc Reborn 增加策略、兼容规划、报告和迁移，同时保护原生 Polymer 行为。
+## 与其他项目的关系
 
-PolyMc-Extra 是另一个项目，源码没有复制到这里，产品元数据也明确声明不兼容。不要与 PolyMc Reborn 同时安装。
+**[Polymer](https://github.com/Patbox/polymer)** 是独立的上游项目，提供客户端展示后端。PolyMc Reborn 在其上增加了策略、兼容规划、报告和迁移——同时保护原生 Polymer 行为。
 
-PolyMc Reborn 和本文档使用 `LGPL-3.0-or-later`。适配的上游文件保留原有版权与许可证头。产品仓库中的 `LICENSE`、`NOTICE.md` 和 `THIRD_PARTY_NOTICES.md` 是权威法律文本与署名。没有确认兼容许可时，不会复用原项目美术。
+**PolyMc-Extra** 是不同的项目。未复制其源码，且产品元数据声明不兼容。别和 PolyMc Reborn 一起装。
 
-当前源码、Release、声明和贡献历史见[产品仓库](https://github.com/fadeway37/PolyMc-Reborn)。
+## 许可证
+
+PolyMc Reborn 和本文档均使用 `LGPL-3.0-or-later`。适配的上游文件保留其原有版权和许可声明。
+
+产品仓库中的权威法律文本：
+- `LICENSE`
+- `NOTICE.md`
+- `THIRD_PARTY_NOTICES.md`
+
+原项目的图片素材未经确认兼容许可不会重用。
+
+源码、发布和贡献历史在[产品仓库](https://github.com/fadeway37/PolyMc-Reborn)。

@@ -1,29 +1,33 @@
 # 配置参考
 
-> **适合：** 服务器管理员
+配置文件是 `config/polymc-reborn/config.json`。Schema 版本 1 要求填写所有字段。未知键、注释、错误类型、超出取值范围的值都会报错——不是默默忽略。
 
-严格 JSON 文件是 `config/polymc-reborn/config.json`。Schema 版本 1 要求所有字段；未知字段、注释、错误类型和越界值都会报错。停服编辑，执行 `/pmcr config validate`，再重启。
+停服，编辑，运行 `/pmcr config validate`，重启。
 
-| 键 | 类型 | 默认值 | 含义 |
+## 全部字段
+
+| 键 | 类型 | 默认值 | 控制什么 |
 |---|---|---|---|
-| `schema_version` | 整数 `1` | `1` | 配置 Schema。 |
-| `enabled` | 布尔 | `true` | 启用规划和服务。 |
-| `generate_resource_pack` | 布尔 | `true` | 构建客户端显示资源。 |
-| `resource_pack_policy` | `REQUIRED`、`OPTIONAL`、`DISABLED` | `REQUIRED` | 客户端是否必须接受资源包。 |
-| `persistent_mappings` | 布尔 | `true` | 跨重启复用分配。 |
-| `safe_mode` | 布尔 | `true` | 拒绝或隔离，不猜测。 |
-| `log_decision_chains` | 布尔 | `true` | 为报告和日志保留理由。 |
-| `packet_fallback_enabled` | 布尔 | `false` | 预留；true 目前只警告且为空操作。 |
-| `creative_reverse_mapping_enabled` | 布尔 | `false` | 未完成危险路径；true 会被拒绝。 |
-| `override_native_polymer` | 布尔 | `false` | 危险全局门控，还需狭窄规则。 |
-| `report_formats` | `json` 和/或 `markdown` 的不重复数组 | 两者 | 报告格式。 |
-| `cache_limits.max_entries` | 整数 1–1,000,000 | `4096` | 缓存条目限制。 |
-| `cache_limits.max_bytes` | 整数 1–4,294,967,296 | `67108864` | 缓存字节，默认 64 MiB。 |
-| `resource_extraction_limits.max_files` | 整数 1–1,000,000 | `10000` | 提取文件数。 |
-| `resource_extraction_limits.max_single_file_bytes` | 整数 1–268,435,456 | `8388608` | 单文件限制，默认 8 MiB。 |
-| `resource_extraction_limits.max_total_bytes` | 整数 1–8,589,934,592 | `268435456` | 总限制，默认 256 MiB。 |
+| `schema_version` | int（必须为 `1`） | `1` | Schema 版本 |
+| `enabled` | bool | `true` | 总开关：计划和服务 |
+| `generate_resource_pack` | bool | `true` | 构建资源包 |
+| `resource_pack_policy` | `REQUIRED`/`OPTIONAL`/`DISABLED` | `REQUIRED` | 客户端是否必须接受资源包 |
+| `persistent_mappings` | bool | `true` | 重启后复用映射 |
+| `safe_mode` | bool | `true` | 拒绝/隔离而非猜测 |
+| `log_decision_chains` | bool | `true` | 为报告和日志保留理由 |
+| `packet_fallback_enabled` | bool | `false` | 保留；`true` 仅警告不做事 |
+| `creative_reverse_mapping_enabled` | bool | `false` | 不安全；`true` 启动时被拒绝 |
+| `override_native_polymer` | bool | `false` | 全局开关——还需要窄规则 |
+| `report_formats` | `json` 和/或 `markdown` 数组 | 两者 | 生成哪些格式的报告 |
+| `cache_limits.max_entries` | int（1–1000000） | `4096` | 最大缓存条目数 |
+| `cache_limits.max_bytes` | int（1–4294967296） | `67108864` | 最大缓存大小（64 MiB） |
+| `resource_extraction_limits.max_files` | int（1–1000000） | `10000` | 最大提取文件数 |
+| `resource_extraction_limits.max_single_file_bytes` | int（1–268435456） | `8388608` | 单文件上限（8 MiB） |
+| `resource_extraction_limits.max_total_bytes` | int（1–8589934592） | `268435456` | 总上限（256 MiB） |
 
-单文件限制不能超过总限制。完整默认文件：
+单文件上限不能超过总上限。
+
+## 默认配置（完整）
 
 ```json
 {
@@ -47,4 +51,4 @@
 }
 ```
 
-所有字段都是启动配置，影响计划或服务的变化需要重启。配置不能覆盖依赖版本。
+所有设置都为启动时配置。影响计划的变更需要重启，配置永不替代依赖版本。

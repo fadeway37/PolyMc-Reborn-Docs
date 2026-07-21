@@ -1,28 +1,34 @@
 # Start troubleshooting here
 
-> **For:** server administrators
+Something's broken. Before you try ten things at once, stop and follow this decision tree. One change at a time, and always preserve the first error message — the cascade that comes after is usually misleading.
 
-Do not change several settings at once. Preserve the first error, the exact mod set, and the Mapping Store, then follow the first matching branch.
+## The decision tree
 
-## Decision path
+**1. Does the server reach "Done"?**
+- **No** → [Server won't start](server-wont-start.md)
+- **Yes** → Run `/pmcr about`, `/pmcr config validate`, `/pmcr diagnostics status`, and `/pmcr mapping validate`. If all pass, go to 2.
 
-1. **Does the server reach Minecraft's “Done” line?**
-   - No: use [server will not start](server-wont-start.md).
-   - Yes: run `/pmcr about`, `/pmcr config validate`, `/pmcr diagnostics status`, and `/pmcr mapping validate`.
-2. **Can a clean Minecraft `26.1.2` client reach the world?**
-   - No: use [client cannot join](client-cant-join.md).
-   - Yes: note whether the resource pack completed.
-3. **Are names, textures, or models wrong while interaction still works?**
-   - Yes: use [resource-pack or model problems](resource-pack-or-models.md).
-4. **Does a specific item, block, GUI, or entity behave incorrectly?**
-   - Yes: run `/pmcr why <registry-id>` and use [modded content does not work](content-doesnt-work.md).
-5. **Did the problem begin after editing JSON, profiles, mappings, or the mod set?**
-   - Yes: use [configuration and mapping problems](configuration-and-mappings.md).
-6. **Still unclear?**
-   - Run `/pmcr report`, make a sanitized bundle, and follow [ask for help](ask-for-help.md).
+**2. Can a clean Minecraft 26.1.2 client join the world?**
+- **No** → [Client can't join](client-cant-join.md)
+- **Yes** → Note whether the resource pack loaded. Go to 3.
 
-## Preserve evidence first
+**3. Are names, textures, or models wrong — but interactions still work?**
+- **Yes** → [Resource-pack or model problems](resource-pack-or-models.md)
+- **No** → Go to 4.
 
-Copy the first server error and nearby context, not thousands of repeated lines. Record Java, Minecraft, Fabric Loader, Fabric API, Polymer, PolyMc Reborn, and affected content-mod versions. Keep both server and client logs when connection fails. Never delete `config/polymc-reborn/mappings-v1.json` or enable a dangerous override as an experiment.
+**4. Does a specific item, block, GUI, or entity behave incorrectly?**
+- **Yes** → Run `/pmcr why <registry-id>` and then [Content doesn't work](content-doesnt-work.md)
+- **No** → Go to 5.
 
-A plain vanilla-looking carrier can be a safe display downgrade. A disconnect, missing real item, incorrect server transaction, or `UNSUPPORTED` object being forced through is a functional or safety problem. That distinction keeps visual troubleshooting from damaging server state.
+**5. Did the problem start after editing JSON config, profiles, mappings, or your mod set?**
+- **Yes** → [Configuration and mapping problems](configuration-and-mappings.md)
+- **No** → Go to 6.
+
+**6. Still stuck?**
+- Run `/pmcr report`, make a sanitized bundle, and [ask for help](ask-for-help.md).
+
+## Preserve your evidence
+
+Copy the **first** error from the log, not the wall of repeated messages that follows. Record every version: Java, Minecraft, Fabric Loader, Fabric API, Polymer, PolyMc Reborn, and the affected content mods. Keep both server and client logs when a connection fails.
+
+!> Never delete `mappings-v1.json` or flip a dangerous override as "an experiment." A plain vanilla carrier can be a deliberate safe downgrade — but a disconnect, missing real item, or forced `UNSUPPORTED` object is a real problem. Knowing the difference keeps you from damaging server state while chasing a visual issue.

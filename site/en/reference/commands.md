@@ -1,39 +1,41 @@
 # Command reference
 
-> **For:** server administrators
+All commands use `/pmcr` in-game or `pmcr` (no slash) in the server console. The full root is `/polymcreborn`. `/polymc` works only when that name isn't taken — scripts should stick to `/pmcr`.
 
-Use `/pmcr` in game; `/polymcreborn` is the full root. `/polymc` exists only when the name is free, so scripts should not use it. In the server console, omit the slash. `about` is public; every other command requires game-master/operator permission. No command mutates the frozen mapping plan.
+`/pmcr about` is public. Everything else needs operator/game-master permission. No command mutates the frozen mapping plan while the server is running.
 
-| Command | Purpose | Changes state? |
+## Quick reference — all commands
+
+| Command | What it does | Writes files? |
 |---|---|---|
-| `/pmcr about` | Show product, Minecraft, and backend summary. | No |
-| `/pmcr scan` | Count the frozen plan. | No |
-| `/pmcr report [json\|markdown]` | Refresh both reports or the selected format. | Writes reports |
-| `/pmcr why <registry-id>` | Explain decisions and candidates for an exact ID. | No |
-| `/pmcr pack build` | Build `polymc-reborn-resource-pack.zip` and its report. | Writes files |
-| `/pmcr config validate` | Validate `config.json` and `compat.d/`. | No |
-| `/pmcr diagnostics status` | Summarize diagnostic policy and records. | No |
-| `/pmcr diagnostics validate` | Validate `diagnostics-policy.json`. | No |
-| `/pmcr diagnostics why <code>` | Explain records for a diagnostic code. | No |
-| `/pmcr diagnostics list [mod-id]` | List up to 100 records, optionally filtered. | No |
-| `/pmcr support bundle [status]` | Create a local sanitized ZIP, or describe the latest. | Writes only when creating |
-| `/pmcr mapping status` | Show store validity, hash, schema, algorithm, and backups. | No |
-| `/pmcr mapping validate` | Strictly validate `mappings-v1.json`. | No |
-| `/pmcr mapping diff` | Show the startup mapping difference. | No |
-| `/pmcr mapping dry-run` | Calculate proposed bytes/hash without writing. | No |
-| `/pmcr mapping backup` | Write a validated backup and return its ID. | Writes backup |
-| `/pmcr mapping rollback <backup-id>` | Validate and stage rollback for next restart. | Writes staged state |
-| `/pmcr mappings …` | Alias with the same mapping subcommands. | Same |
-| `/pmcr stats` | Show mapping, cache, GUI, and entity counters. | No |
-| `/pmcr client-profile <player>` | Show profile; unknown clients default to `VANILLA`. | No |
+| `/pmcr about` | Version and backend summary | No |
+| `/pmcr scan` | Count the frozen plan | No |
+| `/pmcr report [json\|markdown]` | Write compatibility reports | Yes |
+| `/pmcr why <registry-id>` | Explain mapping decisions for one item | No |
+| `/pmcr pack build` | Build the resource pack | Yes |
+| `/pmcr config validate` | Validate `config.json` and `compat.d/` | No |
+| `/pmcr diagnostics status` | Diagnostic policy summary | No |
+| `/pmcr diagnostics validate` | Validate diagnostics-policy.json | No |
+| `/pmcr diagnostics why <code>` | Explain a diagnostic code | No |
+| `/pmcr diagnostics list [mod-id]` | List up to 100 diagnostic records | No |
+| `/pmcr support bundle [status]` | Create sanitized archive or inspect last one | Yes (on create) |
+| `/pmcr mapping status` | Store validity, hash, schema, backups | No |
+| `/pmcr mapping validate` | Strict validation of mappings-v1.json | No |
+| `/pmcr mapping diff` | Show startup mapping differences | No |
+| `/pmcr mapping dry-run` | Evaluate proposed change without writing | No |
+| `/pmcr mapping backup` | Write validated backup, return ID | Yes |
+| `/pmcr mapping rollback <backup-id>` | Stage rollback for next restart | Yes |
+| `/pmcr mappings …` | Alias for above mapping commands | Same |
+| `/pmcr stats` | Mapping, cache, GUI, entity counters | No |
+| `/pmcr client-profile <player>` | Show client capabilities (unknown = VANILLA) | No |
 
-Examples:
+## Examples
 
-```text
+```
 /pmcr why farmersdelight:tomato
 /pmcr diagnostics list farmersdelight
-/pmcr mapping rollback <backup-id>
+/pmcr mapping rollback abc123
 /pmcr client-profile Steve
 ```
 
-Use an ID returned by your server. Configuration, profile, registration, or mapping changes require restart. Reports and scans cannot make unsupported content supported.
+Use IDs your own server returns, not examples from docs. Configuration, profile, registration, and mapping changes need a restart. Reports and scans can't make unsupported content supported.

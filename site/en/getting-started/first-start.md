@@ -1,23 +1,36 @@
 # First start
 
-> **For:** new server owners and server administrators
+When PolyMc Reborn starts for the first time, it does a few things in order: reads your config, asks every installed adapter what it supports, picks client-facing forms for each piece of content, and freezes those choices. That frozen result is the **mapping plan**. Commands can inspect it, but nothing can secretly change it while players are online.
 
-On first start, PolyMc Reborn reads configuration, asks installed integrations what they support, chooses client-facing forms, and freezes those choices for the server run. This frozen result is the mapping plan. Commands can inspect it, but cannot secretly rewrite it while players are online.
+## Read the startup log
 
-## Read startup in order
+1. Start the server and wait for "Done".
+2. Find the PolyMc Reborn initialization line. (It may say `0.4.0-rc.1` even when your JAR is `0.4.0-rc.2` — this is a known text bug. Verify your artifact from its source, not from the log.)
+3. Look for `pre-start plan registered` and `final plan locked`. Expect to see several of each, depending on your mods.
+4. If you see an error *before* `final plan locked`, the start failed.
 
-1. Start the server and wait for “Done” before connecting.
-2. Find the PolyMc Reborn initialization line. Current source still prints `0.4.0-rc.1+26.1.2` here even when build metadata is `0.4.0-rc.2+26.1.2`. This known text mismatch does not identify the artifact; verify its source separately.
-3. Find messages containing `pre-start plan registered` and `final plan locked`. Counts vary with installed mods.
-4. Treat an error before the final plan locks as a failed start.
+## What got created
 
-The run creates `config/polymc-reborn/`. Important paths are `config.json` for main settings, `compat.d/` for declarative profiles, `mappings-v1.json` for persistent assignments, `reports/` for reports, `support/` for sanitized support archives, and `backups/mappings/` for mapping backups. Some appear only when first used. Do not delete `mappings-v1.json` to refresh an appearance.
+The first run creates `config/polymc-reborn/` with these key files:
+
+| Path | What it is |
+|---|---|
+| `config.json` | Main settings |
+| `compat.d/` | Folder for declarative compatibility profiles |
+| `mappings-v1.json` | Persistent mapping assignments |
+| `reports/` | Compatibility reports |
+| `support/` | Sanitized support archives |
+| `backups/mappings/` | Mapping backups |
+
+Some only appear when first used. 
+
+!> **Never delete `mappings-v1.json`** to "refresh" an appearance. That file preserves which vanilla forms are assigned to which modded objects. Deleting it can change how things look, exhaust the carrier pool, or break the link between your world and its saved state.
 
 ## Run the first checks
 
-From the console, omit the slash:
+From the server console (omit the slash) or in-game as an operator (with `/`):
 
-```text
+```
 pmcr about
 pmcr config validate
 pmcr diagnostics status
@@ -25,18 +38,26 @@ pmcr mapping status
 pmcr report
 ```
 
-An operator can use the same commands in game with `/`. Normal results are a response from `about`, successful configuration validation, readable diagnostic and mapping status, and JSON plus Markdown reports below `reports/`. These checks do not mutate the frozen plan.
+Expected results: `about` responds with version info, config validation passes, diagnostics and mapping status return readable output, and reports appear under `reports/`.
 
-## Connect one ordinary client
+## Connect a clean client
 
-Use a Minecraft `26.1.2` client without server content mods. Accept the generated resource pack. Under the default `REQUIRED` policy, refusal or download failure prevents the intended presentation path. Under `OPTIONAL`, the player may remain connected but see plain carriers, missing names, or missing models.
+Join with a Minecraft `26.1.2` client that has **none** of the server's content mods. Accept the resource pack.
 
-Pick an installed content ID and run:
+?> Under the default `REQUIRED` policy, refusing the pack stops the connection. Under `OPTIONAL`, the player stays connected but items may show plain carriers with missing names or models.
 
-```text
-/pmcr why namespace:path
+Once connected, test a specific piece of content:
+
+```
+/pmcr why farmersdelight:tomato
 ```
 
-A registry ID is Minecraft's unique name for content. The command explains why a native, explicit, profile, heuristic, fallback, unsupported, or error result was selected. A fallback can be a safe, deliberately plain appearance; unsupported means PolyMc Reborn declined to guess.
+The output explains why a native, explicit, profile, heuristic, fallback, unsupported, or error result was chosen. A fallback can be fine — it just means a deliberate plain-looking stand-in is used while the server-side identity and behavior stay intact. "Unsupported" means PolyMc Reborn refused to guess.
 
-Use [resource packs](../administration/resource-packs.md) before changing policy, [mappings and recovery](../administration/mappings-and-recovery.md) before removing the store, or continue to the [Farmer’s Delight walkthrough](farmers-delight-tutorial.md).
+## Where to go from here
+
+| If you want to... | Read... |
+|---|---|
+| Understand resource pack policy | [Resource packs](../administration/resource-packs.md) |
+| Manage the Mapping Store | [Mappings and recovery](../administration/mappings-and-recovery.md) |
+| Test a real content mod | [Farmer's Delight walkthrough](farmers-delight-tutorial.md) |

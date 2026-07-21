@@ -1,10 +1,12 @@
 # Compatibility profiles
 
-> **For:** adapter authors and server administrators
+A compatibility profile is a JSON file that declares a narrow, data-only rule. Use it when you don't need any Java code — just "classify this one tested item as food" or "this exact block uses a textured full cube." Profiles can't execute code, inspect files, or create GUI transactions.
 
-A profile is a data-only JSON file for a known, narrow compatibility rule. It is useful when no Java behavior is needed—for example, classifying one tested item as food. It cannot execute code, inspect arbitrary files, or invent GUI transactions.
+## Where files go
 
-Place files under `config/polymc-reborn/compat.d/`. A minimal complete profile is:
+Put them under `config/polymc-reborn/compat.d/`. Each file is one profile.
+
+## Minimal profile
 
 ```json
 {
@@ -32,8 +34,36 @@ Place files under `config/polymc-reborn/compat.d/`. A minimal complete profile i
 }
 ```
 
-Use exact IDs whenever practical. Other schema actions include disabling automatic mapping, a tested `textured-full-cube` block strategy, an exact vanilla fallback state, entity replacement, and GUI classification. Availability in the schema is not proof that a specific target is safe.
+### Rules at a glance
 
-Validate configuration, restart, then run `/pmcr why examplemod:food` and `/pmcr report`. A matching result should be `PROFILE` unless a higher tier, especially `NATIVE` or `EXPLICIT`, legitimately wins. Files loaded after plan freeze cannot affect the running plan.
+| Field | What it does |
+|---|---|
+| `id` | Unique name for this profile. Use your mod's namespace. |
+| `target_mod` | The mod this profile applies to. |
+| `target_version` | The exact mod version you tested against. Update this when the mod updates. |
+| `priority` | Higher numbers go first. Default 0 is fine for most cases. |
+| `rules[].match` | Which content this rule targets. Prefer `exact_id` — it's safe and predictable. |
+| `rules[].action` | What to do with matched content. |
 
-`override_native_polymer` should remain `false`. Setting it in a narrow rule still requires the dangerous global gate, and the combination needs explicit testing and review. Never use a broad glob to override future content. Version the profile beside the mod version it was tested against and retest when IDs or behavior change.
+### Available actions
+
+- `item_carrier_category` — classify an item as food, tool, etc.
+- `disabled` — explicitly disable automatic mapping for an ID
+- `textured-full-cube` — assign a block strategy (tested safe cubes only!)
+- `exact_fallback_state` — specific vanilla block state fallback
+- `entity_replacement` — entity surrogate
+- `gui_classification` — GUI type hint
+
+Availability in the schema doesn't guarantee a specific target is safe. Test it.
+
+## Using a profile
+
+1. Create the file under `compat.d/`
+2. Run `/pmcr config validate`
+3. Restart the server
+4. Run `/pmcr why examplemod:food`
+5. Expect the status to be `PROFILE` (unless a higher tier like `NATIVE` legitimately wins)
+
+?> Profiles loaded into a running server can't affect the frozen plan. Always restart.
+
+!> Keep `override_native_polymer: false` in profile rules. Setting it to `true` still requires the dangerous global gate in the main config. Don't use broad glob patterns to override future content. Version the profile alongside the mod version you tested.

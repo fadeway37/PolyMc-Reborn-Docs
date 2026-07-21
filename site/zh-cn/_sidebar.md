@@ -38,6 +38,8 @@
   - [配置参考](/zh-cn/reference/configuration.md)
   - [状态与术语](/zh-cn/reference/statuses-and-terms.md)
   - [已知限制](/zh-cn/reference/known-limitations.md)
+  - [安全规则](/zh-cn/reference/safety-rules.md)
+  - [常见问题](/zh-cn/reference/faq.md)
 
 - **项目信息**
   - [项目、历史与许可](/zh-cn/project/about-history-license.md)

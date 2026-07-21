@@ -1,31 +1,53 @@
 # PolyMc Reborn
 
-> **For:** new server owners and server administrators
+PolyMc Reborn lets your Fabric server keep real modded items, blocks, and game rules while showing them to players in forms that a vanilla Minecraft client can understand.
 
-PolyMc Reborn lets a Fabric server keep real modded objects and game rules while showing supported content in forms that an ordinary Minecraft client can understand. Players do not install PolyMc Reborn or the server's content mods for this connection path. The server chooses safe vanilla-looking items, blocks, menus, or entities and can send a resource pack for their names and appearance.
+Here's the idea: your server runs content mods like Farmer's Delight. Players join with ordinary, unmodded Minecraft. The server translates modded objects into vanilla-friendly lookalikes — complete with a resource pack for names and textures. Your players don't install anything extra.
 
-Fabric is the mod loader used by the server. Polymer is the server-side toolkit that makes these client-facing forms possible. PolyMc Reborn adds planning, compatibility rules, persistent mappings, reports, and recovery around Polymer; it does not replace Polymer or take ownership away from the server.
+Under the hood, PolyMc Reborn uses [Polymer](https://github.com/Patbox/polymer) to do the actual client-facing work. What we add on top is planning, compatibility rules, persistent mappings, reports, and recovery tools.
 
-## Is it a fit for your server?
+?> **PolyMc Reborn** = the planner + rule engine. **Polymer** = the backend that builds the vanilla-friendly presentation. We don't replace Polymer; we sit on top of it.
 
-Use it when you run the exact supported Minecraft and Fabric versions and want to test specific server-side content with unmodded clients. It can represent many ordinary items and safe block states, preserve a mod's own Polymer support, and use explicit adapters for cases that need special knowledge.
+## Is this right for your server?
 
-It is not a promise that every Fabric mod works. A custom client renderer cannot be recreated automatically. Complex block shapes, interactive screens, and entities need explicit support, and unsafe content is rejected or shown conservatively instead of being guessed. Read [known limitations](reference/known-limitations.md) before planning a public server.
+Use PolyMc Reborn if:
+- You're running the exact supported Minecraft and Fabric versions (see below)
+- You want to test specific server-side content with vanilla clients
+- You're okay with items sometimes looking like vanilla stand-ins (while still *behaving* like the real thing on the server)
+
+Don't use it if:
+- You expect every Fabric mod to work out of the box — it won't
+- You need custom models, animations, or interactive screens to look exactly like the mod intended — these need explicit adapter code
+- You're running a public server and haven't tested your exact mod list first
+
+Read [known limitations](reference/known-limitations.md) before planning a public server.
 
 ## Where to start
 
-- Already have a Fabric server? Follow the [ten-minute quick start](getting-started/quick-start.md).
-- Building your first server? Use [install from scratch](getting-started/install-from-scratch.md).
-- Want a concrete test? Run the [Farmer’s Delight walkthrough](getting-started/farmers-delight-tutorial.md).
-- Something failed? Begin with the [troubleshooting decision tree](troubleshooting/start-here.md).
-- Building an integration? Start at [development setup](development/setup.md).
+- **Already have a Fabric server?** → [Ten-minute quick start](getting-started/quick-start.md)
+- **Building from scratch?** → [Install from scratch](getting-started/install-from-scratch.md)
+- **Want a real test case?** → [Farmer's Delight walkthrough](getting-started/farmers-delight-tutorial.md)
+- **Something went wrong?** → [Troubleshooting](troubleshooting/start-here.md)
+- **Writing an adapter?** → [Development setup](development/setup.md)
 
-## Download status
+## Requirements
 
-Downloads belong on the [PolyMc Reborn Releases page](https://github.com/fadeway37/PolyMc-Reborn/releases). The current product version is `0.4.0-rc.2+26.1.2`, but its GitHub release is still a draft. A draft is not visible as a normal public download, so there is currently no public stable or release-candidate JAR that this documentation can direct ordinary users to install. Do not use similarly named files from reposting sites. The [requirements page](reference/requirements-and-versions.md) records the exact supported stack and will be updated when a public release is available.
+| Component | Version |
+|---|---|
+| Minecraft | `26.1.2` |
+| Java | 25 |
+| Fabric Loader | `0.19.3` |
+| Fabric API | `0.155.2+26.1.2` |
+| Polymer | `0.16.5+26.1.2` |
+| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
 
-## Project relationship
+!> **Download note:** RC2 is currently a draft release — there's no public download yet. When one becomes available, you'll get it from the [GitHub Releases page](https://github.com/fadeway37/PolyMc-Reborn/releases). Don't grab similarly-named files from mirror sites.
 
-PolyMc Reborn began as a fork of TheEpicBlock/PolyMc and is now maintained independently. The original authors are not represented as endorsing or participating in this fork. Polymer is a separate upstream project used as the backend. PolyMc-Extra is also a separate project and conflicts with this mod.
+## Project background
 
-Source code and issue tracking are in the [product repository](https://github.com/fadeway37/PolyMc-Reborn). History, notices, and license details are on the [project page](project/about-history-license.md).
+PolyMc Reborn started as a fork of [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc) and is now maintained independently. The original authors are not involved.
+
+- **Polymer** is the separate upstream project we use as a backend.
+- **PolyMc-Extra** is a different project and conflicts with ours — don't run both.
+
+Source code and issues live in the [product repository](https://github.com/fadeway37/PolyMc-Reborn). For history details and license info, see the [project page](project/about-history-license.md).

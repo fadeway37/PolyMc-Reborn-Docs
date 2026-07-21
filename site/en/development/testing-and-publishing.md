@@ -1,25 +1,60 @@
 # Test and publish an adapter
 
-> **For:** adapter authors
-
-Test the behavior your adapter claims, not the size of the mod it targets. A narrow, reproducible scope is more useful than “compatible” without conditions.
+Test the behavior your adapter actually claims — not the mod as a whole. A narrow, reproducible scope is worth more than "compatible" without conditions.
 
 ## Minimum verification
 
-Use a copied world and an ordinary Minecraft `26.1.2` client without the target content mod. Record exact Java, Loader, Fabric API, Polymer, PolyMc Reborn, adapter, and target-mod versions.
+Use a copied world and a clean Minecraft `26.1.2` client (no content mod). Record all exact versions.
 
-For every mapped item or block, verify `/pmcr why` and the report, the first connection and pack load, obtain/place/use behavior, inventory or world persistence, drop/break results, disconnect, and reconnect. GUI adapters also need every allowed and denied click path. Entity adapters need tracking, movement, lifecycle, range, and explicit interactions. Run two equivalent resource builds and confirm the same inputs produce the same hash.
+### For items and blocks
 
-Include a negative case: content outside the adapter's exact match must fall through safely, malformed input must be rejected, and native Polymer content must remain native.
+- `/pmcr why <registry-id>` and the report
+- First connection and resource pack load
+- Obtain, place/use, move in inventory
+- Persistence across drop/break and world save
+- Disconnect and reconnect — item must survive
+
+### For GUIs
+
+- Every allowed click path works
+- Every disallowed click path is rejected
+- Close, disconnect, and simultaneous viewers
+- Inventory transactions remain authoritative
+
+### For entities
+
+- Tracking, movement, metadata, and dimension changes
+- Lifecycle (spawn, persist, removal)
+- Explicit interactions (use, attack, damage)
+- Reconnect — entity must still be there and correct
+- Passengers and equipment if declared
+
+### Determinism
+
+Run two equivalent resource builds. Same inputs → same hash. If the hash drifts with no changes, something's non-deterministic in your adapter.
+
+### Negative case
+
+Content outside your adapter's exact match must fall through safely. Malformed input must be rejected. Native Polymer content must stay native.
 
 ## Describe the result honestly
 
-Use `FULL_FOR_TESTED_SCOPE` only when every scenario in a written scope passed. Name the IDs, versions, client setup, and interactions. Then state what was not tested. Never shorten that to “full support” for an entire mod.
+After testing, write a scope statement. Use `FULL_FOR_TESTED_SCOPE` only for scenarios you actually ran.
 
-A useful release note says: “With target mod X version Y on Minecraft 26.1.2, IDs A and B passed give/use/reconnect on an ordinary client. Status: `FULL_FOR_TESTED_SCOPE`. GUIs, entities, other IDs, and future versions are not covered.”
+A good scope statement:
+> "With target mod X version Y on Minecraft 26.1.2, IDs A and B passed give/use/reconnect on an ordinary client. Status: `FULL_FOR_TESTED_SCOPE`. GUIs, entities, other IDs, and future versions are not covered."
 
-## Publish
+Don't shorten that to "full support for the mod." Don't imply coverage you didn't test.
 
-Ship the adapter as its own server-side Fabric mod. Use a stable mod ID and provider IDs, declare the `polymc-reborn` entrypoint, pin the minimum compatible API/product version, and do not bundle PolyMc Reborn, Polymer, or a second API copy. Publish source, license, changelog, checksums, exact supported versions, scope, and rollback notes through a trusted project page.
+## Publishing
 
-After any target-mod, Minecraft, API, or Polymer update, rerun the scope. If behavior is uncertain, narrow or remove the rule so the system fails closed.
+Ship your adapter as its own server-side Fabric mod:
+
+- Stable mod ID and provider IDs
+- Declare the `polymc-reborn` entrypoint
+- Pin the minimum compatible API/product version
+- Don't bundle PolyMc Reborn, Polymer, or a second API copy
+
+Your release page should include: source code, license, changelog, checksums, exact supported versions, the scope statement, and rollback notes.
+
+After any target-mod, Minecraft, API, or Polymer update, rerun your full test scope. If you're unsure about something, narrow or remove the rule so the system fails closed.

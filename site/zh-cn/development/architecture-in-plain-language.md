@@ -1,32 +1,67 @@
-# 用直白语言理解架构
+# 架构解说
 
-> **适合：** 模组开发者
+我们来看看 PolyMc Reborn 带着内容模组启动时到底发生了什么。不堆术语——就讲你写适配器需要知道的概念。
 
-假设服务器中有 `farmersdelight:tomato`。它必须一直是真实 Tomato，因为食物行为、配方、堆叠和存档身份都由 Farmer’s Delight 决定。普通客户端不认识这个 Registry ID，所以会收到一个能解码的原版物品形式，以及帮助识别它的资源包。这种可见形式叫 Projection（投影），不是把服务端对象替换掉。
+## 问题
 
-## 四个真正有用的名称
+你的服务器上有 `farmersdelight:tomato`。Farmer's Delight 决定了它的食物行为、配方使用、堆叠大小和保存身份。一个原版客户端根本不认识 `farmersdelight:tomato`——它解码不了这个 Registry ID。所以我们需要向客户端展示一个它*能够*理解的东西，同时让服务器的真实 Tomato 保持不变。
 
-`ContentDescriptor` 是一个服务端注册对象的事实卡片，包含 Registry ID、所属模组、内容类型和已分析属性，不包含客户端实现。
+那个"东西"叫**投影（projection）**——一个原版安全的外形，替身给真实物品。它不是替代品。服务器仍然拥有真实的 Tomato。
 
-`CompatibilityProvider` 查看这张卡片，可以提出一个 `MappingDecision`。决定会说明策略、客户端载体、资源、置信度、降级程度、警告和理由链。Provider 只提案，不修改 Registry，也不发数据包。
+## 全景图
 
-规划器以稳定顺序评估 Provider，把胜出的决定冻结成 `MappingPlan`。原生 Polymer 默认最先，其后依次是经过狭窄授权的管理员规则、明确 Adapter、旧 API、Profile、启发式、回退和不支持层级。
+```
+模组内容 (farmersdelight:tomato)
+          │
+          ▼
+   ContentDescriptor        ←─ "关于这个物品的事实信息"
+          │
+          ▼
+  CompatibilityProvider(s)  ←─ "我能处理这个！用纸作为载体"
+          │
+          ▼
+       规划器 (Planner)      ←─ 选出胜者，冻结计划
+          │
+          ▼
+    Polymer 后端            ←─ 创建原版覆盖层 + 资源包
+          │
+          ▼
+   原版客户端               ←─ 看到 minecraft:paper + Tomato 名字/贴图
+```
 
-Backend（后端）负责应用冻结决定。Polymer 后端建立客户端 Overlay 和资源，真实服务端注册仍是权威。公开合同保持后端中立，能避免每个 Adapter 都依赖 Polymer 实现类型。
+## 四个关键角色
 
-## 生命周期
+**ContentDescriptor**——一个注册对象的信息卡片。记录 Registry ID、所属模组、内容类型（物品、方块等）以及分析出的属性。不包含客户端代码——只是元数据。
 
-1. Fabric 和内容模组注册真实对象。
-2. `PolyMcRebornEntrypoint` 回调注册 Provider、资源和明确 Projection。
-3. PolyMc Reborn 分析内容，并向 Provider 收集候选。
-4. 规划器以确定顺序选择、持久化相应分配并冻结计划。
-5. 后端应用客户端显示行为，并构建确定的资源。
-6. 命令和报告解释结果，不会修改冻结计划。
+**CompatibilityProvider**——阅读 ContentDescriptor 并提议一个 **MappingDecision**。决策说："用这个策略、这个原版载体物品、这些资源路径。"Provider 只提议，不修改注册表，不发送包。
 
-这就是禁止晚注册的原因。玩家背包里已有物品时再通过在线命令更换载体，会让不同客户端看到矛盾状态。
+**规划器（Planner）**——收集所有 Provider 的提议，按固定顺序评估，把胜出的锁定为 **MappingPlan**。原生 Polymer 行为优先，然后是显式适配器、配置文件、启发式规则、fallback，最后 unsupported。
+
+**后端（Backend）**——接受冻结的计划并应用。对我们来说就是 Polymer，创建客户端的覆盖层和资源包。API 保持后端细节抽象，这样你的适配器代码不依赖 Polymer 内部实现。
+
+## 生命周期（按顺序）
+
+1. Fabric 和内容模组注册它们的真实物品。
+2. `PolyMcRebornEntrypoint` 回调触发——适配器注册 provider、资源和显式投影。
+3. PolyMc Reborn 分析所有内容，向 provider 请求提议。
+4. 规划器确定性选出优胜者，持久化映射，**冻结**计划。
+5. 后端应用计划——构建客户端形式和资源包。
+6. 命令和报告让你检查结果。任何东西都不能改变已冻结的计划。
+
+这就是为什么延迟注册会失败。你无法从命令添加 provider，因为那时候计划已经冻结了。
 
 ## 安全边界
 
-未知客户端按原版处理；原生 Polymer 受到保护；不安全内容会成为 `UNSUPPORTED` 或保守 `FALLBACK`，不会凭空猜测。GUI 事务仍绑定真实容器，实体交互仍指向真实服务端实体。Creative Reverse Mapping、通用数据包转换和可信模组客户端直通都不是可用的逃生开关。
+- 未知客户端视为 vanilla。没有"可信模组透传"模式。
+- 原生 Polymer 行为默认受保护。替代它需要全局开关加窄规则。
+- 不安全的内容变成 `UNSUPPORTED` 或保守的 `FALLBACK`。我们不猜。
+- GUI 交易绑定到真实服务器容器。实体交互目标是真实的服务器实体。
+- 没有 creative reverse mapping，没有通用数据包转换。那些逃生出口不存在。
 
-有限数据规则用 Profile，具有程序逻辑的物品或方块知识用 Provider，涉及事务或交互时用明确 GUI/实体 Adapter。
+## 选择正确的工具
+
+| 当你需要... | 用... |
+|---|---|
+| 纯数据分类（如"这个物品是食物"） | [兼容配置文件](compatibility-profiles.md) |
+| 编程式的物品/方块决策 | [CompatibilityProvider](write-an-adapter.md) |
+| 交互界面或实体行为 | [GUI/实体适配器](gui-and-entity-adapters.md) |

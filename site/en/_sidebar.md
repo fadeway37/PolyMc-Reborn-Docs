@@ -38,6 +38,8 @@
   - [Configuration](/en/reference/configuration.md)
   - [Statuses and terms](/en/reference/statuses-and-terms.md)
   - [Known limitations](/en/reference/known-limitations.md)
+  - [Safety rules](/en/reference/safety-rules.md)
+  - [FAQ](/en/reference/faq.md)
 
 - **Project**
   - [Project, history, and license](/en/project/about-history-license.md)

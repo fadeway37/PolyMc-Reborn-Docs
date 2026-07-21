@@ -1,12 +1,10 @@
 # GUI and entity adapters
 
-> **For:** adapter authors
+Custom GUIs and entities carry behavior that can't be inferred from a registry type alone. An adapter needs to specify both the client form *and* which interactions are safe. Looking right visually isn't enough — the server must stay in control.
 
-A custom GUI or entity carries behavior that cannot be inferred from its registry type. An adapter must state both the client form and the interactions that remain valid. Visual similarity alone is insufficient.
+## GUI projections
 
-## GUI projection
-
-`GuiProjectionAdapter` targets one registered server `MenuType`. Its `project` method receives the real `AbstractContainerMenu` and player, then returns a bounded vanilla projection. The supplied `Container` must be the actual authoritative container, never a copied inventory.
+A `GuiProjectionAdapter` targets one registered server `MenuType`. Its `project` method receives the real container menu and the player, then returns a bounded vanilla projection. The container you pass in must be the **actual authoritative container** — never a copied inventory.
 
 ```java
 registry.register(new GuiProjectionAdapter() {
@@ -27,11 +25,20 @@ registry.register(new GuiProjectionAdapter() {
 });
 ```
 
-Use `readOnly()` when observation is all you can prove. `safeStandard()` permits ordinary chest-like actions but deliberately excludes creative clone. Test pickup, shift-click, drag, hotbar/offhand swap, throw, pickup-all, close, disconnect, permission rejection, and simultaneous viewers. Never accept a client result without revalidating the real menu transaction.
+### Interaction policies
 
-## Entity projection
+| Policy | When to use |
+|---|---|
+| `readOnly()` | Player can look but not touch. Safest option when you're unsure. |
+| `safeStandard()` | Chest-like actions allowed. Excludes creative clone. |
 
-An `EntityProjectionAdapter` connects a real registered entity type to a vanilla surrogate. Interactions deny all by default:
+### What to test for GUIs
+
+Pickup, shift-click, drag, hotbar/offhand swap, throw, pickup-all, close, disconnect, permission rejection, and **simultaneous viewers**. Every click path the client claims must be revalidated against the real menu transaction. The server is authoritative — never trust the client's word.
+
+## Entity projections
+
+An `EntityProjectionAdapter` links a real registered entity type to a vanilla surrogate. Interactions are denied by default:
 
 ```java
 registry.register(EntityProjectionAdapter.of(
@@ -41,8 +48,12 @@ registry.register(EntityProjectionAdapter.of(
         EntityProjectionInteraction.denyAll()));
 ```
 
-Register through `registerEntityProjections`. The backend still checks session, tracking, dimension, liveness, and distance. If you allow use or attack, implement the explicit interaction and invoke behavior on the real target only after those guards. Keep `maxInteractionDistance` conservative.
+Register through `registerEntityProjections`. The backend still enforces session, tracking, dimension, liveness, and distance checks. If you allow use or attack interactions, implement them explicitly — only invoke behavior on the real target after the guards pass. Keep `maxInteractionDistance` conservative.
 
-Test spawn, tracking range, movement, metadata changes, dimension/reconnect, removal, damage, use, attack, passengers, and equipment you actually declare. A surrogate that remains after the real entity is removed is a failure.
+### What to test for entities
 
-Both projection APIs are explicit and currently experimental. Do not automatically classify unknown menus or entities. Unsupported is safer than an exploitable inventory or interaction.
+Spawn, tracking range, movement, metadata changes, dimension changes, reconnect, removal, damage, use, attack, passengers, and equipment. A surrogate that outlives the real entity is a failure.
+
+!> Both projection APIs are explicit and marked experimental. Don't try to auto-classify unknown menus or entities. Unsupported is safer than an exploitable inventory or interaction.
+
+For writing your first basic provider, see [write an adapter](write-an-adapter.md). For the testing checklist, see [testing and publishing](testing-and-publishing.md).

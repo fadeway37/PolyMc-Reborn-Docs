@@ -1,29 +1,33 @@
 # Configuration reference
 
-> **For:** server administrators
+The config file is `config/polymc-reborn/config.json`. Schema version 1 requires every field. Unknown keys, comments, wrong types, or out-of-range values are errors — not silent ignores.
 
-The strict JSON file is `config/polymc-reborn/config.json`. Schema version 1 requires every field. Unknown fields, comments, wrong types, and out-of-range values are errors. Stop, edit, run `/pmcr config validate`, and restart.
+Stop the server, edit, run `/pmcr config validate`, and restart.
 
-| Key | Type | Default | Meaning |
+## All fields
+
+| Key | Type | Default | What it controls |
 |---|---|---|---|
-| `schema_version` | integer, `1` | `1` | Configuration schema. |
-| `enabled` | boolean | `true` | Enable planning and services. |
-| `generate_resource_pack` | boolean | `true` | Build client presentation resources. |
-| `resource_pack_policy` | `REQUIRED`, `OPTIONAL`, `DISABLED` | `REQUIRED` | Whether clients must accept the pack. |
-| `persistent_mappings` | boolean | `true` | Reuse assignments across restarts. |
-| `safe_mode` | boolean | `true` | Refuse or quarantine instead of guessing. |
-| `log_decision_chains` | boolean | `true` | Keep reasons for reports and logs. |
-| `packet_fallback_enabled` | boolean | `false` | Reserved; true currently warns and is a no-op. |
-| `creative_reverse_mapping_enabled` | boolean | `false` | Unsafe unfinished path; true is rejected. |
-| `override_native_polymer` | boolean | `false` | Dangerous global gate; a narrow rule is also required. |
-| `report_formats` | unique array of `json` and/or `markdown` | both | Generated report formats. |
-| `cache_limits.max_entries` | integer 1–1,000,000 | `4096` | Cache entry limit. |
-| `cache_limits.max_bytes` | integer 1–4,294,967,296 | `67108864` | Cache bytes, 64 MiB default. |
-| `resource_extraction_limits.max_files` | integer 1–1,000,000 | `10000` | Extraction file count. |
-| `resource_extraction_limits.max_single_file_bytes` | integer 1–268,435,456 | `8388608` | Per-file limit, 8 MiB default. |
-| `resource_extraction_limits.max_total_bytes` | integer 1–8,589,934,592 | `268435456` | Total limit, 256 MiB default. |
+| `schema_version` | int (must be `1`) | `1` | Schema version |
+| `enabled` | bool | `true` | Master on/off for planning and services |
+| `generate_resource_pack` | bool | `true` | Build the resource pack |
+| `resource_pack_policy` | `REQUIRED` / `OPTIONAL` / `DISABLED` | `REQUIRED` | Whether clients must accept the pack |
+| `persistent_mappings` | bool | `true` | Reuse assignments across restarts |
+| `safe_mode` | bool | `true` | Refuse/quarantine instead of guessing |
+| `log_decision_chains` | bool | `true` | Keep reasons for reports and logs |
+| `packet_fallback_enabled` | bool | `false` | Reserved; `true` warns but does nothing |
+| `creative_reverse_mapping_enabled` | bool | `false` | Unsafe; `true` is rejected on startup |
+| `override_native_polymer` | bool | `false` | Global gate — also needs a narrow rule |
+| `report_formats` | array of `json` and/or `markdown` | both | Which report formats to generate |
+| `cache_limits.max_entries` | int (1–1,000,000) | `4096` | Max cache entries |
+| `cache_limits.max_bytes` | int (1–4,294,967,296) | `67108864` | Max cache size (64 MiB) |
+| `resource_extraction_limits.max_files` | int (1–1,000,000) | `10000` | Max extracted files |
+| `resource_extraction_limits.max_single_file_bytes` | int (1–268,435,456) | `8388608` | Max per-file (8 MiB) |
+| `resource_extraction_limits.max_total_bytes` | int (1–8,589,934,592) | `268435456` | Max total (256 MiB) |
 
-The single-file limit cannot exceed the total. A complete default file is:
+Single-file limit must not exceed total limit.
+
+## Default config (complete)
 
 ```json
 {
@@ -47,4 +51,4 @@ The single-file limit cannot exceed the total. A complete default file is:
 }
 ```
 
-All settings are startup configuration. Plan- and service-affecting changes require restart, and configuration never overrides dependency versions.
+All settings are startup-only. Plan-affecting changes require restart, and configuration never overrides dependency versions.

@@ -1,43 +1,49 @@
 # 兼容性报告
 
-> **适合：** 服务器管理员
-
-兼容性报告回答两个实际问题：“玩家能收到哪些内容？”以及“这个对象为什么显示成这样？”它记录已冻结计划；生成报告不会改动计划。
+兼容性报告回答两个实际问题："玩家能看到什么？"以及"为什么这个东西长这样？"它记录的是已冻结的计划——生成报告从不改变服务器的行为。
 
 ## 生成报告
 
-管理员执行：
-
-```text
+```
 /pmcr report
 ```
 
-默认配置会在 `config/polymc-reborn/reports/` 下写出 JSON 和 Markdown。JSON 适合工具读取，Markdown 更适合人读。只需要一种时可用 `/pmcr report json` 或 `/pmcr report markdown`。报告采用稳定顺序，前后 Diff 才容易检查。
+报告写入 `config/polymc-reborn/reports/`，同时生成 JSON（给工具用）和 Markdown（给人看）。只要一种格式：
 
-先看不支持和错误项，再看玩家实际会用到的回退项。原生项目数量很多，也不能证明每种交互都能工作。
+```
+/pmcr report json
+/pmcr report markdown
+```
 
-## 解释一个 Registry ID
+先从 **unsupported** 和 **error** 条目看起。然后检查玩家实际会用到的内容的 fallback 条目。一大堆 native 条目好看，但证明不了任何真实交互。
 
-Registry ID 是对象在注册目录中的唯一名称，例如：
+## 解释单个物品
 
-```text
+```
 /pmcr why farmersdelight:tomato
 ```
 
-查看结果里的 ID、状态、胜出的 Provider 层级、客户端形式和决策说明。具体文字会随构建变化，应以自己服务器的值为准，不要照截图逐字比对。
+输出给你 status、胜出的 provider tier、客户端表示形式和决策说明。具体措辞因构建版本而异——读*你的服务器*说的，别拿截图对。
 
-- `NATIVE`：模组已经提供 Polymer 行为，默认受到保护。
-- `PROFILE`：JSON 兼容性 Profile 提供了已知规则。
-- `FALLBACK`：选择了保守原版载体。真实身份和玩法正确时，这不一定是故障。
-- `UNSUPPORTED`：没有安全客户端形式。不要强行给普通客户端使用。
-- `ERROR`：规划失败，使用前要保存报告并排查。
+| 状态 | 含义 |
+|---|---|
+| `NATIVE` | 模组已提供 Polymer 行为。默认受保护。 |
+| `EXPLICIT` | 专用适配器做了经过测试的选择。 |
+| `PROFILE` | 数据型 JSON 配置文件匹配到了。 |
+| `HEURISTIC` | 自动规则识别到安全模式。 |
+| `LEGACY` | 移植的旧 PolyMc 注册提供了候选项。 |
+| `FALLBACK` | 保守的原版载体。只要身份和机制正确就没问题。 |
+| `UNSUPPORTED` | 没有安全的客户端形式——别强推。 |
+| `ERROR` | 计划失败。停止并调查。 |
 
-完整状态还包括 `EXPLICIT`、`LEGACY` 和 `HEURISTIC`，人话示例见[状态与术语](../reference/statuses-and-terms.md)。
+## 把结果变成行动
 
-## 根据结果行动
+| 如果状态是... | 那么... |
+|---|---|
+| `FALLBACK` | 正常测试——名字、堆叠、使用、丢弃/捡起、重连。可能完全没问题。 |
+| `UNSUPPORTED` | 通常需要显式适配器，不是换个资源包能解决的。 |
+| `NATIVE` 但外观有问题 | 检查 `override_native_polymer`——它应该保持 `false`，除非你有非常具体的理由。 |
 
-食物是 `FALLBACK` 时，要实测名称、堆叠、使用、丢弃捡回和重连。GUI 或实体是 `UNSUPPORTED` 时，通常需要明确 Adapter，而不是再换一个资源包。原生映射被意外替换时检查 `override_native_polymer`；除非狭窄规则与危险全局开关都经过明确批准，它应保持 `false`。
+诊断码相关：`/pmcr diagnostics why <code>` 和 `/pmcr diagnostics list <mod-id>` 帮助定位到特定模组。
 
-`/pmcr diagnostics why <code>` 用于解释诊断代码，`/pmcr diagnostics list <mod-id>` 用于筛选某个模组的诊断；它们和解释 Registry 对象映射不是一回事。
-
-报告仍可能包含 Mod ID、配置选择和运维细节，公开前要人工检查。需要更安全的材料集合时看[支持与安全](support-and-security.md)。
+!> 报告可能包含模组 ID、配置细节和运行数据。公开发布前先检查。如需安全分享，用脱敏后的 support bundle——看[支持与安全](support-and-security.md)。

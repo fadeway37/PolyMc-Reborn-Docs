@@ -1,24 +1,28 @@
 # Requirements and versions
 
-> **For:** server administrators and mod developers
+This is the single source of truth for version requirements. Every value is exact — "or newer" doesn't apply here.
 
-This is the single version matrix for the current product source. Values are exact unless a row says otherwise.
-
-| Component | Required version | Official source |
+| Component | Required version | Get it from |
 |---|---|---|
-| Minecraft | `26.1.2` exactly | [Minecraft](https://www.minecraft.net/) |
-| Java | Metadata accepts 25 or newer; project toolchain is Java 25 | [Java downloads](https://adoptium.net/) |
-| Fabric Loader | `0.19.3` | [Fabric server installation](https://fabricmc.net/use/server/) |
-| Fabric API | `0.155.2+26.1.2` | [Exact Modrinth version](https://modrinth.com/mod/fabric-api/version/uLkEd5dr) |
-| Polymer | `0.16.5+26.1.2` | [Exact bundled version](https://modrinth.com/mod/polymer/version/tqJUyql2) |
+| Minecraft | `26.1.2` | [Minecraft](https://www.minecraft.net/) |
+| Java | 25 (project toolchain) | [Adoptium](https://adoptium.net/) |
+| Fabric Loader | `0.19.3` | [Fabric installer](https://fabricmc.net/use/server/) |
+| Fabric API | `0.155.2+26.1.2` | [Modrinth](https://modrinth.com/mod/fabric-api/version/uLkEd5dr) |
+| Polymer | `0.16.5+26.1.2` (bundled) | [Modrinth](https://modrinth.com/mod/polymer/version/tqJUyql2) |
 | PolyMc Reborn | `0.4.0-rc.2+26.1.2` | [GitHub Releases](https://github.com/fadeway37/PolyMc-Reborn/releases) |
 
-PolyMc Reborn requires `polymer-core`, `polymer-blocks`, `polymer-resource-pack`, `polymer-virtual-entity`, and `polymer-registry-sync-manipulator` at `0.16.5`. The official bundled Polymer JAR supplies them. Although metadata expresses some lower bounds, later files are not documented as tested; stay on the exact pins.
+PolyMc Reborn requires these specific Polymer modules at `0.16.5`: `polymer-core`, `polymer-blocks`, `polymer-resource-pack`, `polymer-virtual-entity`, and `polymer-registry-sync-manipulator`. The bundled Polymer JAR includes all of them.
 
-## Release channel
+## Release status
 
-RC2 is a release candidate, not stable. At verification time its GitHub Release was still a draft, so ordinary users have no public supported JAR link. Do not substitute a mirror.
+RC2 is a **release candidate, not stable**. At the time we verified this page, the GitHub Release was still a draft — meaning there's no public download link. Don't substitute a mirror.
 
-The runtime's `about` and initialization text currently use hard-coded `0.4.0-rc.1+26.1.2` even when build metadata is RC2. This known text mismatch cannot identify an artifact; verify its trusted source and metadata.
+?> **Known text bug:** The runtime's `about` command and startup log print `0.4.0-rc.1` even when your build metadata says `0.4.0-rc.2`. This is a cosmetic issue in the product — verify your artifact from its trusted source, not from the log output.
 
-Original PolyMc must not be installed beside Reborn, and PolyMc-Extra is explicitly incompatible. Ordinary clients use matching Minecraft `26.1.2` without server content mods. The Farmer’s Delight exact stack is in the [walkthrough](../getting-started/farmers-delight-tutorial.md).
+## What NOT to install together
+
+- **Original PolyMc** — conflicts with Reborn. Remove it.
+- **PolyMc-Extra** — explicitly incompatible. Remove it.
+- **Server content mods on the client** — ordinary clients use matching Minecraft `26.1.2` with no server content mods installed.
+
+For the exact stack used in our test walkthrough, see the [Farmer's Delight tutorial](../getting-started/farmers-delight-tutorial.md).

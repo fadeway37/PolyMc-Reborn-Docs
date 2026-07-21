@@ -1,25 +1,58 @@
-# Modded content does not work
+# Modded content doesn't work
 
-> **For:** server administrators and mod developers
+The server-side object and what the client sees are two different things. A plain-looking item can still work correctly — the real modded object is on the server. And a pretty model doesn't prove the behavior is safe.
 
-The server object and the client's presentation are separate. A plain model can still operate correctly because the real modded item remains on the server. Conversely, a good-looking model does not prove its transaction or behavior is safe.
+Start with:
 
-Start with `/pmcr why <registry-id>` and test on a copied world.
+```
+/pmcr why <registry-id>
+```
 
-## Items and blocks
+Then test on a copied world.
 
-For an item, test give, stack, move between slots, use, drop/pickup, death or storage if relevant, and reconnect. Check the displayed identity after the pack loads. A `FALLBACK` carrier can be acceptable; `UNSUPPORTED` must not be forced.
+## Items
 
-For a block, verify placement, breaking, drops, collision, state changes, and reconnect. Complex shapes, block entities, client renderers, and interactive state cannot be inferred reliably. A visually full cube is not proof that collision or behavior matches.
+For any item, run through this checklist:
+
+1. Give it to yourself: `/give @s <registry-id> 1`
+2. Move it between inventory slots
+3. Use it (eat, right-click, etc.)
+4. Drop it and pick it back up
+5. If relevant: store it in a chest, die with it, check after reconnect
+
+A `FALLBACK` carrier with a correct name and working behavior is fine. `UNSUPPORTED` must not be forced onto players.
+
+## Blocks
+
+Place it, break it, check the drops. Verify collision, state changes (rotation, waterlogging), and reconnect persistence. A visually full cube doesn't mean collision or behavior matches. Complex shapes, block entities, and interactive states can't be reliably inferred.
 
 ## GUIs
 
-A GUI is an interactive screen. The server must remain authoritative for slots, clicks, permissions, and transactions. A resource pack cannot invent client code for a custom screen. If no explicit GUI projection adapter exists, use a supported vanilla menu form or mark the screen unsupported. Duplication, accepting an invalid click, or displaying a slot the server does not own is a safety failure.
+A GUI is an interactive screen — this is the dangerous territory. The server must stay authoritative for every slot, click, and transaction. If no explicit GUI projection adapter exists for a screen:
+
+- Use a supported vanilla menu form instead
+- Mark the screen as unsupported
+
+Duplicating items, accepting invalid clicks, or showing a slot the server doesn't own is a safety failure, not a cosmetic bug.
 
 ## Entities
 
-An entity projection gives a real server entity a client-understood visible form. Movement, metadata, tracking, interaction, damage, and removal all need explicit handling. A model that appears once but desynchronizes later is not compatible. Stop testing if the entity duplicates, becomes untrackable, or accepts an invalid interaction.
+Entity projections give a real server entity a vanilla-visible form. Test:
+- Spawning and tracking range
+- Movement, metadata changes, dimension changes
+- Damage, use, and attack interactions
+- Passengers and equipment
+- Reconnect persistence
 
-## What to do next
+If the entity duplicates, becomes untrackable, or accepts an invalid interaction, stop testing. The projection is not safe.
 
-`NATIVE` should normally be left to the mod's Polymer support. `PROFILE` can describe known data-only rules. GUI and entity behavior usually needs code in an adapter. Save the report, minimal reproduction, and exact ID, then use the [adapter guide](../development/write-an-adapter.md) or [ask for help](ask-for-help.md).
+## What next?
+
+| Status | Action |
+|---|---|
+| `NATIVE` | Leave it alone — the mod's Polymer support handles it |
+| `PROFILE` | Data-only rules are fine for simple classification |
+| `UNSUPPORTED` (GUI/Entity) | Needs code in an adapter, not a config tweak |
+| `UNSUPPORTED` (Item/Block) | Save the report, the minimal reproduction, and the exact ID |
+
+For writing an adapter, see the [adapter guide](../development/write-an-adapter.md). For GUI/entity specifics, see [GUI and entity adapters](../development/gui-and-entity-adapters.md). If you're stuck, [ask for help](ask-for-help.md).

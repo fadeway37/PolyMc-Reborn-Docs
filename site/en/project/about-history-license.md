@@ -1,15 +1,26 @@
 # Project, history, and license
 
-> **For:** server administrators and project contributors
+PolyMc Reborn started as a fork of [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc) and is now independently maintained for a newer Minecraft generation and architecture. The name records that history — it doesn't imply the original authors endorse or participate in this fork.
 
-PolyMc Reborn began as a fork of [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc). It is now independently maintained for a different Minecraft generation and architecture. The name records that history; it does not imply that the original authors endorse, maintain, or participate in this fork.
+## What we kept
 
-The project preserves the goal of making selected server-side modded content usable by clients that do not install the same content mods. Its current design keeps real registry objects authoritative and uses controlled Polymer overlays, immutable planning, persistent mappings, explicit projections, and fail-closed diagnostics. It does not reproduce the old runtime wholesale.
+The core goal is the same: let selected server-side modded content work for players who don't install those content mods. The current design keeps real registry objects authoritative, uses controlled Polymer overlays, and adds immutable planning, persistent mappings, explicit projections, and fail-closed diagnostics.
 
-[Polymer](https://github.com/Patbox/polymer) is a separate upstream project and provides the client-presentation backend. PolyMc Reborn adds policy, compatibility planning, reporting, and migration while protecting native Polymer behavior.
+## Relationship to other projects
 
-PolyMc-Extra is a different project. Its source is not copied here, and product metadata declares it incompatible. Do not install it beside PolyMc Reborn.
+**[Polymer](https://github.com/Patbox/polymer)** is the separate upstream project that provides the client-presentation backend. PolyMc Reborn adds policy, compatibility planning, reporting, and migration on top — while protecting native Polymer behavior.
 
-PolyMc Reborn and this documentation use `LGPL-3.0-or-later`. Adapted upstream files retain their existing copyright and license headers. The product repository's `LICENSE`, `NOTICE.md`, and `THIRD_PARTY_NOTICES.md` are the authoritative legal texts and attributions. Artwork from the original project is not reused without confirmed compatible licensing.
+**PolyMc-Extra** is a different project. No source is copied from it, and product metadata declares it incompatible. Don't install it alongside PolyMc Reborn.
 
-Use the [product repository](https://github.com/fadeway37/PolyMc-Reborn) for current source, releases, notices, and contribution history.
+## License
+
+Both PolyMc Reborn and this documentation are `LGPL-3.0-or-later`. Adapted upstream files retain their existing copyright and license headers.
+
+The authoritative legal texts live in the product repository:
+- `LICENSE`
+- `NOTICE.md`
+- `THIRD_PARTY_NOTICES.md`
+
+Artwork from the original project is not reused without confirmed compatible licensing.
+
+For source code, releases, and contribution history, head to the [product repository](https://github.com/fadeway37/PolyMc-Reborn).

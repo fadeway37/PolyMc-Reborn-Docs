@@ -1,12 +1,10 @@
 # Write an adapter
 
-> **For:** adapter authors
-
-A compatibility provider solves cases where you know a specific item or block can use a safe client form. Register it before planning, return a decision only for content you own or explicitly support, and return empty for everything else.
+A **CompatibilityProvider** is your way of telling PolyMc Reborn: "I know this specific item or block — here's a safe vanilla form to use." Write one when a JSON profile isn't enough and you need code-level decisions.
 
 ## Minimal provider
 
-This example handles one material item and one simple full-cube block. Replace IDs and asset paths with real registered content that you have tested.
+Here's a provider that handles one item and one simple block. Replace the IDs and paths with your own tested content.
 
 ```java
 public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
@@ -51,21 +49,44 @@ public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
 }
 ```
 
-Add imports from `io.github.polymcreborn.api` plus `java.util.List` and `java.util.Optional`. Register the class under the `polymc-reborn` Fabric entrypoint.
+You'll need imports from `io.github.polymcreborn.api` plus `java.util.List` and `java.util.Optional`. Register this class under the `polymc-reborn` Fabric entrypoint in your `fabric.mod.json`.
 
-## What each choice means
+## What each piece means
 
-The stable namespaced provider ID appears in reports and persistence. `ProviderTier.EXPLICIT` puts a purpose-built adapter ahead of profiles and automatic rules, but behind protected native behavior. The strategy must be one the backend understands. `minecraft:paper` is only a visible carrier; it does not convert the server item to paper. Resource dependencies must use real normalized asset paths.
+| Thing | Explanation |
+|---|---|
+| Provider ID | A stable namespaced name. Shows up in reports and persistence. Use your mod's namespace. |
+| `ProviderTier.EXPLICIT` | Puts your adapter above profiles and automatic rules, but below native Polymer. |
+| Strategy | A backend-understood name for how to present content. `semantic-item-material` and `textured-full-cube` are examples. |
+| Carrier | The vanilla item the client sees. `minecraft:paper` is only a visual stand-in — it doesn't turn the real item into paper. |
+| Resources | Asset paths for the generated resource pack. Use normalized paths relative to your mod's assets. |
 
-The block example is appropriate only after proving it is a true safe full cube for every matched state. A block with collision, orientation, waterlogging, block-entity rendering, or interactive state needs narrower state decisions or must remain unsupported. Do not copy this branch for an arbitrary block.
+## Block safety
+
+The block example only works if you've proven it's a real safe full cube for **every matched state**. If the block has:
+- Complex collision or shapes
+- Orientation or waterlogging
+- Block entity rendering
+- Interactive state
+
+...then you need narrower state decisions, or the block should stay unsupported. Don't copy-paste this branch for an arbitrary block.
 
 ## Common mistakes
 
-- Matching a namespace or class so broadly that future untested content is accepted.
-- Returning `EXPLICIT` without real interaction and reconnect tests.
-- Mutating a registry inside `evaluate`; evaluation must be side-effect free and deterministic.
-- Depending on provider iteration order instead of the documented tier and stable IDs.
-- Replacing `NATIVE` content by enabling the global override. Native replacement requires both the global gate and a narrow rule.
-- Declaring a resource path that is missing or whose bytes change between identical builds.
+- **Matching too broadly** — a namespace wildcard that catches untested future content
+- **No reconnect test** — an item looks right on first join but corrupts after relog
+- **Mutating registries** — `evaluate()` must be side-effect free and deterministic
+- **Relying on iteration order** — providers compete by tier and stable ID, not call order
+- **Overriding native content** — native Polymer is protected. Overriding needs both the global gate and a narrow rule
+- **Missing or variable resources** — asset paths must exist and be deterministic
 
-After starting a test server, run `/pmcr why examplemod:token` and `/pmcr why examplemod:safe_cube`, inspect the report, then follow [testing and publishing](testing-and-publishing.md).
+## Verify your adapter
+
+After starting a test server:
+
+```
+/pmcr why examplemod:token
+/pmcr why examplemod:safe_cube
+```
+
+Check the report, then follow [testing and publishing](testing-and-publishing.md) for the full verification checklist.

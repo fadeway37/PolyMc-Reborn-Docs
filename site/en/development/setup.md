@@ -1,34 +1,37 @@
 # Development setup
 
-> **For:** mod developers and project contributors
+Writing an adapter for PolyMc Reborn? An adapter is a small server-side mod that tells PolyMc Reborn how to present content it knows about. Here's how to set up your dev environment.
 
-PolyMc Reborn targets one toolchain: Java 25, Minecraft `26.1.2` with official names, Fabric Loader `0.19.3`, and the exact dependency pins in the product repository. An adapter is a small server-side integration that tells PolyMc Reborn how to present content it understands.
+## Prerequisites
+
+- Java 25
+- Minecraft `26.1.2` with official (Mojang) mappings
+- Fabric Loader `0.19.3`
+- The exact dependency pins in the product repository
 
 ## Build the project
 
-Clone the [product repository](https://github.com/fadeway37/PolyMc-Reborn) and enter it. Confirm Java before Gradle.
+Clone the [product repository](https://github.com/fadeway37/PolyMc-Reborn) and build it:
 
-PowerShell:
-
+**PowerShell:**
 ```powershell
 java -version
 .\gradlew.bat javaToolchains
 .\gradlew.bat build
 ```
 
-Linux:
-
+**Linux:**
 ```bash
 java -version
 ./gradlew javaToolchains
 ./gradlew build
 ```
 
-A working environment reports Java 25, resolves the configured toolchain, and completes the build without substituting Yarn mappings or dynamic dependency versions. Read the repository's `CONTRIBUTING.md` before changing product code; it lists the checks appropriate to each change.
+If `java -version` says 25, the toolchain resolves, and the build completes, you're ready.
 
-## Depend on the public API
+## Add the API dependency
 
-An independent server mod can compile against:
+Your adapter depends on the PolyMc Reborn API at compile time. In `build.gradle`:
 
 ```groovy
 dependencies {
@@ -36,9 +39,9 @@ dependencies {
 }
 ```
 
-`compileOnly` means the server's PolyMc Reborn mod supplies API classes at runtime; do not bundle a second API copy. The coordinate uses Java 25 and official Minecraft `26.1.2` names. The release candidate is currently a draft, so publishing availability must be confirmed before expecting a public repository to resolve it.
+`compileOnly` means you compile against the API but don't bundle it — the server's PolyMc Reborn mod provides API classes at runtime.
 
-In `fabric.mod.json`, declare `"environment": "server"`, exact Minecraft, and a compatible `polymc-reborn` dependency. Register your class under the `polymc-reborn` entrypoint:
+In `fabric.mod.json`, declare your mod as server-side and register under the PolyMc Reborn entrypoint:
 
 ```json
 {
@@ -48,6 +51,14 @@ In `fabric.mod.json`, declare `"environment": "server"`, exact Minecraft, and a 
 }
 ```
 
-Implement `PolyMcRebornEntrypoint`. Providers, resources, GUI adapters, and entity adapters must register during their callbacks before the corresponding plan or registry freezes. A command cannot add them later.
+## Implement the entrypoint
 
-Start with [architecture in plain language](architecture-in-plain-language.md), then build the minimal provider in [write an adapter](write-an-adapter.md).
+Create a class that implements `PolyMcRebornEntrypoint`. Providers, resource contributors, GUI adapters, and entity adapters all register during their callbacks — before the plan freezes. A command can't add them after startup.
+
+?> Registration is front-loaded during init for a reason. Changing the carrier for an item already in someone's inventory would make different players see different things. The plan freezes once, intentionally.
+
+## What to read next
+
+1. [Architecture explained](architecture-in-plain-language.md) — how the pieces fit together
+2. [Write an adapter](write-an-adapter.md) — your first CompatibilityProvider
+3. [Testing and publishing](testing-and-publishing.md) — verification and release

@@ -1,23 +1,36 @@
 # 第一次启动
 
-> **适合：** 新手服主、服务器管理员
+PolyMc Reborn 第一次启动时，会按顺序做几件事：读取你的配置，问每个已安装的适配器它能支持什么，挑选每种内容的客户端展示形式，然后冻结这些选择。冻结后的结果就是**映射计划（mapping plan）**。命令可以查看它，但在线期间任何东西都不能偷偷修改它。
 
-第一次启动时，PolyMc Reborn 会读取配置，询问已安装的兼容扩展能处理什么，为客户端选择显示形式，随后把本次运行的选择锁定下来。这个结果叫“映射计划”。命令可以查看它，但不能在玩家在线时悄悄改写。
+## 阅读启动日志
 
-## 按顺序看启动过程
+1. 启动服务器，等 "Done" 出现。
+2. 找到 PolyMc Reborn 的初始化行。（它可能显示 `0.4.0-rc.1` 而你的 JAR 是 `0.4.0-rc.2`——这是个已知的文字 Bug。验证你的构建产物要从来源确认，不要依赖日志。）
+3. 找 `pre-start plan registered` 和 `final plan locked` 消息。数量取决于你装的模组。
+4. 如果在 `final plan locked` *之前*看到错误，启动失败。
 
-1. 启动服务器，等到 “Done” 后再连接。
-2. 找到 PolyMc Reborn 初始化日志。当前源码即使构建元数据为 `0.4.0-rc.2+26.1.2`，这里仍显示 `0.4.0-rc.1+26.1.2`。这是已知文字不一致，不能用它判断产物来源；应另外核对。
-3. 查找包含 `pre-start plan registered` 和 `final plan locked` 的消息。数量取决于已安装模组。
-4. 最终计划锁定前出现错误时，把这次启动视为失败。
+## 生成了什么
 
-运行后会建立 `config/polymc-reborn/`。`config.json` 是主配置，`compat.d/` 放声明式 Profile，`mappings-v1.json` 保存持久映射，`reports/` 放报告，`support/` 放脱敏支持包，`backups/mappings/` 放映射备份。有些目录会在第一次使用时才出现。不要为刷新外观而删除 `mappings-v1.json`。
+首次运行后，`config/polymc-reborn/` 目录下会有这些关键文件：
 
-## 执行第一组检查
+| 路径 | 是什么 |
+|---|---|
+| `config.json` | 主配置 |
+| `compat.d/` | 声明式兼容性配置文件 |
+| `mappings-v1.json` | 持久映射记录 |
+| `reports/` | 兼容性报告 |
+| `support/` | 脱敏后的支持包 |
+| `backups/mappings/` | 映射备份 |
 
-控制台命令不写斜杠：
+有些只在使用时才出现。
 
-```text
+!> **永远不要删 `mappings-v1.json`** 来"刷新"外观。这个文件记录了哪些原版替身被分配给哪些模组对象。删掉它可能改变物品外观、耗尽替身池、或断开世界和已保存状态的关联。
+
+## 运行首次检查
+
+服务器控制台（不加斜杠）或游戏内管理员（加 `/`）：
+
+```
 pmcr about
 pmcr config validate
 pmcr diagnostics status
@@ -25,18 +38,26 @@ pmcr mapping status
 pmcr report
 ```
 
-游戏内管理员在前面加 `/`。正常结果是 `about` 能回应、配置验证成功、诊断和映射状态可读，`reports/` 下写出 JSON 与 Markdown 报告。这些检查不会修改已锁定计划。
+正常结果：`about` 返回版本信息、配置验证通过、诊断和映射状态可读、报告出现在 `reports/` 下。
 
-## 连接普通客户端
+## 连接一个干净客户端
 
-使用未安装服务端内容模组的 Minecraft `26.1.2` 客户端，并接受生成的资源包。默认 `REQUIRED` 策略下，拒绝或下载失败会阻止预期显示链路；`OPTIONAL` 下玩家可能仍能进入，但会看到普通载体、缺少名称或模型。
+用 Minecraft `26.1.2` 客户端连接，**不要安装**服务端的任何内容模组。接受资源包。
 
-选择一个已安装内容的 ID，执行：
+?> 默认 `REQUIRED` 策略下，拒绝资源包就进不了。`OPTIONAL` 下玩家能进，但物品可能显示为无名字无模型的原始替身。
 
-```text
-/pmcr why namespace:path
+连接后，测试一个具体内容：
+
+```
+/pmcr why farmersdelight:tomato
 ```
 
-Registry ID 是 Minecraft 给内容使用的唯一名称。命令会解释为什么得到原生、明确适配、Profile、启发式、回退、不支持或错误结果。回退可能是有意采用的安全普通外观；不支持表示系统拒绝猜测。
+输出会解释为什么选择了 native、explicit、profile、heuristic、fallback、unsupported 或 error 的结果。fallback 可能没问题——它只是有意识地用了保守的原版替身，服务端身份和行为都正常。unsupported 意味着 PolyMc Reborn 拒绝猜测。
 
-修改策略前看[资源包](../administration/resource-packs.md)，处理存储前看[映射与恢复](../administration/mappings-and-recovery.md)，也可以继续做[Farmer’s Delight 实战](farmers-delight-tutorial.md)。
+## 接下来
+
+| 如果你想... | 看... |
+|---|---|
+| 了解资源包策略 | [资源包](../administration/resource-packs.md) |
+| 管理映射存储 | [映射和恢复](../administration/mappings-and-recovery.md) |
+| 测试真实内容模组 | [Farmer's Delight 实战教程](farmers-delight-tutorial.md) |

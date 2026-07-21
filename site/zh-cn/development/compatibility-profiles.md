@@ -1,10 +1,12 @@
-# 兼容性 Profile
+# 兼容配置文件
 
-> **适合：** Adapter 作者、服务器管理员
+兼容配置文件是一个声明窄范围、纯数据规则的 JSON 文件。当你不需要任何 Java 代码时用它——比如"把这个测试过的物品分类为食物"或"这个确切方块使用 textured full cube"。配置文件不能执行代码、检查文件或创建 GUI 交互。
 
-Profile 是针对已知狭窄兼容规则的纯数据 JSON 文件。不需要 Java 行为时很合适，例如把一个实测物品归类为食物。它不能执行代码、任意读取文件，也不能编造 GUI 事务。
+## 文件放哪儿
 
-文件放在 `config/polymc-reborn/compat.d/`。最小完整示例：
+放在 `config/polymc-reborn/compat.d/` 下。每个文件就是一个配置。
+
+## 最小配置文件
 
 ```json
 {
@@ -14,7 +16,7 @@ Profile 是针对已知狭窄兼容规则的纯数据 JSON 文件。不需要 Ja
   "target_version": "1.2.3",
   "optional_dependencies": [],
   "priority": 0,
-  "description": "Classify the tested example food item",
+  "description": "将已测试的示例食物物品分类",
   "rules": [
     {
       "match": {
@@ -32,8 +34,36 @@ Profile 是针对已知狭窄兼容规则的纯数据 JSON 文件。不需要 Ja
 }
 ```
 
-能用精确 ID 就不要用宽匹配。Schema 还允许禁用自动映射、实测的 `textured-full-cube` 方块策略、准确原版回退状态、实体替换和 GUI 分类。Schema 中存在某种动作，不代表任意目标都安全。
+### 字段概览
 
-验证配置并重启，再执行 `/pmcr why examplemod:food` 和 `/pmcr report`。除非 `NATIVE`、`EXPLICIT` 等更高层级合理胜出，命中结果应为 `PROFILE`。计划冻结后才放入的文件不会影响本次运行。
+| 字段 | 做什么 |
+|---|---|
+| `id` | 唯一名称。用你模组的命名空间。 |
+| `target_mod` | 适用于哪个模组。 |
+| `target_version` | 你测试过的确切模组版本。模组更新时同步更新。 |
+| `priority` | 数字越高越优先。默认 0 多数情况够用。 |
+| `rules[].match` | 目标内容。优先用 `exact_id`——安全且可预测。 |
+| `rules[].action` | 对匹配到的内容做什么。 |
 
-`override_native_polymer` 应保持 `false`。狭窄规则设为 true 后仍需要危险全局门控，两者组合必须经过明确测试和评审。不要用宽泛 Glob 覆盖未来内容。Profile 应与实测模组版本一起管理，ID 或行为变化后重新测试。
+### 可用操作
+
+- `item_carrier_category` — 分类物品为 food、tool 等
+- `disabled` — 显式禁用某 ID 的自动映射
+- `textured-full-cube` — 方块策略（仅限测试过的安全立方！）
+- `exact_fallback_state` — 特定原版方块状态 fallback
+- `entity_replacement` — 实体替身
+- `gui_classification` — GUI 类型提示
+
+Schema 中有这些操作不代表特定目标一定安全。测试它。
+
+## 使用配置文件
+
+1. 在 `compat.d/` 下创建文件
+2. 运行 `/pmcr config validate`
+3. 重启服务器
+4. 运行 `/pmcr why examplemod:food`
+5. 状态预期为 `PROFILE`（除非更高级别如 `NATIVE` 合法胜出）
+
+?> 加载到运行中的服务器的配置文件无法影响已冻结的计划。始终要重启。
+
+!> 配置文件的规则中保持 `override_native_polymer: false`。设为 `true` 仍然需要主配置中的危险全局开关。别用宽泛的 glob 模式去覆盖未来的内容。配置文件和你测试过的模组版本一起维护版本号。

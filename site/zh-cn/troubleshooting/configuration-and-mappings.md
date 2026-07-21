@@ -1,23 +1,45 @@
 # 配置与映射问题
 
-> **适合：** 服务器管理员
+改 JSON 或恢复映射之前先停服。始终保留失败的文件——损坏从来不是静默覆盖的理由。
 
-修改 JSON 或恢复映射前先停服，并保留失败文件。损坏不等于可以悄悄拿空状态覆盖。
+## 配置 schema 错误
 
-## 配置 Schema 错误
+服务器能稳定运行时先跑 `/pmcr config validate`。常见失败：
+- 未知键或字段名拼错
+- 值类型不对（该是数字的写了字符串）
+- 无效 enum 值
+- 不安全组合
 
-服务器能安全保持运行时执行 `/pmcr config validate`。未知键、错误类型、无效枚举和不安全组合都会失败。按[配置参考](../reference/configuration.md)比对准确字段，不要把旧版整份配置盖到当前 Schema 上。
+对照[配置参考](../reference/configuration.md)。别把整个旧配置粘贴覆盖新 schema——改具体字段。
 
-## Profile 不生效
+## 配置文件不生效
 
-文件应放在 `config/polymc-reborn/compat.d/`，并符合兼容性 Profile Schema。Profile 是声明式 JSON，只能选择已知显示形式，不能运行脚本。检查目标 Mod ID 和 Registry ID，验证后重启。Provider 与 Profile 必须在计划冻结前注册，因此运行中复制文件不会改写计划。
+如果 `compat.d/` 下的兼容性配置文件没起作用：
 
-## 原生 Polymer 保护
+1. 文件必须是符合 profile schema 的有效 JSON
+2. 检查目标 mod ID 和 registry ID 完全匹配
+3. 验证，然后重启——计划冻结之后加载的配置文件无法影响运行中的计划
 
-模组自带 Polymer 行为默认胜出。`override_native_polymer=true` 只是危险全局门控，还需要狭窄规则明确授权替换。规则没能覆盖原生内容，通常表示保护正常工作，不是优先级坏了。
+?> 配置文件是声明式 JSON，选择已知表示形式。它们不能执行脚本。把文件拷贝到运行中的服务器不会改写已冻结的计划。
 
-## 容量与回滚
+## 原生 Polymer 保护没被覆盖
 
-载体或方块状态容量耗尽时，应停止增加映射，用 `/pmcr mapping diff` 和 `dry-run` 找出变化。不要靠 Packet Fallback、Creative Reverse Mapping 或全局原生覆盖制造不存在的容量。
+模组自带的原生 Polymer 行为默认胜出。这是刻意设计的——我们在保护它。`override_native_polymer: true` 只是一个全局开关。你还需要一个窄的授权规则。如果某条规则没覆盖原生内容，那是保护系统在正常工作。
 
-变更错误时，停止玩家活动，选择已知备份，执行 `/pmcr mapping rollback <backup-id>`，按流程重启，再验证和实测。世界、模组集合和映射必须属于同一套。如果没有有效备份，保留原文件并[求助](ask-for-help.md)。
+## 容量和回滚
+
+如果载体或方块状态容量耗尽：
+
+1. 停止添加映射。
+2. 用 `/pmcr mapping diff` 和 `dry-run` 找出消耗点在哪儿。
+3. 别开启 packet fallback、creative reverse mapping 或 native override 来"创造"容量。它们不能。
+
+处理坏的变更：
+
+1. 停止玩家活动。
+2. 选一个已知的备份 ID。
+3. 运行 `/pmcr mapping rollback <backup-id>`。
+4. 按重启指示操作。
+5. 验证并测试。
+
+!> 世界、模组组和映射必须来自同一个备份。混用可能丢失内容。如果没有有效备份，保留好原始文件然后[求助](ask-for-help.md)。

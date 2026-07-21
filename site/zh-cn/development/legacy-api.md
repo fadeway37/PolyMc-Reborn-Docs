@@ -1,27 +1,35 @@
-# 迁移旧 API
+# 迁移旧版 API
 
-> **适合：** Adapter 作者
+PolyMc Reborn 保留了原 TheEpicBlock/PolyMc API 中的部分熟悉概念，让移植变得可行。但这只是源码级别的兼容——你不能直接丢旧 JAR 进去就指望它工作。
 
-PolyMc Reborn 保留了 TheEpicBlock/PolyMc 的部分源码概念，让移植更可控。它不会让旧扩展 JAR 与 Minecraft `26.1.2` 二进制兼容。
+## 源码兼容 vs 二进制兼容
 
-## 源码兼容不等于二进制兼容
+**源码兼容**意味着熟悉的名字如 `PolyMcEntrypoint` 或 `PolyRegistry` 有等效的替代品可以重新编译。**二进制兼容**意味着旧 JAR 原封不动地加载——而跨旧的 Minecraft 类、映射和字节码来说，这是不可能的。
 
-源码兼容表示 `PolyMcEntrypoint`、`PolyRegistry` 等熟悉名称有适配形式，修改代码后可以重新编译。二进制兼容则表示旧 JAR 不改就能加载。旧 Minecraft 类、方法描述符、Mapping、Loader API 和字节码都已变化，因此不可能直接实现。
+## 预期什么
 
-建立迁移分支，改到 Java 25 和 Minecraft `26.1.2` 官方名称，移除 Yarn，再针对当前 Reborn API 编译。不要把旧 PolyMc JAR 与 Reborn 同时安装。
+- 在你的适配器中创建迁移分支。
+- 迁移到 Java 25 和官方 Minecraft `26.1.2` 映射。去掉 Yarn。
+- 对照当前 Reborn API 编译。别把旧 PolyMc JAR 和 Reborn 放一起。
 
-## Bridge 保留了什么
+## 旧版桥接支持什么
 
-旧 `polymc` Entrypoint 和 `registerPolys` 注册阶段仍会加载。适配后的 `registerItemPoly`、`registerGlobalItemPoly`、`registerBlockPoly`、`registerEntityPoly`、`registerGuiPoly` 和模组资源贡献可以向新的冻结计划提供候选。
+旧版 `polymc` entrypoint 和 `registerPolys` 阶段被加载。适配后的 `registerItemPoly`、`registerGlobalItemPoly`、`registerBlockPoly`、`registerEntityPoly`、`registerGuiPoly` 可向新冻结计划提供候选项。
 
-这不保留旧 Mixin 实现。旧物品和方块转换会成为 Polymer Overlay。实体和 GUI 注册仍是旧映射/分类候选，不会自动变成新的受保护实体 Adapter 或权威容器 Adapter；这些交互必须明确移植。
+**不保留的内容：**
+- 旧 Mixin 实现
+- 物品和方块的转换变成 Polymer overlay——不是旧字节码补丁
+- 实体和 GUI 注册变为分类候选项——不是自动的受保护适配器
+- 通用旧 helper、自动任意 GUI/实体推断、trusted-modded 计划、纯客户端渲染
 
-## 建议路线
+## 推荐移植路径
 
-1. 先用 `polymc` Entrypoint 和适配的 `io.github.theepicblock.polymc.api` 包完成最小源码移植并重新编译。
-2. 替换旧 Minecraft 导入和实现类型转换，所有内容都在初始化阶段注册。
-3. 启动测试服，确认 `/pmcr why` 和报告中旧决定显示为 `LEGACY`。
-4. 测试扩展涉及的资源、物品组件、方块状态、GUI 事务、实体、持久化和恶意输入。
-5. 新代码逐步迁移到 `PolyMcRebornEntrypoint`、`CompatibilityProvider`、`ResourceContributor` 和明确 Projection API。
+1. 用 `polymc` entrypoint 和适配后的 `io.github.theepicblock.polymc.api` 包，重新编译最小的源码移植版。
+2. 替换旧 Minecraft 导入和实现转换。初始化期间注册所有内容。
+3. 启动测试服。旧版决策应在 `/pmcr why` 和报告中显示为 `LEGACY`。
+4. 测试资源、物品组件、方块状态、GUI 交易、实体、持久化和恶意输入。
+5. 新工作迁移到 `PolyMcRebornEntrypoint`、`CompatibilityProvider`、`ResourceContributor` 和显式投影 API。
 
-旧包只是迁移表面，不是新功能首选 API。通用旧 Helper、任意 GUI/实体自动猜测、可信模组客户端计划和客户端专用渲染器都没有恢复。适配文件必须保留上游版权与许可证声明。
+旧版包是迁移桥——不是新功能的首选 API。从头写适配器的话，建议从[开发环境](setup.md)和[编写适配器](write-an-adapter.md)开始。
+
+?> 在适配文件中保留上游版权和许可声明。原作者代码应当有适当的署名。

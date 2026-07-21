@@ -1,32 +1,67 @@
-# Architecture in plain language
+# Architecture explained
 
-> **For:** mod developers
+Let's walk through what actually happens when PolyMc Reborn starts with a content mod installed. No jargon dumps — just the concepts you need to write an adapter.
 
-Suppose the server owns `farmersdelight:tomato`. It must remain a real Tomato because Farmer’s Delight decides its food behavior, recipe use, stack, and saved identity. An ordinary client does not know that registry ID, so it receives a vanilla item form it can decode plus pack resources that help identify it. That visible form is a projection, not a replacement of the server object.
+## The problem
 
-## The four useful names
+Your server has `farmersdelight:tomato`. Farmer's Delight decides its food behavior, recipe use, stack size, and saved identity. A vanilla client has never heard of `farmersdelight:tomato` — it can't decode that registry ID. So we need to show the client something it *can* understand, while keeping the real Tomato on the server.
 
-A `ContentDescriptor` is the factual card for one registered server object: registry ID, owning mod, content type, and analyzed attributes. It does not contain a client implementation.
+That "something" is called a **projection** — a vanilla-safe form that stands in for the real object. It's not a replacement. The server still owns the real Tomato.
 
-A `CompatibilityProvider` examines that card and may propose a `MappingDecision`. The decision names a strategy, client carrier, resources, confidence, degradation, warnings, and a reason chain. Providers propose; they do not mutate registries or send packets.
+## The big picture
 
-The planner evaluates providers in a stable order and freezes the selected decisions into a `MappingPlan`. Native Polymer behavior comes first by default, followed by narrowly authorized administrator, explicit, legacy, profile, heuristic, fallback, and unsupported tiers.
+```
+Modded content (farmersdelight:tomato)
+          │
+          ▼
+   ContentDescriptor        ←─ "Here are the facts about this item"
+          │
+          ▼
+  CompatibilityProvider(s)  ←─ "I can handle this one! Use paper as carrier"
+          │
+          ▼
+       The Planner          ←─ Picks winners, freezes the plan
+          │
+          ▼
+    Polymer Backend         ←─ Creates vanilla overlays + resource pack
+          │
+          ▼
+   Vanilla Client           ←─ Sees minecraft:paper with Tomato name/texture
+```
 
-A backend applies the frozen decision. The Polymer backend creates the client overlay and resources while the real server registrations remain authoritative. Keeping the public contracts backend-neutral prevents Polymer implementation types from leaking into every adapter.
+## The four key pieces
 
-## Lifecycle
+**ContentDescriptor** — a fact card for one registered object. It records the registry ID, owning mod, content type (item, block, etc.), and analyzed attributes. It doesn't contain client code — it's just metadata.
 
-1. Fabric and the content mods register their real objects.
-2. `PolyMcRebornEntrypoint` callbacks register providers, resources, and explicit projections.
-3. PolyMc Reborn analyzes content and asks providers for candidates.
-4. The planner chooses deterministically, persists relevant assignments, and freezes the plan.
-5. The backend applies client-facing behavior and builds deterministic resources.
-6. Commands and reports explain the result; they do not mutate the frozen plan.
+**CompatibilityProvider** — reads a ContentDescriptor and proposes a **MappingDecision**. The decision says: "use this strategy, this vanilla carrier item, these resource paths." Providers propose. They never mutate registries or send packets.
 
-This order is why late registration is rejected. An online command changing the carrier for an item already in player inventories would make different clients disagree.
+**The planner** — collects all providers' proposals, evaluates them in a fixed order, and locks in the winners as the **MappingPlan**. Native Polymer behavior gets first priority, then explicit adapters, then profiles, heuristics, fallbacks, and finally unsupported.
 
-## Safety boundary
+**The backend** — takes the frozen plan and applies it. For us, that's Polymer, which creates the client-side overlays and resource pack. The API keeps backend details abstract so your adapter code doesn't depend on Polymer internals.
 
-Unknown clients are treated as vanilla. Native Polymer support is protected. Unsafe content becomes `UNSUPPORTED` or a conservative `FALLBACK` instead of being guessed. GUI transactions remain tied to the real container, and entity interaction targets the real server entity. Creative reverse mapping, general packet transformation, and trusted-modded passthrough are not active escape hatches.
+## The lifecycle (in order)
 
-Use a profile for bounded data rules, a provider for programmatic item or block knowledge, and explicit GUI/entity adapters when transactions or interactions are involved.
+1. Fabric and content mods register their real objects.
+2. `PolyMcRebornEntrypoint` callbacks fire — adapters register providers, resources, and explicit projections.
+3. PolyMc Reborn analyzes all content and asks providers for proposals.
+4. The planner picks winners deterministically, persists mappings, and **freezes** the plan.
+5. The backend applies the plan — builds client forms and resource pack assets.
+6. Commands and reports let you inspect the result. Nothing can change the frozen plan.
+
+This order is why late registration fails. You can't add a provider from a command because the plan is already frozen by then.
+
+## Safety boundaries
+
+- Unknown clients are treated as vanilla. No "trusted modded passthrough" mode.
+- Native Polymer behavior is protected by default. Overriding it requires both a global gate and a narrow rule.
+- Unsafe content becomes `UNSUPPORTED` or a conservative `FALLBACK`. We don't guess.
+- GUI transactions stay bound to the real server container. Entity interactions target the real server entity.
+- There's no creative reverse mapping, no general packet transformation. Those escape hatches don't exist.
+
+## Choosing the right tool
+
+| When you need... | Use... |
+|---|---|
+| Data-only classification (e.g., "this item is food") | A [compatibility profile](compatibility-profiles.md) |
+| Programmatic item/block decisions | A [CompatibilityProvider](write-an-adapter.md) |
+| Interactive screens or entity behavior | [GUI/entity adapters](gui-and-entity-adapters.md) |

@@ -1,27 +1,36 @@
 # 支持与安全
 
-> **适合：** 服务器管理员
+出问题时，support bundle 收集一套脱敏后的诊断信息，别人调查问题就用这些——不需要交出你的世界、日志或私人数据。命令生成本地 ZIP，从不上传任何东西。
 
-支持包会收集排查 PolyMc Reborn 通常需要的少量脱敏诊断。它只在本地生成，命令不会上传。
+## 生成 bundle
 
-执行：
-
-```text
+```
 /pmcr support bundle
 ```
 
-`/pmcr support bundle status` 可查看生成状态。压缩包写到 `config/polymc-reborn/support/polymc-reborn-support.zip`。
+存档在 `config/polymc-reborn/support/polymc-reborn-support.zip`。检查最后一次 bundle：
 
-## 包里有什么
+```
+/pmcr support bundle status
+```
 
-服务会收集脱敏配置、诊断策略与报告、运行摘要和一份说明过滤内容的脱敏清单。设计上会排除世界、玩家标识、网络地址、凭据、密钥、模组 JAR、进程环境和原始日志。
+## 里面有什么
 
-自动排除只是安全层，不代表可以不看就上传。打开 ZIP，逐个阅读文件，删除不适合目标位置的内容，只分享给真正参与排查的人。如果有人一开始就要求整个世界、Token、私钥或完整未脱敏环境，应停下来。
+bundle 包含脱敏后的配置、诊断报告、运行时摘要，以及一份描述哪些内容被脱敏的清单。设计上会**排除**：
 
-## 普通 Bug 还是安全问题？
+- 世界和玩家数据
+- 玩家标识和 IP 地址
+- 凭证、密钥、令牌
+- 模组 JAR
+- 原始日志
+- 进程环境变量
 
-普通行为故障按[如何求助](../troubleshooting/ask-for-help)整理，脱敏后可以提交公共 Issue。应包含精确版本、最小复现、相关 Registry ID、报告，以及预期和实际结果。
+!> 排除只是安全层，不是让你不看就分享。打开 ZIP，读每个文件，移除任何你不愿意分享的内容。如果有人第一步就找你要世界文件、令牌、私钥或完整的未脱敏环境——停下来。这不是合理的支持请求。
 
-安全漏洞可能造成未授权访问、数据泄露、权限绕过或恶意输入。请通过产品仓库的[私密 Security Advisory 表单](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)报告。不要在文档 Issue 中公开可用攻击方法或秘密。
+## Bug 还是安全问题？
 
-支持包不是世界备份，不能恢复服务器。日常备份要另外保存，回滚请使用[映射与恢复](mappings-and-recovery.md)。
+**普通问题：** 按[求助指南](../troubleshooting/ask-for-help)操作。附上确切版本、最小复现步骤、涉及的 Registry ID、你的报告、以及发生的和预期的区别。
+
+**安全问题**（未授权访问、数据泄露、权限绕过、有害输入）：通过产品仓库的[安全公告表单](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)私下报告。不要公开贴漏洞或机密信息。
+
+?> Support bundle 不是世界备份。日常备份请单独维护。回滚用[映射与恢复](mappings-and-recovery.md)。

@@ -1,29 +1,58 @@
 # 服务器无法启动
 
-> **适合：** 服务器管理员
-
-从第一条失败开始查，不要盯着后面连锁产生的最后一条。先使用备份副本，并在真正启动 Minecraft 的同一个终端或服务账户中执行 `java -version`。
+从**第一条**错误开始排查，不是最后那条。始终先在备份副本上操作。
 
 ## Java 和版本错误
 
-支持的运行时是 Java 25。精确组合为 Minecraft `26.1.2`、Fabric Loader `0.19.3`、Fabric API `0.155.2+26.1.2`、Polymer `0.16.5+26.1.2` 和 PolyMc Reborn `0.4.0-rc.2+26.1.2`。替换不匹配 JAR，不要修改依赖元数据绕过 Fabric 检查。
+支持的运行时是 Java 25。从启动 Minecraft 的同一个终端或服务账户运行：
 
-如果交互终端的 `java -version` 正确，服务启动却失败，要查看服务实际调用的可执行文件。主机面板和系统服务可能选择了另一套 Java。
+```
+java -version
+```
 
-## 依赖和冲突
+第一行必须是 25。如果交互式跑着没错但服务启动失败，那你的面板或系统服务可能用了另一个 Java。
 
-检查 `mods/`，每个必需 JAR 只能有一份。Polymer bundled JAR 要提供所需模块。移除原 PolyMc 和 PolyMc-Extra；产品元数据明确声明与 PolyMc-Extra 冲突。不要为了缺失依赖加入来路不明的镜像或整包库。
+你的确切版本组合：
 
-排查冲突时复制服务器，把副本缩减到 Fabric API、Polymer 和 PolyMc Reborn。能启动后，再按有记录的小组逐步加回内容模组。不要在唯一正式世界中做缩减。
+| 组件 | 版本 |
+|---|---|
+| Minecraft | `26.1.2` |
+| Fabric Loader | `0.19.3` |
+| Fabric API | `0.155.2+26.1.2` |
+| Polymer | `0.16.5+26.1.2` |
+| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
+
+替换不匹配的 JAR。别编辑模组元数据来绕过 Fabric 的版本检查。
+
+## 依赖与冲突错误
+
+检查 `mods/` 文件夹：
+
+- 每个需要的 JAR 一份——别重复
+- Polymer bundled JAR 必须存在（它提供所有必需的模块）
+- 没有原 PolyMc、没有 PolyMc-Extra（它们被声明为不兼容）
+
+要隔离冲突，复制服务器，把副本精简到只剩 Fabric API、Polymer 和 PolyMc Reborn。如果能启动，再一小批一小批加回内容模组。千万不要在唯一的生产世界做这个。
 
 ## 配置错误
 
-`config/polymc-reborn/config.json` 会拒绝未知字段和错误类型。保留损坏文件，按[配置参考](../reference/configuration.md)比对；服务器能安全保持运行后再执行 `pmcr config validate`。`creative_reverse_mapping_enabled=true` 会被拒绝。`packet_fallback_enabled=true` 会警告，但不会变成可用的通用转换器。
+PolyMc Reborn 拒绝 `config.json` 中的未知字段、错误类型和不安全值。如果改配置后服务器启动不了：
 
-`compat.d/` 下的 Profile 必须符合 Schema，且不能含脚本。可在测试副本中只移走新加的 Profile 来确认问题，不要把所有配置一起丢弃。
+1. 保留坏文件——先别覆盖。
+2. 对照[配置参考](../reference/configuration.md)。
+3. 等服务器能稳定运行时再跑 `pmcr config validate`。
+
+常见错误：
+- `creative_reverse_mapping_enabled: true` — 启动时被拒绝
+- `packet_fallback_enabled: true` — 警告但实际无效
+- `compat.d/` 下的配置文件不符合 schema 或包含非 JSON 内容
+
+测试配置文件问题时，在测试副本上只移出新增的配置文件。别扔掉全部配置。
 
 ## Mapping Store 错误
 
-`mappings-v1.json` 损坏或不一致时，PolyMc Reborn 会安全关闭，而不是悄悄替换成空文件。保留原文件、`backups/mappings/` 和第一条错误。世界、模组集合、配置和映射必须从同一套备份恢复。不要删除存储后继续运行。
+如果 `mappings-v1.json` 损坏或不一致，PolyMc Reborn 会 fail-closed，而不是默默替换它。保留文件、`backups/mappings/` 文件夹和第一条错误。从**同一个配套备份**中恢复世界、模组组、配置和映射。
 
-收集第一条错误后，如果服务器能安全启动，可以生成支持包；否则按[如何求助](ask-for-help.md)提交脱敏验证材料。
+!> 别删掉存储然后继续。这就像因为一张表报错就删掉整个数据库。
+
+收集到第一条错误后，如果服务器能安全启动就生成 support bundle。否则，带着你脱敏后的验证证据去[求助](ask-for-help.md)。

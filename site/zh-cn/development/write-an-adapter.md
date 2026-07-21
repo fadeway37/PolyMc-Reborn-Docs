@@ -1,12 +1,10 @@
-# 编写 Adapter
+# 编写适配器
 
-> **适合：** Adapter 作者
-
-当你确定某个物品或方块可以使用安全客户端形式时，可以编写 Compatibility Provider。它必须在规划前注册，只为自己拥有或明确支持的内容返回决定，对其余内容返回空。
+**CompatibilityProvider** 是你告诉 PolyMc Reborn 的方式："我知道这个特定物品或方块——这儿有个安全的原版形式。"当 JSON 配置文件不够用、需要代码级别的决策时就用它。
 
 ## 最小 Provider
 
-下面同时处理一个材料物品和一个简单完整立方体。请换成已经注册并真正测试过的 ID 与资源路径。
+下面是一个处理一个物品和一个简单方块的 provider。把 ID 和路径替换成你自己测试过的内容。
 
 ```java
 public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
@@ -51,21 +49,44 @@ public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
 }
 ```
 
-补上 `io.github.polymcreborn.api` 下的导入，以及 `java.util.List`、`java.util.Optional`。在 Fabric `polymc-reborn` Entrypoint 下注册这个类。
+需要从 `io.github.polymcreborn.api` 导入对应的类，再加上 `java.util.List` 和 `java.util.Optional`。在 `fabric.mod.json` 中通过 `polymc-reborn` Fabric entrypoint 注册这个类。
 
-## 每个选择代表什么
+## 每个选择的含义
 
-稳定的 Namespace Provider ID 会进入报告和持久状态。`ProviderTier.EXPLICIT` 让专用 Adapter 排在 Profile 和自动规则前，但仍在受保护原生行为之后。策略必须是后端理解的类型。`minecraft:paper` 只是可见载体，不会把服务端物品变成纸。资源依赖必须指向真实、规范的资源路径。
+| 项 | 解释 |
+|---|---|
+| Provider ID | 一个稳定的命名空间化名字。出现在报告和持久化中。用你模组的命名空间。 |
+| `ProviderTier.EXPLICIT` | 把你的适配器放在配置文件和自动规则之上，但在原生 Polymer 之下。 |
+| Strategy | 后端理解的一个名字，表示如何呈现内容。`semantic-item-material` 和 `textured-full-cube` 是例子。 |
+| Carrier | 客户端看到的原版物品。`minecraft:paper` 只是视觉替身——它并不会把真实物品变成纸。 |
+| Resources | 给生成资源包的素材路径。使用相对于你模组 assets 的规范化路径。 |
 
-只有在证明所有命中状态都是安全完整立方体后，才能使用方块分支。带碰撞差异、朝向、含水状态、方块实体渲染或交互状态的方块，需要更狭窄的状态决定，或者保持不支持。不要把这段复制给任意方块。
+## 方块安全
+
+方块示例仅当你证明了它在**每一个匹配状态**下都是真正安全的实心立方时才适用。如果方块有：
+- 复杂碰撞或形状
+- 旋转或含水
+- 方块实体渲染
+- 交互状态
+
+...那么你需要更窄的状态决策，否则方块应该保持 unsupported。别把这段分支复制粘贴到任意方块上。
 
 ## 常见错误
 
-- 按整个 Namespace 或类宽泛匹配，让未来未测试内容自动通过。
-- 没做交互和重连测试就返回 `EXPLICIT`。
-- 在 `evaluate` 中修改 Registry；评估必须无副作用且结果确定。
-- 依赖 Provider 遍历偶然顺序，而不是规定层级和稳定 ID。
-- 为替换 `NATIVE` 打开全局覆盖。原生替换必须同时有全局门控和狭窄规则。
-- 声明不存在的资源路径，或让相同构建的资源字节不稳定。
+- **匹配范围太广**——命名空间通配符捕获了未经测试的未来内容
+- **没做重连测试**——物品首次连接看起来对，但重连后损坏
+- **在 evaluate 中修改注册表**——`evaluate()` 必须无副作用且确定
+- **依赖遍历顺序**——provider 按 tier 和稳定 ID 竞争，不是按调用顺序
+- **覆盖原生内容**——原生 Polymer 受保护。覆盖需要全局开关加窄规则
+- **缺失或可变的资源**——素材路径必须存在且确定
 
-启动测试服后执行 `/pmcr why examplemod:token` 和 `/pmcr why examplemod:safe_cube`，阅读报告，再按[验证与发布](testing-and-publishing.md)继续。
+## 验证你的适配器
+
+启动测试服后：
+
+```
+/pmcr why examplemod:token
+/pmcr why examplemod:safe_cube
+```
+
+检查报告，然后按[测试与发布](testing-and-publishing.md)做完整的验证清单。

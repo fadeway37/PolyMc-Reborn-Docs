@@ -1,31 +1,53 @@
 # PolyMc Reborn
 
-> **适合：** 新手服主、服务器管理员
+PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和游戏规则，同时把它们以原版客户端能理解的形式展示给玩家。
 
-PolyMc Reborn 让 Fabric 服务器继续保存真实的模组物品和玩法，同时把受支持的内容显示成普通 Minecraft 客户端能理解的形式。玩家通过这条兼容路径连接时，不必安装 PolyMc Reborn，也不必安装服务器上的内容模组。服务器会为物品、方块、菜单或实体选择安全的原版外观，并可发送资源包补充名称和模型。
+核心思路很简单：你的服务器跑着 Farmer's Delight 之类的内容模组，玩家用普通的、没装模组的 Minecraft 加入。服务器把模组内容翻译成原版友好的替身——配合资源包补充名字和贴图。你的玩家什么额外的都不用装。
 
-Fabric 是服务器加载模组的工具。Polymer 是把服务端内容转换成客户端可见形式的服务端工具包。PolyMc Reborn 在 Polymer 之上增加兼容规划、持久映射、诊断报告和恢复能力；真实对象和游戏逻辑始终由服务器决定。
+底层技术上，PolyMc Reborn 使用 [Polymer](https://github.com/Patbox/polymer) 来做实际的客户端展示工作。我们在此基础上增加了兼容规划、规则引擎、持久映射、诊断报告和恢复工具。
 
-## 它适合你的服务器吗？
+?> **PolyMc Reborn** = 规划器 + 规则引擎。**Polymer** = 把服务端内容转成原版可见形式的后端。我们不替代 Polymer，我们坐在它上面。
 
-如果你使用完全匹配的 Minecraft 和 Fabric 版本，并准备逐项验证要加入的服务端内容，可以考虑使用。它能处理不少普通物品和安全方块状态，会优先保留模组自带的 Polymer 支持，也允许开发者为特殊内容编写明确的 Adapter。
+## 适合你的服务器吗？
 
-它不保证任意 Fabric 模组都能工作。客户端专用渲染器无法自动复制，复杂方块、交互界面和实体通常需要专门支持。遇到无法安全处理的内容时，系统会拒绝或采用保守外观，不会凭空猜测。准备公开开服前，请先看[已知限制](reference/known-limitations.md)。
+以下情况适合用 PolyMc Reborn：
+- 你跑的是完全匹配的 Minecraft 和 Fabric 版本（往下看）
+- 你打算逐个验证指定的服务端内容，用原版客户端测试
+- 你能接受物品有时看起来像原版替身（但它在服务器上仍然*是*那个真实模组物品）
+
+以下情况不太适合：
+- 你指望所有 Fabric 模组开箱即用——做不到
+- 你需要自定义模型、动画、交互界面跟模组原版一模一样——这些需要写适配器代码
+- 你在运营公开服务器，但还没测试过你的具体模组组合
+
+正式开服前先看[已知限制](reference/known-limitations.md)。
 
 ## 从哪里开始
 
-- 已经有 Fabric 服务端：走一遍[十分钟快速开始](getting-started/quick-start.md)。
-- 第一次搭服务器：从[从零安装](getting-started/install-from-scratch.md)开始。
-- 想做一次完整实测：使用[Farmer’s Delight 实战教程](getting-started/farmers-delight-tutorial.md)。
-- 遇到故障：从[排障决策树](troubleshooting/start-here.md)开始。
-- 准备开发扩展：先看[开发环境](development/setup.md)。
+- **已经有 Fabric 服务器？** → [十分钟快速开始](getting-started/quick-start.md)
+- **从零搭服务器？** → [从零安装](getting-started/install-from-scratch.md)
+- **想跑一个真实测试？** → [Farmer's Delight 实战教程](getting-started/farmers-delight-tutorial.md)
+- **出问题了？** → [排查问题](troubleshooting/start-here.md)
+- **写适配器？** → [开发环境](development/setup.md)
 
-## 下载状态
+## 版本要求
 
-正式下载入口是 [PolyMc Reborn Releases 页面](https://github.com/fadeway37/PolyMc-Reborn/releases)。当前产品版本为 `0.4.0-rc.2+26.1.2`，但对应 GitHub Release 仍是草稿。草稿不会作为普通公开下载显示，因此目前没有可供一般用户直接安装的公开稳定版或候选版 JAR。不要从随机转载站获取同名文件。[版本要求](reference/requirements-and-versions.md)记录了准确的软件组合；公开 Release 可用后也会在那里更新。
+| 组件 | 版本 |
+|---|---|
+| Minecraft | `26.1.2` |
+| Java | 25 |
+| Fabric Loader | `0.19.3` |
+| Fabric API | `0.155.2+26.1.2` |
+| Polymer | `0.16.5+26.1.2` |
+| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
 
-## 项目关系
+!> **下载说明：** RC2 目前是草稿版本——还没有公开下载。等正式发布后，从 [GitHub Releases 页面](https://github.com/fadeway37/PolyMc-Reborn/releases) 获取。别去镜像转载站下载同名文件。
 
-PolyMc Reborn 最初 Fork 自 TheEpicBlock/PolyMc，目前由独立团队维护；这不表示原作者认可或参与本项目。Polymer 是本项目使用的独立上游后端。PolyMc-Extra 也是不同的项目，而且会与本模组冲突。
+## 项目背景
 
-源码和问题跟踪位于[产品仓库](https://github.com/fadeway37/PolyMc-Reborn)。项目沿革、署名与许可见[项目信息](project/about-history-license.md)。
+PolyMc Reborn 最初 Fork 自 [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc)，现在由独立团队维护。原作者不参与本项目。
+
+- **Polymer** 是我们依赖的独立上游项目，作为后端。
+- **PolyMc-Extra** 是另一个项目，跟我们的冲突——别同时装。
+
+源码和 Issue 跟踪在[产品仓库](https://github.com/fadeway37/PolyMc-Reborn)。项目沿革、署名与许可见[项目信息](project/about-history-license.md)。

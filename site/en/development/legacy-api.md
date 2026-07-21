@@ -1,27 +1,35 @@
 # Migrate the legacy API
 
-> **For:** adapter authors
+PolyMc Reborn keeps some familiar concepts from the original TheEpicBlock/PolyMc API to make porting easier. But this is source-level compatibility only — you can't just drop an old JAR in and expect it to work.
 
-PolyMc Reborn preserves selected source concepts from TheEpicBlock/PolyMc to make a port manageable. It does not make an old extension JAR binary-compatible with Minecraft `26.1.2`.
+## Source compatibility vs. binary compatibility
 
-## Source compatibility is not binary compatibility
+**Source compatibility** means a familiar class name like `PolyMcEntrypoint` or `PolyRegistry` has an equivalent that you can recompile against. **Binary compatibility** would mean an old JAR loads unchanged — and that's impossible across old Minecraft classes, mappings, and bytecode differences.
 
-Source compatibility means a familiar name such as `PolyMcEntrypoint` or `PolyRegistry` has an adapted equivalent that can be recompiled after code changes. Binary compatibility would mean an old JAR loads unchanged. That is impossible across old Minecraft classes, method descriptors, mappings, Loader APIs, and bytecode.
+## What to expect
 
-Create a migration branch, move to Java 25 and official Minecraft `26.1.2` names, remove Yarn, and compile against the current Reborn API. Do not install the old PolyMc JAR beside Reborn.
+- Create a migration branch on your adapter.
+- Move to Java 25 and official Minecraft `26.1.2` mappings. Remove Yarn.
+- Compile against the current Reborn API. Don't install the old PolyMc JAR alongside Reborn.
 
-## What the bridge carries
+## What the legacy bridge supports
 
-The legacy `polymc` entrypoint and `registerPolys` registration phase are loaded. Adapted `registerItemPoly`, `registerGlobalItemPoly`, `registerBlockPoly`, `registerEntityPoly`, `registerGuiPoly`, and mod-resource contributions can feed candidates into the new frozen plan.
+The legacy `polymc` entrypoint and `registerPolys` phase are loaded. Adapted methods like `registerItemPoly`, `registerGlobalItemPoly`, `registerBlockPoly`, `registerEntityPoly`, and `registerGuiPoly` can feed candidates into the new frozen plan.
 
-That does not preserve the old Mixin implementation. Legacy item and block conversions become Polymer overlays. Entity and GUI registrations remain legacy mapping/classification candidates; they do not automatically become the new guarded entity or authoritative-container adapters. Port those interactions explicitly.
+What's **not** preserved:
+- Old Mixin implementations
+- Item and block conversions become Polymer overlays — not old bytecode patches
+- Entity and GUI registrations become classification candidates — not automatic guarded adapters
+- General old helpers, automatic arbitrary GUI/entity inference, trusted-modded plans, and client-only renderers
 
-## Recommended path
+## Recommended migration path
 
-1. Recompile the smallest source port with the `polymc` entrypoint and adapted `io.github.theepicblock.polymc.api` package.
+1. Recompile the smallest possible source port using the `polymc` entrypoint and adapted `io.github.theepicblock.polymc.api` package.
 2. Replace old Minecraft imports and implementation casts. Register everything during initialization.
-3. Start a test server and confirm legacy decisions appear as `LEGACY` in `/pmcr why` and reports.
-4. Test resources, item components, block states, GUI transactions, entities, persistence, and hostile inputs relevant to the extension.
-5. Move new work to `PolyMcRebornEntrypoint`, `CompatibilityProvider`, `ResourceContributor`, and explicit projection APIs.
+3. Start a test server. Legacy decisions should appear as `LEGACY` in `/pmcr why` and reports.
+4. Test resources, item components, block states, GUI transactions, entities, persistence, and hostile inputs.
+5. Move new work to `PolyMcRebornEntrypoint`, `CompatibilityProvider`, `ResourceContributor`, and the explicit projection APIs.
 
-The legacy package is a migration surface, not the preferred API for new features. General old helpers, automatic arbitrary GUI/entity inference, trusted-modded plans, and client-only renderers are not restored. Keep upstream copyright and license notices in adapted files.
+The legacy package is a bridge — not the preferred API for new features. For a fresh adapter, start with [development setup](setup.md) and [write an adapter](write-an-adapter.md).
+
+?> Keep upstream copyright and license notices in adapted files. The original authors' code deserves proper attribution.

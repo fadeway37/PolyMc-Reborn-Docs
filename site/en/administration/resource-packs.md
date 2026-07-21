@@ -1,33 +1,40 @@
 # Resource packs
 
-> **For:** server administrators
+PolyMc Reborn keeps the real modded object on the server. The resource pack it generates gives the client names, textures, and models so the vanilla stand-in is recognizable. The pack changes presentation only — the server-side registry identity and mechanics are untouched.
 
-PolyMc Reborn keeps the real modded object on the server. A generated resource pack supplies client-side names, textures, and models so its safe vanilla representation is easier to recognize. The pack changes presentation, not the server object's registry identity or mechanics.
+## Choosing a policy
 
-## Choose a policy
+The setting is `resource_pack_policy` in `config/polymc-reborn/config.json`. Change it while the server is stopped, then restart.
 
-Set `resource_pack_policy` in `config/polymc-reborn/config.json` and restart.
-
-| Value | Player experience | When it fits |
+| Policy | Player experience | When to use it |
 |---|---|---|
-| `REQUIRED` | The player must accept and download the pack. Refusal or failure stops the intended connection path. | Default and safest choice for a server that relies on generated models or names. |
-| `OPTIONAL` | The player can refuse and may still join. Plain carriers, missing models, or incomplete names are expected after refusal. | A test or server where degraded presentation is acceptable. |
-| `DISABLED` | PolyMc Reborn does not offer the generated pack. | Diagnosis or an environment that provides presentation another controlled way. |
+| `REQUIRED` | Player **must** accept and download the pack. Refusal or failure blocks the connection. | The default. Use this for any server where presentation matters. |
+| `OPTIONAL` | Player can refuse and still join. Items may show plain carriers and missing names. | Testing, or servers where degraded presentation is acceptable. |
+| `DISABLED` | PolyMc Reborn doesn't even offer the pack. | Diagnosis, or if you're providing equivalent assets another way. |
 
-`generate_resource_pack` controls generation separately. Turning generation off without providing equivalent assets does not make custom visuals work. Validate the file with `/pmcr config validate` and restart; pack configuration is not applied by rewriting the frozen plan while the server is running.
+Turn off `generate_resource_pack` separately if you need to. But turning it off without providing your own assets means custom visuals simply won't work. Validate with `/pmcr config validate` after editing, then restart.
 
-## Verify delivery
+?> Pack configuration is only read at startup. You can't change it on a running server.
 
-Join with one clean Minecraft `26.1.2` client. Under `REQUIRED`, accept the prompt. Wait for the client to finish loading before judging items. Then run `/pmcr client-profile <player>` as an administrator to inspect the established client path, and test a known registry ID with `/pmcr why <registry-id>`.
+## Checking that packs work
 
-A successful pack has stable content and a stable hash for the same inputs. The hash lets the client distinguish a new pack from one already cached. Repeated regeneration with no configuration, mod-set, or resource change is a reason to inspect reports; manually renaming the output does not repair its contents.
+Join with a clean Minecraft `26.1.2` client. Under `REQUIRED`, accept the prompt and wait for it to finish loading before judging how items look. Then:
+
+```
+/pmcr client-profile <player>
+/pmcr why farmersdelight:tomato
+```
+
+A healthy pack produces stable content and a stable hash for the same inputs. If the hash keeps changing with no configuration or mod changes, something's wrong.
 
 ## Common problems
 
-- **The player refuses:** `REQUIRED` should prevent continuing; `OPTIONAL` allows a visibly degraded session.
-- **Download fails:** confirm the server-provided location is reachable from the player's network and that proxies are not returning an HTML error page instead of the pack.
-- **Old model remains:** disconnect, remove only that server's cached pack on the client, then reconnect. Do not delete the server Mapping Store.
-- **Missing model or magenta texture:** verify the pack was accepted, inspect the client log for the named asset, rebuild with `/pmcr pack build`, and reconnect.
-- **Pack keeps changing:** compare the mod set, configuration, compatibility profiles, generated reports, and hash between starts.
+- **Player refuses the pack:** Under `REQUIRED`, they shouldn't be able to join. Under `OPTIONAL`, expect degraded visuals.
+- **Download fails:** Check that the server's URL is reachable from the player's network. Proxies sometimes return HTML error pages instead of the ZIP.
+- **Old model still showing:** Disconnect, delete *only* this server's cached pack from the client, then reconnect. Don't touch the server's Mapping Store.
+- **Magenta/black missing texture:** The pack was either not accepted or an asset reference couldn't resolve. Check the client log, rebuild with `/pmcr pack build`, reconnect.
+- **Pack keeps changing:** Compare your mod set, config, profiles, reports, and hashes between starts.
 
-`/pmcr pack build` requests pack work but does not authorize unsafe mappings. If one object remains plain after a valid pack loads, inspect that object with `/pmcr why`; it may intentionally use a fallback. Continue with [resource-pack troubleshooting](../troubleshooting/resource-pack-or-models.md).
+`/pmcr pack build` triggers a rebuild but doesn't authorize unsafe mappings. If one object stays plain after a valid pack loads, run `/pmcr why` on it — it might be a deliberate fallback, not a bug.
+
+For deeper pack troubleshooting, see [resource-pack problems](../troubleshooting/resource-pack-or-models.md).

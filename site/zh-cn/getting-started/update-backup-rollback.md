@@ -1,42 +1,60 @@
 # 更新、备份与回滚
 
-> **适合：** 服务器管理员
+模组更新可能改变 Minecraft 识别内容的方式。PolyMc Reborn 把模组物品的客户端展示方案保存在**映射存储（Mapping Store）**，也就是 `mappings-v1.json` 里，这样更新后物品不会莫名其妙改变外观。这个文件是运行状态——把它当世界存档对待，不是缓存。
 
-更新可能改变 Minecraft 的注册内容目录。PolyMc Reborn 会在 Mapping Store（映射存储）中保留客户端显示分配，避免真实内容无故换外观。这个文件是运行状态，不是可以随手清理的缓存。
+## 更新之前
 
-## 备份并预览变化
+停止服务器。做一次包含以下**全部内容**的备份：
 
-停止服务器。把世界、`mods/`、`config/polymc-reborn/config.json`、`compat.d/`、`mappings-v1.json`、原来的精确 JAR 和启动命令作为同一套备份，放到工作目录之外。
+- 世界
+- `mods/`
+- `config/polymc-reborn/config.json`
+- `compat.d/`（兼容性配置文件）
+- `mappings-v1.json`
+- 旧的 JAR 文件
+- 启动命令
 
-模组集合改变时，先在可丢弃副本中演练：
+把备份放在运行目录之外。然后在一个可丢弃的副本上预演：
 
-```text
+```
 pmcr mapping validate
 pmcr mapping diff
 pmcr mapping dry-run
 pmcr mapping backup
 ```
 
-`validate` 检查当前存储，`diff` 说明分配变化，`dry-run` 在不提交新状态的情况下评估。`backup` 会在 `config/polymc-reborn/backups/mappings/` 下写入备份并返回标识。遇到容量紧张、不支持内容、损坏或意外删除时先停下。
+| 命令 | 做什么 |
+|---|---|
+| `validate` | 检查 Mapping Store 有没有问题 |
+| `diff` | 显示哪些映射发生了变化 |
+| `dry-run` | 评估而不提交任何内容 |
+| `backup` | 写入备份到 `config/polymc-reborn/backups/mappings/`，返回一个 ID |
+
+如果遇到容量压力、损坏、不支持的内容或意外的移除，先停下来。
 
 ## 更新并验证
 
-1. 停止测试副本，只替换计划中的 JAR。
-2. 启动并等待最终计划锁定。
-3. 执行 `pmcr config validate`、`pmcr mapping validate`、`pmcr mapping diff` 和 `pmcr report`。
-4. 用普通客户端检查已有背包、已放置方块、配方和重要交互。
-5. 断开、重连，再查同一批对象，最后才更新正式服。
+1. 停止测试副本。
+2. 只替换计划更换的 JAR。
+3. 启动，等最终计划锁定。
+4. 运行 `pmcr config validate`、`pmcr mapping validate`、`pmcr mapping diff` 和 `pmcr report`。
+5. 用干净客户端连接。测试已有背包内容、放置的方块、配方、重要交互。
+6. 断开、重连，再检查同一批物品。
 
-命令不会修改已冻结计划，因此注册、Profile 和映射变化都需要受控重启。
+?> 注册表、配置文件、映射变更都需要重启生效。命令改不了运行中的已冻结计划。
 
-## 安全回滚
+## 如何回滚
 
-停止服务器。世界、配置、JAR 和 Mapping Store 必须恢复到同一套备份；把新世界与旧 Registry 对象混用可能丢失内容。只恢复映射时使用记录的标识：
+停止服务器。从**同一个备份集**恢复世界、配置、JAR **和** Mapping Store。千万别把新世界和旧注册表混着用——内容会丢。
 
-```text
+仅恢复映射：
+
+```
 pmcr mapping rollback <backup-id>
 ```
 
-按文档完成重启，再重新验证和实测。
+用你自己 `pmcr mapping backup` 返回的 ID。按命令给的指示重启，然后验证和重测。
 
-不要在唯一正式世界中直接删除内容模组。真实对象仍由服务器保存，定义它们的模组一旦移除，不论客户端之前看到什么，Registry 条目都可能丢失。先在副本演练，并保留 `mappings-v1.json`，除非恢复步骤另有要求。验证或回滚失败时看[配置与映射问题](../troubleshooting/configuration-and-mappings.md)。
+!> **永远不要直接从唯一的生产世界上删除内容模组。** 真实的模组物品还存留在世界里——删除它们的定义模组会抹掉注册表条目，不管原版载体显示什么。在副本上预演删除，保留好 `mappings-v1.json`，除非有文档化恢复流程明确说不用。
+
+如果验证或回滚失败，看[配置与映射问题](../troubleshooting/configuration-and-mappings.md)。

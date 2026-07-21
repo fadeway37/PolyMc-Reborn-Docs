@@ -1,27 +1,37 @@
-# 如何求助
+# 求助
 
-> **适合：** 服务器管理员
+一份好的 bug 报告能让别人在没有你服务器访问权限的情况下复现你的问题。下面是如何写。
 
-好的报告能让别人复现一个明确故障，又不必拿到你的私人服务器。
+## 要包含什么
 
-## 收集最少但有用的信息
+- **确切版本**：Java、Minecraft、Fabric Loader、Fabric API、Polymer、PolyMc Reborn 和涉及的内容模组
+- 服务器能否到 "Done"，干净客户端能否连接
+- 涉及的**精确 Registry ID** 和 `/pmcr why <registry-id>` 输出（内容问题时）
+- 服务器和客户端日志的**第一条**相关错误，带几行上下文
+- `/pmcr report` 输出和（能安全分享时）脱敏后的 support bundle
+- 编号的复现步骤：你做了什么、预期什么、实际什么、重连后还出现吗
+- 上次正常工作后改了哪些
 
-应包含：
+## 创建安全的 support bundle
 
-- Java、Minecraft、Fabric Loader、Fabric API、Polymer、PolyMc Reborn 和相关模组的精确版本；
-- 服务器能否到 “Done”，干净客户端能否加入；
-- 涉及内容时的准确 Registry ID 和 `/pmcr why` 结果；
-- 服务端与客户端第一条相关错误，以及少量上下文；
-- 安全情况下的 `/pmcr report` 和脱敏支持包；
-- 编号复现步骤、预期结果、实际结果，以及重连后是否出现；
-- 上一次正常启动以来的变化。
+```
+/pmcr support bundle
+```
 
-执行 `/pmcr support bundle` 在本地生成，并在上传前检查 `config/polymc-reborn/support/polymc-reborn-support.zip`。不要上传世界、Token、私钥、地址、玩家标识、凭据、原始私人日志或模组 JAR。
+档案在 `config/polymc-reborn/support/polymc-reborn-support.zip`。打开、读每个文件、移除不该分享的内容，然后再附件。
 
-## 一个好 Issue 的例子
+!> **永远不要分享：** 世界文件、access token、私钥、IP 地址、玩家标识、凭证、原始私人日志、模组 JAR。
 
-> 使用 Minecraft 26.1.2 和附件中的精确版本时，服务器能启动，干净客户端接受必需资源包后能进入。给予 `examplemod:food` 成功，但吃一个后数量不减少。`/pmcr why examplemod:food` 报告 `FALLBACK`。在世界副本中重连后复现两次，不需要其他内容模组。已附脱敏报告和人工检查过的支持包。
+## 报告范例
 
-这段话只描述可观察故障，没有把回退状态本身说成错误。
+一份好的报告长这样：
 
-文档错误提交到[文档仓库 Issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)，普通产品 Bug 提交到[产品仓库 Issues](https://github.com/fadeway37/PolyMc-Reborn/issues)。安全漏洞通过[私密 Security Advisory 表单](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)报告。
+> Minecraft 26.1.2，确切版本列表如附件。服务器启动正常，干净客户端接受必需资源包后可以加入。`/give @s examplemod:food` 成功，但吃掉一个物品后堆叠数不减。`/pmcr why examplemod:food` 显示 `FALLBACK`。在副本世界上复现两次，包括重连后。没有其他内容模组。附上脱敏后的报告和已检查过的 support bundle。
+
+它陈述一个可观察的问题，没有断言 fallback 本身错误——而是在描述某个具体行为坏了。
+
+## 去哪报告
+
+- **文档错误** → [文档仓库 Issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
+- **产品 bug** → [产品仓库 Issues](https://github.com/fadeway37/PolyMc-Reborn/issues)
+- **安全漏洞** → [私有安全公告](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)——永远不要公开贴漏洞
