@@ -50,7 +50,8 @@
       },
       search: {
         paths: 'auto',
-        namespace: `pmr-docs-${language}`,
+        pathNamespaces: ['/zh-cn', '/en'],
+        namespace: 'pmr-docs-v2',
         placeholder: searchCopy.placeholder,
         noData: searchCopy.noData,
         depth: 3,
