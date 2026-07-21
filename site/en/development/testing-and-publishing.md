@@ -1,28 +1,25 @@
-# Testing and Publishing
+# Test and publish an adapter
 
-> Language: [简体中文](/zh-cn/development/testing-and-publishing.md)
+> **For:** adapter authors
 
-Extension evidence must match the claim. A fixture, unit test, or green Workflow does not prove a real client, every mod, or production deployment. Start with positive/negative Provider/Adapter units, then select GameTest, dedicated server, real client, multi-client, external-mod, upgrade/expansion, and soak layers by impact.
+Test the behavior your adapter claims, not the size of the mod it targets. A narrow, reproducible scope is more useful than “compatible” without conditions.
 
-Minimum Adapter evidence includes exact target versions, acceptance/rejection, native Polymer preservation, stable decision order, persistent carriers, capacity/malformed input, report explanation, resource determinism, and disconnect/close/unload cleanup. GUIs prove inventory conservation/resync; entities prove distance/lifecycle; resources prove path bounds, conflict, and hash.
+## Minimum verification
 
-Common product repository entry points (use `gradlew.bat` on Windows):
+Use a copied world and an ordinary Minecraft `26.1.2` client without the target content mod. Record exact Java, Loader, Fabric API, Polymer, PolyMc Reborn, adapter, and target-mod versions.
 
-```text
-java -version
-./gradlew clean build
-./gradlew test
-./gradlew checkApiSignature
-./gradlew runGameTest
-./gradlew runDedicatedServerSmoke
-./gradlew runProductionClientPlaytest
-./gradlew runProductionMultiClientPlaytest
-./gradlew runExternalModMatrix
-git diff --check
-```
+For every mapped item or block, verify `/pmcr why` and the report, the first connection and pack load, obtain/place/use behavior, inventory or world persistence, drop/break results, disconnect, and reconnect. GUI adapters also need every allowed and denied click path. Entity adapters need tracking, movement, lifecycle, range, and explicit interactions. Run two equivalent resource builds and confirm the same inputs produce the same hash.
 
-This is not a fixed list every third-party Adapter can run. Follow product `CONTRIBUTING.md`/`docs/testing.md` by impact and report PASSED, FAILED, BLOCKED, or NOT_RUN exactly. A skipped, timed-out, or uninspected evidence layer is not passed.
+Include a negative case: content outside the adapter's exact match must fall through safely, malformed input must be rejected, and native Polymer content must remain native.
 
-Publish a third-party Adapter as an independent server-only Fabric Mod with exact API/Minecraft dependencies, the `polymc-reborn` entrypoint, license/source, versioned changelog, and compatibility-scope table. State exact mod/version/registry IDs, carrier/projection, degradation, resource requirement, interaction coverage, unsupported cases, and test layer. Do not package duplicate Reborn/Polymer/API classes, client drivers, worlds, reports, private paths, or downloaders.
+## Describe the result honestly
 
-> **API stability:** Experimental APIs may migrate; pin the candidate coordinate and rebuild/retest after every Reborn update. Stable breaks still require migration notes, but pre-release software is not risk-free.
+Use `FULL_FOR_TESTED_SCOPE` only when every scenario in a written scope passed. Name the IDs, versions, client setup, and interactions. Then state what was not tested. Never shorten that to “full support” for an entire mod.
+
+A useful release note says: “With target mod X version Y on Minecraft 26.1.2, IDs A and B passed give/use/reconnect on an ordinary client. Status: `FULL_FOR_TESTED_SCOPE`. GUIs, entities, other IDs, and future versions are not covered.”
+
+## Publish
+
+Ship the adapter as its own server-side Fabric mod. Use a stable mod ID and provider IDs, declare the `polymc-reborn` entrypoint, pin the minimum compatible API/product version, and do not bundle PolyMc Reborn, Polymer, or a second API copy. Publish source, license, changelog, checksums, exact supported versions, scope, and rollback notes through a trusted project page.
+
+After any target-mod, Minecraft, API, or Polymer update, rerun the scope. If behavior is uncertain, narrow or remove the rule so the system fails closed.

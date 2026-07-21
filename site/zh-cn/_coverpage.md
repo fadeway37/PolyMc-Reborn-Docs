@@ -1,9 +1,9 @@
-![PMR Docs](/assets/images/pmr-docs.svg)
+![PolyMc Reborn 文档](/assets/images/pmr-docs.svg)
 
-# PolyMc Reborn Docs
+# PolyMc Reborn
 
-面向服务端管理员、玩家与扩展开发者的完整双语文档
+让未安装同款内容模组的玩家，也能连接使用受支持的 Fabric 服务端内容。
 
-[开始使用](/zh-cn/getting-started/overview.md)
-[环境要求与安装](/zh-cn/getting-started/requirements-and-installation.md)
+[十分钟快速开始](/zh-cn/getting-started/quick-start.md)
+[从零安装](/zh-cn/getting-started/install-from-scratch.md)
 [English](/en/README.md)

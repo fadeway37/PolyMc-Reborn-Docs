@@ -1,28 +1,31 @@
-# PolyMc Reborn Documentation
+# PolyMc Reborn
 
-> Language: [简体中文](/zh-cn/README.md)
+> **For:** new server owners and server administrators
 
-PolyMc Reborn is a conservative compatibility layer for Minecraft `26.1.2` Fabric servers. Real modded items, blocks, entities, menus, and mechanics remain authoritative server objects. Polymer supplies only bounded carriers, projections, and serialized views for vanilla-style clients.
+PolyMc Reborn lets a Fabric server keep real modded objects and game rules while showing supported content in forms that an ordinary Minecraft client can understand. Players do not install PolyMc Reborn or the server's content mods for this connection path. The server chooses safe vanilla-looking items, blocks, menus, or entities and can send a resource pack for their names and appearance.
 
-## Where it fits
+Fabric is the mod loader used by the server. Polymer is the server-side toolkit that makes these client-facing forms possible. PolyMc Reborn adds planning, compatibility rules, persistent mappings, reports, and recovery around Polymer; it does not replace Polymer or take ownership away from the server.
 
-It is intended for operators who want clients without the server's content mods to connect, and who are prepared to review per-entry compatibility reports, accept honest degradation, and test a fixed mod set. Clients do not install PolyMc Reborn, Polymer, Fabric Loader, or server content mods. Some visual fidelity requires accepting the server resource pack.
+## Is it a fit for your server?
 
-It does not make every mod work, infer arbitrary GUIs or entities, emulate complex blocks or client renderers, or provide Quilt, NeoForge, Geyser/Bedrock, a mandatory companion client, or a general packet rewriting engine. `packet_fallback_enabled` does not enable general conversion, and setting `creative_reverse_mapping_enabled` to `true` fails closed at startup.
+Use it when you run the exact supported Minecraft and Fabric versions and want to test specific server-side content with unmodded clients. It can represent many ordinary items and safe block states, preserve a mod's own Polymer support, and use explicit adapters for cases that need special knowledge.
 
-## Current platform
+It is not a promise that every Fabric mod works. A custom client renderer cannot be recreated automatically. Complex block shapes, interactive screens, and entities need explicit support, and unsafe content is rejected or shown conservatively instead of being guessed. Read [known limitations](reference/known-limitations.md) before planning a public server.
 
-The current candidate is `0.4.0-rc.2+26.1.2`, targeting exactly Minecraft `26.1.2`, Java `25`, Fabric Loader `0.19.3`, Fabric API `0.155.2+26.1.2`, and Polymer `0.16.5+26.1.2`. This is pre-release software. GitHub currently has no published stable Release, so inspect the real state of [Releases](https://github.com/fadeway37/PolyMc-Reborn/releases) before downloading.
+## Where to start
 
-## Start here
+- Already have a Fabric server? Follow the [ten-minute quick start](getting-started/quick-start.md).
+- Building your first server? Use [install from scratch](getting-started/install-from-scratch.md).
+- Want a concrete test? Run the [Farmer’s Delight walkthrough](getting-started/farmers-delight-tutorial.md).
+- Something failed? Begin with the [troubleshooting decision tree](troubleshooting/start-here.md).
+- Building an integration? Start at [development setup](development/setup.md).
 
-- [Requirements and installation](/en/getting-started/requirements-and-installation.md)
-- [First start](/en/getting-started/first-start.md)
-- [Client and resource pack](/en/getting-started/client-and-resource-pack.md)
-- [Troubleshooting decision tree](/en/troubleshooting/start-here.md)
-- [Extension setup and architecture](/en/development/setup-and-architecture.md)
-- [Version and support matrix](/en/reference/version-and-support-matrix.md)
+## Download status
 
-> **Important safety boundary:** native Polymer behavior wins by default; mapping corruption never causes empty regeneration; unknown clients are always `VANILLA`; profiles cannot run scripts or download code; unsafe content is degraded, quarantined, or reported as `UNSUPPORTED`/`ERROR` instead of being disguised as success.
+Downloads belong on the [PolyMc Reborn Releases page](https://github.com/fadeway37/PolyMc-Reborn/releases). The current product version is `0.4.0-rc.2+26.1.2`, but its GitHub release is still a draft. A draft is not visible as a normal public download, so there is currently no public stable or release-candidate JAR that this documentation can direct ordinary users to install. Do not use similarly named files from reposting sites. The [requirements page](reference/requirements-and-versions.md) records the exact supported stack and will be updated when a public release is available.
 
-Product source lives at [fadeway37/PolyMc-Reborn](https://github.com/fadeway37/PolyMc-Reborn). PolyMc Reborn originated from TheEpicBlock/PolyMc and is now independently maintained; it does not imply original-author endorsement or participation. The project and these docs use `LGPL-3.0-or-later`; see [History, Security, and License](/en/project/history-security-and-license.md).
+## Project relationship
+
+PolyMc Reborn began as a fork of TheEpicBlock/PolyMc and is now maintained independently. The original authors are not represented as endorsing or participating in this fork. Polymer is a separate upstream project used as the backend. PolyMc-Extra is also a separate project and conflicts with this mod.
+
+Source code and issue tracking are in the [product repository](https://github.com/fadeway37/PolyMc-Reborn). History, notices, and license details are on the [project page](project/about-history-license.md).

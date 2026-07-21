@@ -1,28 +1,25 @@
-# 测试与发布
+# 验证与发布 Adapter
 
-> Language: [English](/en/development/testing-and-publishing.md)
+> **适合：** Adapter 作者
 
-扩展验证必须与声明范围一致：一个 fixture、单元测试或绿色 Workflow 不能证明真实客户端、全部模组或生产部署。先做 Provider/Adapter 单元负例，再按影响选择 GameTest、专用服务端、真实客户端、multi-client、外部模组、升级/扩容和 soak 层。
+测试 Adapter 真正声称的行为，而不是目标模组有多大。边界狭窄且可复现的范围，比不带条件的“兼容”更有价值。
 
-最低 Adapter 证据：精确目标版本、命中与拒绝、native Polymer 不被覆盖、稳定决策顺序、持久 carrier、不足容量/畸形输入、报告解释、资源确定性、断开/关闭/卸载清理。GUI 证明库存守恒和 resync；实体证明距离/生命周期；资源证明路径边界、冲突与 hash。
+## 最小验证
 
-产品仓库常用入口（Windows 改用 `gradlew.bat`）：
+使用世界副本，以及未安装目标内容模组的普通 Minecraft `26.1.2` 客户端。记录 Java、Loader、Fabric API、Polymer、PolyMc Reborn、Adapter 和目标模组精确版本。
 
-```text
-java -version
-./gradlew clean build
-./gradlew test
-./gradlew checkApiSignature
-./gradlew runGameTest
-./gradlew runDedicatedServerSmoke
-./gradlew runProductionClientPlaytest
-./gradlew runProductionMultiClientPlaytest
-./gradlew runExternalModMatrix
-git diff --check
-```
+每个映射物品或方块都要检查 `/pmcr why` 与报告、第一次连接和资源包加载、获取/放置/使用、背包或世界持久化、丢弃/破坏结果、断线和重连。GUI Adapter 还要覆盖每种允许和拒绝的点击；实体 Adapter 要覆盖追踪、移动、生命周期、距离和明确交互。连续做两次等价资源构建，确认相同输入得到相同 Hash。
 
-这些不是每个第三方 Adapter 都能直接运行的固定清单；按影响遵循产品 `CONTRIBUTING.md`/`docs/testing.md`，准确报告 PASSED、FAILED、BLOCKED、NOT_RUN。不要把被跳过、超时或未检查证据写成通过。
+还要有反例：精确匹配外的内容必须安全落到下一层，畸形输入必须被拒绝，原生 Polymer 内容必须保持原生。
 
-发布第三方 Adapter 时使用独立 server-only Fabric Mod、精确 API/Minecraft 依赖、`polymc-reborn` entrypoint、许可证/源码、版本化 changelog 和兼容范围表。声明 exact Mod/version/registry IDs、载体/投影、degradation、资源要求、交互覆盖、已知不支持与测试层。不要打包 Reborn/Polymer/API 重复类、客户端 driver、世界、报告、私有路径或下载器。
+## 如实描述结果
 
-> **API 稳定性：** Experimental API 可能迁移；锁定候选坐标并在每次 Reborn 更新后重新编译/测试。Stable 破坏仍需迁移说明，但 pre-release 软件不等于无风险。
+只有书面范围里的每个场景都通过，才能使用 `FULL_FOR_TESTED_SCOPE`。要列出 ID、版本、客户端设置和交互，并说明没测什么。不能把它缩写成整个模组“完全支持”。
+
+一条有用的 Release Note 可以写：“在 Minecraft 26.1.2 和目标模组 X 版本 Y 下，ID A、B 通过普通客户端获取、使用和重连。状态：`FULL_FOR_TESTED_SCOPE`。GUI、实体、其他 ID 和未来版本不在范围内。”
+
+## 发布
+
+把 Adapter 作为独立的服务端 Fabric 模组发布。使用稳定 Mod ID 和 Provider ID，声明 `polymc-reborn` Entrypoint，锁定最低兼容 API/产品版本，不要捆绑 PolyMc Reborn、Polymer 或第二份 API。通过可信项目页面发布源码、许可证、变更记录、校验值、精确支持版本、范围和回滚说明。
+
+目标模组、Minecraft、API 或 Polymer 更新后都要重跑该范围。不确定时缩小或删除规则，让系统安全关闭。

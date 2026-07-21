@@ -1,41 +1,43 @@
 - [Home](/en/README.md)
 
-- **Getting Started**
-  - [Overview](/en/getting-started/overview.md)
-  - [Requirements and Installation](/en/getting-started/requirements-and-installation.md)
-  - [First Start](/en/getting-started/first-start.md)
-  - [Client and Resource Pack](/en/getting-started/client-and-resource-pack.md)
-  - [Updating, Backup, and Rollback](/en/getting-started/updating-backup-and-rollback.md)
-  - [Uninstall](/en/getting-started/uninstall.md)
+- **Getting started**
+  - [Ten-minute quick start](/en/getting-started/quick-start.md)
+  - [Install from scratch](/en/getting-started/install-from-scratch.md)
+  - [First start](/en/getting-started/first-start.md)
+  - [Farmer’s Delight walkthrough](/en/getting-started/farmers-delight-tutorial.md)
+  - [Update, backup, and rollback](/en/getting-started/update-backup-rollback.md)
 
-- **Administration**
-  - [Configuration](/en/administration/configuration.md)
-  - [Commands](/en/administration/commands.md)
-  - [Compatibility and Mappings](/en/administration/compatibility-and-mappings.md)
-  - [Operations, Security, and Support](/en/administration/operations-security-and-support.md)
+- **Server administration**
+  - [Resource packs](/en/administration/resource-packs.md)
+  - [Compatibility reports](/en/administration/compatibility-reports.md)
+  - [Configuration and commands](/en/administration/configuration-and-commands.md)
+  - [Mappings and recovery](/en/administration/mappings-and-recovery.md)
+  - [Support and security](/en/administration/support-and-security.md)
 
 - **Troubleshooting**
-  - [Start Here](/en/troubleshooting/start-here.md)
-  - [Server Start and Dependencies](/en/troubleshooting/server-start-and-dependencies.md)
-  - [Client Connection](/en/troubleshooting/client-connection.md)
-  - [Resource Pack and Models](/en/troubleshooting/resource-pack-and-models.md)
-  - [Items, Blocks, GUIs, and Entities](/en/troubleshooting/items-blocks-gui-and-entities.md)
-  - [Mappings, Configuration, and Conflicts](/en/troubleshooting/mappings-config-and-conflicts.md)
-  - [Performance and Reporting](/en/troubleshooting/performance-and-reporting.md)
+  - [Start here](/en/troubleshooting/start-here.md)
+  - [Server will not start](/en/troubleshooting/server-wont-start.md)
+  - [Client cannot join](/en/troubleshooting/client-cant-join.md)
+  - [Resource-pack or model problems](/en/troubleshooting/resource-pack-or-models.md)
+  - [Modded content does not work](/en/troubleshooting/content-doesnt-work.md)
+  - [Configuration and mapping problems](/en/troubleshooting/configuration-and-mappings.md)
+  - [Ask for help](/en/troubleshooting/ask-for-help.md)
 
 - **Development**
-  - [Setup and Architecture](/en/development/setup-and-architecture.md)
-  - [API and Stability](/en/development/api-and-stability.md)
-  - [Providers, Item, and Block Adapters](/en/development/providers-item-and-block-adapters.md)
-  - [GUI and Entity Adapters](/en/development/gui-and-entity-adapters.md)
-  - [Compatibility Profiles and Legacy API](/en/development/compat-profiles-and-legacy-api.md)
-  - [Testing and Publishing](/en/development/testing-and-publishing.md)
+  - [Development setup](/en/development/setup.md)
+  - [Architecture in plain language](/en/development/architecture-in-plain-language.md)
+  - [Write an adapter](/en/development/write-an-adapter.md)
+  - [GUI and entity adapters](/en/development/gui-and-entity-adapters.md)
+  - [Compatibility profiles](/en/development/compatibility-profiles.md)
+  - [Test and publish an adapter](/en/development/testing-and-publishing.md)
+  - [Migrate the legacy API](/en/development/legacy-api.md)
 
 - **Reference**
-  - [Version and Support Matrix](/en/reference/version-and-support-matrix.md)
-  - [Configuration and Command Reference](/en/reference/configuration-and-command-reference.md)
-  - [Statuses, Formats, and Glossary](/en/reference/statuses-formats-and-glossary.md)
-  - [Known Limitations and FAQ](/en/reference/known-limitations-and-faq.md)
+  - [Requirements and versions](/en/reference/requirements-and-versions.md)
+  - [Commands](/en/reference/commands.md)
+  - [Configuration](/en/reference/configuration.md)
+  - [Statuses and terms](/en/reference/statuses-and-terms.md)
+  - [Known limitations](/en/reference/known-limitations.md)
 
 - **Project**
-  - [History, Security, and License](/en/project/history-security-and-license.md)
+  - [Project, history, and license](/en/project/about-history-license.md)

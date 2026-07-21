@@ -1,15 +1,15 @@
-# Maintaining the bilingual documentation
+# Maintaining the documentation
 
-After every PolyMc Reborn release or candidate update, verify Minecraft, Java, Fabric Loader, Fabric API, Polymer, release channel, installation dependencies, API Maven coordinate, main config schema, compatibility-profile schema, administrator commands, mapping format, support bundle, known limits, and fail-closed features. Then verify page pairing, terminology, and the Cloudflare production deployment.
+Use this order when PolyMc Reborn or a documented external mod changes:
 
-Recommended order:
+1. Verify current code, schemas, `fabric.mod.json`, release metadata, and locked external-mod data.
+2. Update both languages. Keep commands, keys, paths, version numbers, safety boundaries, and unsupported cases aligned.
+3. Update both manifest copies and `TERMINOLOGY.md` when structure or terminology changes.
+4. Run `python scripts/check_docs.py` and `python scripts/serve.py --check`.
+5. Read the changed pages in the local site; automatic checks cannot judge whether an explanation is understandable.
+6. Open a pull request and inspect its Cloudflare Preview if available.
+7. After merge, confirm the production deployment commit matches GitHub `main` and request the key routes.
 
-1. Read current code, schemas, `fabric.mod.json`, release metadata, and default-branch documentation.
-2. Update product facts in both languages; do not treat a draft or pre-release as stable.
-3. Keep commands, keys, paths, API names, warnings, and unsupported boundaries aligned.
-4. Update both manifest copies and `TERMINOLOGY.md`.
-5. Run `python scripts/check_docs.py` and preview both languages locally.
-6. Open a pull request and inspect the Cloudflare preview.
-7. Merge to `main`, then confirm the production deployment commit equals GitHub `main`.
+For every product release or candidate, recheck Minecraft, Java, Fabric Loader, Fabric API, Polymer, the download channel, public API coordinate, commands, configuration schema, compatibility-profile schema, mapping format, support bundle behavior, and known limitations.
 
-If current code contradicts older documentation, document the correction here or in the affected pull request and follow current code/schema behavior. Never silently invent a migration, feature, stable release, or compatibility promise.
+If code and old prose disagree, correct the documentation and record the discrepancy in the pull request. Do not invent a migration, stable download, compatibility result, or product feature.

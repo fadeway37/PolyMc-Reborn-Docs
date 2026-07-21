@@ -38,12 +38,14 @@ def main() -> None:
     if args.check:
         paths = (
             "/", "/index.html", "/zh-cn/README.md", "/en/README.md",
-            "/zh-cn/getting-started/requirements-and-installation.md",
-            "/en/getting-started/requirements-and-installation.md",
+            "/zh-cn/getting-started/install-from-scratch.md",
+            "/en/getting-started/install-from-scratch.md",
+            "/zh-cn/getting-started/farmers-delight-tutorial.md",
+            "/en/getting-started/farmers-delight-tutorial.md",
             "/zh-cn/troubleshooting/start-here.md",
             "/en/troubleshooting/start-here.md",
-            "/zh-cn/development/setup-and-architecture.md",
-            "/en/development/setup-and-architecture.md",
+            "/zh-cn/development/setup.md",
+            "/en/development/setup.md",
         )
         thread = threading.Thread(target=server.serve_forever, daemon=False)
         thread.start()

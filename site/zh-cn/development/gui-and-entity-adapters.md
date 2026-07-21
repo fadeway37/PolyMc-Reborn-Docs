@@ -1,33 +1,48 @@
-# GUI 与实体适配
+# GUI 与实体 Adapter
 
-> Language: [English](/en/development/gui-and-entity-adapters.md)
+> **适合：** Adapter 作者
 
-GUI 与实体 API 为 `@Experimental`、明确注册且安全范围有限；不要从注册类型自动推断。
+自定义 GUI 或实体带有无法从 Registry 类型猜出的行为。Adapter 必须同时说明客户端形式和仍然有效的交互，只看外观相似远远不够。
 
-## GUI
+## GUI Projection
 
-`GuiProjectionAdapter` 必须实现 `Identifier id()`、`MenuType<?> serverMenuType()`、`GuiProjection project(AbstractContainerMenu sourceMenu, ServerPlayer player)`。在 entrypoint 中：
-
-```java
-@Override
-public void registerGuiProjections(GuiProjectionRegistry registry) {
-    registry.register(new ExampleGuiAdapter());
-}
-```
-
-`GuiProjection` 必须持有真实权威 `Container`。标准容器为 1–6 行、完整双射 `GuiSlotMapping` 与明确 `GuiInteractionPolicy`；`GuiProjection.furnace` 要求 3 个真实槽和至少 4 个 `ContainerData` 属性。客户端预测永不复制为权威库存；非法 slot/button 触发 resync。分页、自定义按钮、动态布局、任意 Slot 与 creative clone 不支持。
-
-## 实体
-
-`EntityProjectionAdapter<T>` 提供 namespaced `id()`、真实 `targetType()`、注册的原版 `surrogateType()`，以及有界距离/有限 offset/明确 interaction；注册：
+`GuiProjectionAdapter` 以一个已注册的服务端 `MenuType` 为目标。`project` 接收真实 `AbstractContainerMenu` 和玩家，返回受限制的原版 Projection。传入的 `Container` 必须是真实权威容器，不能是复制背包。
 
 ```java
-@Override
-public void registerEntityProjections(EntityProjectionRegistry registry) {
-    registry.register(new ExampleEntityAdapter());
-}
+registry.register(new GuiProjectionAdapter() {
+    public Identifier id() {
+        return Identifier.fromNamespaceAndPath("examplemod", "storage_gui");
+    }
+
+    public MenuType<?> serverMenuType() {
+        return EXAMPLE_MENU_TYPE;
+    }
+
+    public GuiProjection project(AbstractContainerMenu menu, ServerPlayer player) {
+        ExampleMenu source = (ExampleMenu) menu;
+        return new GuiProjection(source.container(), 1,
+                GuiSlotMapping.identity(9),
+                GuiInteractionPolicy.safeStandard());
+    }
+});
 ```
 
-surrogate 只是表现；真实实体仍控制位置、生命周期、生命、AI、伤害和持久化。使用/攻击需 current generation、同 level、active tracking、有限 hit data 和 0–16 内的 Adapter 距离。可明确添加一个原版 passenger 和有界原版 equipment；自动选择、leash、任意 metadata/动画、dimension 特化不支持。
+只能证明可查看时用 `readOnly()`。`safeStandard()` 允许普通箱子式操作，但有意禁用 Creative Clone。要测试拾取、Shift 点击、拖动、快捷栏/副手交换、丢弃、全部拾取、关闭、断线、权限拒绝和多人同时查看。客户端给出的结果必须在真实菜单事务上重新验证。
 
-验证 GUI 的 pickup/quick move/drag/hotbar/offhand/throw/pickup-all、拒绝 clone/畸形/重放、close/disconnect 清理与库存守恒。验证实体 spawn/move/name/glow、允许/拒绝交互、距离、异常 Adapter、unload/replacement/stop/reconnect 清理、capacity。Late/duplicate/unregistered/non-vanilla 注册必须失败。
+## Entity Projection
+
+`EntityProjectionAdapter` 把真实注册实体类型连接到原版替身，交互默认全部拒绝：
+
+```java
+registry.register(EntityProjectionAdapter.of(
+        "examplemod:example_entity",
+        EXAMPLE_ENTITY_TYPE,
+        EntityType.ARMOR_STAND,
+        EntityProjectionInteraction.denyAll()));
+```
+
+通过 `registerEntityProjections` 注册。后端仍会检查会话、追踪、维度、存活和距离。需要允许使用或攻击时，要实现明确交互，并在守卫通过后只调用真实目标行为。`maxInteractionDistance` 应保持保守。
+
+测试实际声明的生成、追踪距离、移动、元数据变化、跨维度/重连、移除、伤害、使用、攻击、乘客和装备。真实实体删除后替身仍存在就是失败。
+
+两类 Projection API 都要求显式注册，目前仍是 Experimental。不要自动分类未知菜单或实体；不支持比可利用的背包或交互更安全。
