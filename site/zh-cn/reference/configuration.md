@@ -1,6 +1,6 @@
 # 配置参考
 
-配置文件是 `config/polymc-reborn/config.json`。Schema 版本 1 要求填写所有字段。未知键、注释、错误类型、超出取值范围的值都会报错——不是默默忽略。
+配置文件是 `config/polymc-reborn/config.json`。Schema 版本 1 会拒绝未知键、注释、错误类型和超出范围的值，而不是默默忽略。旧配置可以不写启动资源包字段，此时默认 `false`；新生成的默认配置会明确写出它。
 
 停服，编辑，运行 `/pmcr config validate`，重启。
 
@@ -11,6 +11,7 @@
 | `schema_version` | int（必须为 `1`） | `1` | Schema 版本 |
 | `enabled` | bool | `true` | 总开关：计划和服务 |
 | `generate_resource_pack` | bool | `true` | 构建资源包 |
+| `build_resource_pack_on_startup` | bool | `false` | 启动计划冻结后构建一次最终资源包；要求 `generate_resource_pack=true` |
 | `resource_pack_policy` | `REQUIRED`/`OPTIONAL`/`DISABLED` | `REQUIRED` | 客户端是否必须接受资源包 |
 | `persistent_mappings` | bool | `true` | 重启后复用映射 |
 | `safe_mode` | bool | `true` | 拒绝/隔离而非猜测 |
@@ -34,6 +35,7 @@
   "schema_version": 1,
   "enabled": true,
   "generate_resource_pack": true,
+  "build_resource_pack_on_startup": false,
   "resource_pack_policy": "REQUIRED",
   "persistent_mappings": true,
   "safe_mode": true,

@@ -35,7 +35,7 @@ Your adapter depends on the PolyMc Reborn API at compile time. In `build.gradle`
 
 ```groovy
 dependencies {
-    compileOnly 'io.github.polymcreborn:polymc-reborn-api:0.4.0-rc.2+26.1.2'
+    compileOnly 'io.github.polymcreborn:polymc-reborn-api:0.9.0+26.1.2'
 }
 ```
 

@@ -10,6 +10,7 @@ Here's what you get out of the box:
 {
   "enabled": true,
   "generate_resource_pack": true,
+  "build_resource_pack_on_startup": false,
   "resource_pack_policy": "REQUIRED",
   "persistent_mappings": true,
   "safe_mode": true,
@@ -25,6 +26,7 @@ What each does:
 - **`safe_mode=true`** — refuses or quarantines instead of guessing. Leave this on.
 - **`persistent_mappings=true`** — remembers assignments across restarts. Leave this on.
 - **`log_decision_chains=true`** — keeps explanations for reports and logs. Useful for debugging.
+- **`build_resource_pack_on_startup=false`** — keeps final pack assembly under administrator control. Set it to `true` only if you want one automatic build after the startup plan freezes; `generate_resource_pack=true` must also stay enabled.
 
 !> **Three settings you should NOT touch:**
 - `creative_reverse_mapping_enabled=true` — startup validation rejects this. It's unfinished.

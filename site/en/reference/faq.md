@@ -2,11 +2,11 @@
 
 ## Will PolyMc Reborn make every Fabric mod work with vanilla clients?
 
-No. It can represent many ordinary items and safe block states, and it protects any Polymer support the mod already provides. But custom renderers, complex screens, interactive entities, and content without safe vanilla equivalents need explicit adapter code. Start by testing one specific item with `/pmcr why <registry-id>`.
+No. It can automatically project many items, resolvable block models, qualified slot menus, semantic entity surrogates, recipes, sounds, particles, and effects, and it protects any Polymer support the Mod already provides. But arbitrary renderer programs, animation graphs, custom widgets, unknown payload semantics, and content without a safe vanilla form still need client code or an explicit adapter. Start with `/pmcr report` and test concrete gameplay paths.
 
 ## Can I just download and install it right now?
 
-Yes, with prerelease caution. RC2 is publicly available from the [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2), but it is not a stable release. Download only `polymc-reborn-0.4.0-rc.2+26.1.2.jar`, back up your server, and test your exact mod set before production use. Don't grab similarly named files from mirror sites.
+Yes. Download only `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2), back up your server, and test your exact mod set and gameplay paths before production use. A formal release is not a universal compatibility promise; don't use similarly named files from mirror sites.
 
 ## Do my players need to install anything?
 

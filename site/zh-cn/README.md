@@ -17,7 +17,7 @@ PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和�
 
 以下情况不太适合：
 - 你指望所有 Fabric 模组开箱即用——做不到
-- 你需要自定义模型、动画、交互界面跟模组原版一模一样——这些需要写适配器代码
+- 你要求任意动画图、自定义控件或与模组客户端完全一致的视觉——这些仍需要客户端代码或显式适配
 - 你在运营公开服务器，但还没测试过你的具体模组组合
 
 正式开服前先看[已知限制](reference/known-limitations.md)。
@@ -39,9 +39,9 @@ PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和�
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
+| PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> **下载说明：** RC2 已作为预发布版本公开，尚不是稳定版。只从 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)下载 `polymc-reborn-0.4.0-rc.2+26.1.2.jar`。别去镜像转载站下载同名文件。
+!> **下载说明：** 只从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)下载 `polymc-reborn-0.9.0+26.1.2.jar`。用于生产服前先备份并测试你的确切模组组合；别去镜像转载站下载同名文件。
 
 ## 项目背景
 

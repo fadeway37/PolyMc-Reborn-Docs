@@ -17,7 +17,7 @@ Use PolyMc Reborn if:
 
 Don't use it if:
 - You expect every Fabric mod to work out of the box — it won't
-- You need custom models, animations, or interactive screens to look exactly like the mod intended — these need explicit adapter code
+- You need arbitrary animation graphs, custom widgets, or exact reference-client visuals — these still need client code or explicit adapter work
 - You're running a public server and haven't tested your exact mod list first
 
 Read [known limitations](reference/known-limitations.md) before planning a public server.
@@ -39,9 +39,9 @@ Read [known limitations](reference/known-limitations.md) before planning a publi
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
+| PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> **Download note:** RC2 is publicly available as a prerelease, not a stable release. Download only `polymc-reborn-0.4.0-rc.2+26.1.2.jar` from the [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2). Don't grab similarly named files from mirror sites.
+!> **Download note:** Download only `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2). Back up and test your exact mod set before production; don't grab similarly named files from mirror sites.
 
 ## Project background
 

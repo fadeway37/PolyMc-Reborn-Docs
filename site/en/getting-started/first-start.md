@@ -5,7 +5,7 @@ When PolyMc Reborn starts for the first time, it does a few things in order: rea
 ## Read the startup log
 
 1. Start the server and wait for "Done".
-2. Find the PolyMc Reborn initialization line. (It may say `0.4.0-rc.1` even when your JAR is `0.4.0-rc.2` — this is a known text bug. Verify your artifact from its source, not from the log.)
+2. Find `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`. If the version differs, stop and verify the JAR from the official release.
 3. Look for `pre-start plan registered` and `final plan locked`. Expect to see several of each, depending on your mods.
 4. If you see an error *before* `final plan locked`, the start failed.
 
@@ -36,9 +36,10 @@ pmcr config validate
 pmcr diagnostics status
 pmcr mapping status
 pmcr report
+pmcr pack build
 ```
 
-Expected results: `about` responds with version info, config validation passes, diagnostics and mapping status return readable output, and reports appear under `reports/`.
+Expected results: `about` responds with version info, config validation passes, diagnostics and mapping status return readable output, reports appear under `reports/`, and pack build returns a SHA-256 plus entry count.
 
 ## Connect a clean client
 

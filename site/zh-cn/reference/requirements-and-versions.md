@@ -9,15 +9,15 @@
 | Fabric Loader | `0.19.3` | [Fabric 安装器](https://fabricmc.net/use/server/) |
 | Fabric API | `0.155.2+26.1.2` | [Modrinth](https://modrinth.com/mod/fabric-api/version/uLkEd5dr) |
 | Polymer | `0.16.5+26.1.2`（bundled） | [Modrinth](https://modrinth.com/mod/polymer/version/tqJUyql2) |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` | [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2) |
+| PolyMc Reborn | `0.9.0+26.1.2` | [官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2) |
 
 PolyMc Reborn 需要以下 Polymer 模块的精确定版本 `0.16.5`：`polymer-core`、`polymer-blocks`、`polymer-resource-pack`、`polymer-virtual-entity`、`polymer-registry-sync-manipulator`。bundled Polymer JAR 全部包含。
 
 ## 发布状态
 
-RC2 是**已公开的候选版本，不是稳定版**。发布页面只有一个可安装附件：`polymc-reborn-0.4.0-rc.2+26.1.2.jar`。它的 SHA-256 摘要为 `958a072f3851921c4a7dc9a77389c553d5e3786ec4ace6db7ef37f30716a7bef`。请从上面的发布页面下载，别用镜像站替代。
+0.9.0 是当前的**正式公开版本**。可安装的服务端 Mod 是 `polymc-reborn-0.9.0+26.1.2.jar`，SHA-256 摘要为 `b2e90c814c226ece028f52301a461dc4c49d00525d684f16f69ae9f70a122109`。请从上面的发布页面下载，并用 `SHA256SUMS` 或 GitHub 构建来源证明核验；别用镜像站替代。
 
-?> **已知文字 Bug：** 运行时的 `about` 命令和启动日志打印 `0.4.0-rc.1`，而构建元数据是 `0.4.0-rc.2`。这是产品的显示问题——从可信来源验证产物，而不是依赖日志输出。
+正式版表示公开产物通过了完整发布门禁，不表示所有 Fabric Mod 都兼容。请先备份，并验证你的确切模组组合和玩法路径。
 
 ## 不能一起安装的
 

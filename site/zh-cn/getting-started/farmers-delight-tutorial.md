@@ -1,10 +1,10 @@
 # Farmer's Delight Refabricated 实战教程
 
-这是一个操作型教程。我们把 Farmer's Delight Refabricated（一个农业与烹饪模组）装到测试服上，然后从头到尾检查一个具体物品。你会看到服务器端存着真正的模组 Tomato，而客户端只能看到原版友好的替身。这是理解 PolyMc Reborn 实际做了什么的最佳方式。
+这是一个操作型教程。我们把 Farmer's Delight Refabricated（农业与烹饪模组）装到测试服上，手动检查 Tomato，并说明 0.9 正式版更广的验证证据。服务器保留真实模组对象和机制，普通客户端接收安全的原版形式与生成的资源包。
 
-**我们会测试：** 服务器启动、原版客户端加入、吃一个 Tomato、断线重连。就这四样——我们不在宣称 Farmer's Delight 的所有方块、界面、实体都能用。就是这个物品，这个精确版本。
+**你会手动测试：** 服务器启动、普通客户端加入、接受资源包、使用 Tomato 和重连。0.9 正式版门禁还另外覆盖切菜、作物、橱柜、实时烹饪锅、加热炉灶、四份宴席、Nourishment、碗返还和已加载配方展示审计。
 
-?> **测试范围声明：** `FULL_FOR_TESTED_SCOPE` 覆盖四个场景——启动、连接、吃 Tomato、重连。"测试过"的意思是*我们真的测了这四个场景*，其他互操作都在范围外。
+?> **范围很重要：** 锁定的 `26.1-3.6.7+refabricated` 基准把 671 个条目中的 551 个归为 `SUPPORTED`、120 个归为 `DEGRADED`；这不等于 Farmer's Delight 完全等价。17 个玩法组中有 11 个仍是部分覆盖，3 个仍未测试。
 
 ## 开始之前
 
@@ -19,14 +19,14 @@
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2`（bundled JAR） |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
+| PolyMc Reborn | `0.9.0+26.1.2` |
 | Farmer's Delight Refabricated | `26.1-3.6.7+refabricated` |
 
 还需要一个干净的 Minecraft `26.1.2` 测试客户端——**不装** Farmer's Delight、PolyMc Reborn、Polymer。我们测的就是纯服务端的路径。
 
 ## 第一步：下载模组
 
-从公开的 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)下载 `polymc-reborn-0.4.0-rc.2+26.1.2.jar`。RC2 是预发布版本，尚不是稳定版；不要用镜像站上的同名文件替代。
+从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)下载 `polymc-reborn-0.9.0+26.1.2.jar`。不要用镜像站上的同名文件替代。
 
 Farmer's Delight Refabricated 从 [Modrinth 页面](https://modrinth.com/mod/farmers-delight-refabricated)下载。选 Fabric 文件，Minecraft `26.1.2`，版本 `26.1-3.6.7+refabricated`。验证过的文件名为：
 
@@ -60,7 +60,7 @@ sha256sum FarmersDelight-26.1-3.6.7+refabricated.jar
 mods/
 ├── fabric-api-0.155.2+26.1.2.jar
 ├── polymer-bundled-0.16.5+26.1.2.jar
-├── polymc-reborn-0.4.0-rc.2+26.1.2.jar
+├── polymc-reborn-0.9.0+26.1.2.jar
 └── FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
@@ -83,6 +83,7 @@ pmcr about
 pmcr config validate
 pmcr mapping validate
 pmcr report
+pmcr pack build
 pmcr why farmersdelight:tomato
 ```
 
@@ -122,6 +123,20 @@ give <player> farmersdelight:tomato 4
 6. 剩下的 Tomato 还在，还能用。✔
 
 这些全通过之前，别去测试 Farmer's Delight 的其他内容。
+
+## 0.9 正式版门禁还证明了什么
+
+自动化的普通客户端场景还通过了这些真实、服务端权威的交互：
+
+- 放置、装载、观察和使用切菜板，验证刀具耐久并完成清理；
+- 种植 Tomato、使用骨粉生长并收获；
+- 打开橱柜；在烹饪锅中观察实时进度，完成 Tomato Sauce，放入碗并用 Shift-click 取出结果；
+- 点燃的炉灶为烹饪锅加热；
+- Roast Chicken 宴席的四个取餐状态、空托盘清理、Nourishment 图标/计时投影和碗返还；
+- 资源包哈希稳定和断线重连；
+- 310 个已加载 Farmer's Delight 配方中有 308 个安全的只读浏览展示，其中 107 个切菜配方由通用路径合成。
+
+生产代码中没有 Farmer's Delight 专用分支。这些检查仍未覆盖每一种食物、自动化路径、游戏模式、并发菜单、重启/移除转换或与模组客户端逐像素一致的视觉。特别是，98 个方块仍使用测量近似，而不是完全相同的原版碰撞/轮廓契约。
 
 ## 第六步：理解映射结果
 
@@ -180,9 +195,9 @@ pmcr mapping rollback <backup-id>
 
 ## 总结
 
-四个 Tomato 检查全部通过后，写下：
+你的手动基线通过后，写下：
 - 你用的确切版本
-- 你测的四个场景（启动、加入、吃、重连）
+- 你亲自测试的场景
 - 是否通过
 
-只有在*实际测过的场景*上才能说 `FULL_FOR_TESTED_SCOPE`——不是你想象中"整个 Farmer's Delight"。这是诚实文档和美好愿望的区别。
+只有在*实际测过的场景*上才能说 `FULL_FOR_TESTED_SCOPE`——不能说成“整个 Farmer's Delight”。正式版基准的 551/120 分类是更广的证据，但仍明确保留每个降级和未测试边界。

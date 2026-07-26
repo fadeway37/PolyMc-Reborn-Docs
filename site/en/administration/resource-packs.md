@@ -12,6 +12,10 @@ The setting is `resource_pack_policy` in `config/polymc-reborn/config.json`. Cha
 | `OPTIONAL` | Player can refuse and still join. Items may show plain carriers and missing names. | Testing, or servers where degraded presentation is acceptable. |
 | `DISABLED` | PolyMc Reborn doesn't even offer the pack. | Diagnosis, or if you're providing equivalent assets another way. |
 
+Final pack assembly is administrator-controlled by default. After startup has frozen the plan, run `/pmcr pack build`; the archive is written below `config/polymc-reborn/cache/`.
+
+To build once automatically on each server start, set `"build_resource_pack_on_startup": true` and keep `"generate_resource_pack": true`. The default is `false`. A failed startup build is reported visibly instead of silently serving a previous archive.
+
 Turn off `generate_resource_pack` separately if you need to. But turning it off without providing your own assets means custom visuals simply won't work. Validate with `/pmcr config validate` after editing, then restart.
 
 ?> Pack configuration is only read at startup. You can't change it on a running server.

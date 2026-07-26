@@ -5,7 +5,7 @@ PolyMc Reborn 第一次启动时，会按顺序做几件事：读取你的配置
 ## 阅读启动日志
 
 1. 启动服务器，等 "Done" 出现。
-2. 找到 PolyMc Reborn 的初始化行。（它可能显示 `0.4.0-rc.1` 而你的 JAR 是 `0.4.0-rc.2`——这是个已知的文字 Bug。验证你的构建产物要从来源确认，不要依赖日志。）
+2. 找到 `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`。版本不一致时先停下，从官方发布页面核验 JAR。
 3. 找 `pre-start plan registered` 和 `final plan locked` 消息。数量取决于你装的模组。
 4. 如果在 `final plan locked` *之前*看到错误，启动失败。
 
@@ -36,9 +36,10 @@ pmcr config validate
 pmcr diagnostics status
 pmcr mapping status
 pmcr report
+pmcr pack build
 ```
 
-正常结果：`about` 返回版本信息、配置验证通过、诊断和映射状态可读、报告出现在 `reports/` 下。
+正常结果：`about` 返回版本信息、配置验证通过、诊断和映射状态可读、报告出现在 `reports/` 下，资源包构建返回 SHA-256 和条目数。
 
 ## 连接一个干净客户端
 
