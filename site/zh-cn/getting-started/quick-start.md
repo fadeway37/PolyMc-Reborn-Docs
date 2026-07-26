@@ -13,9 +13,9 @@
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2`（bundled JAR） |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
+| PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> RC2 是已公开的预发布版本，尚不是稳定版。请从 [RC2 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2)获取确切的安装 JAR，不要使用转载站文件。
+!> 从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)获取 `polymc-reborn-0.9.0+26.1.2.jar`，不要使用转载站文件。
 
 **动手前先备份：** 停止服务器，复制整个服务器目录。至少备份世界、`mods/` 和 `config/`。备份放在这次不会改动的位置。
 
@@ -28,7 +28,8 @@
 5. 检查 `config/polymc-reborn/config.json` 是否生成。默认资源包策略是 `REQUIRED`。
 6. 在服务器控制台运行 `pmcr about`。应该能看到 PolyMc Reborn 的版本和运行状态。
 7. 运行 `pmcr report`——兼容性报告会写入 `config/polymc-reborn/reports/`。
-8. 用一个干净的 Minecraft `26.1.2` 客户端（没装服务端模组）连接。接受资源包。
+8. 运行 `pmcr pack build`。安全默认值是由管理员手动生成最终资源包；等待命令返回 SHA-256 和条目数。
+9. 用一个干净的 Minecraft `26.1.2` 客户端（没装服务端模组）连接。接受资源包。
 
 ?> **提示：** 默认 `REQUIRED` 策略下，玩家*必须*接受资源包。如果拒绝或下载失败，就进不了服务器。
 

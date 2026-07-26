@@ -12,6 +12,10 @@ PolyMc Reborn 在服务器上保留真实的模组物品。它生成的资源包
 | `OPTIONAL` | 玩家可以拒绝，仍然能进服。物品可能显示原始替身和缺失的名字。 | 测试，或者降级展示也可以接受的服务器。 |
 | `DISABLED` | PolyMc Reborn 根本不提供资源包。 | 诊断，或者你通过其他受控方式提供等价的素材。 |
 
+默认由管理员手动决定何时生成最终资源包。启动并冻结计划后运行 `/pmcr pack build`，归档会写到 `config/polymc-reborn/cache/` 下。
+
+如果需要每次服务器启动时自动构建一次，设置 `"build_resource_pack_on_startup": true`，并保持 `"generate_resource_pack": true`。默认值是 `false`。启动构建失败会明确报错，不会悄悄继续提供旧归档。
+
 `generate_resource_pack` 控制是否生成。关掉它但不提供你自己的素材，自定义外观就不会生效。编辑后用 `/pmcr config validate` 验证，然后重启。
 
 ?> 资源包配置只在启动时读取。运行中的服务器改不了。

@@ -13,9 +13,9 @@ You need these exact versions — "or newer" doesn't count:
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` (bundled JAR) |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
+| PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> RC2 is a public prerelease, not a stable release. Get the exact installable JAR from the [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2), not a repost site.
+!> Get `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2), not a repost site.
 
 **Before you touch anything:** stop the server and back up the whole server directory. At minimum, copy the world, `mods/`, and `config/`. Keep the backup outside the directory you'll be editing.
 
@@ -28,7 +28,8 @@ You need these exact versions — "or newer" doesn't count:
 5. Check that `config/polymc-reborn/config.json` exists. The default resource pack policy is `REQUIRED`.
 6. Run `pmcr about` in the server console. You should see PolyMc Reborn's version and runtime state.
 7. Run `pmcr report` — it writes compatibility reports under `config/polymc-reborn/reports/`.
-8. Join with a clean Minecraft `26.1.2` client (no server mods installed). Accept the resource pack when prompted.
+8. Run `pmcr pack build`. The safe default is manual final assembly; wait for the SHA-256 and entry count.
+9. Join with a clean Minecraft `26.1.2` client (no server mods installed). Accept the resource pack when prompted.
 
 ?> **Tip:** Under the default `REQUIRED` policy, players *must* accept the resource pack. If they refuse or the download fails, they won't be able to connect.
 

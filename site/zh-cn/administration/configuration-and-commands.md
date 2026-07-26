@@ -10,6 +10,7 @@
 {
   "enabled": true,
   "generate_resource_pack": true,
+  "build_resource_pack_on_startup": false,
   "resource_pack_policy": "REQUIRED",
   "persistent_mappings": true,
   "safe_mode": true,
@@ -25,6 +26,7 @@
 - **`safe_mode=true`** — 拒绝或隔离，而不是猜测。保持开启。
 - **`persistent_mappings=true`** — 重启后记住映射方案。保持开启。
 - **`log_decision_chains=true`** — 为报告和日志保留解释信息。调试时有用。
+- **`build_resource_pack_on_startup=false`** — 默认由管理员决定何时生成最终资源包。只有需要在启动计划冻结后自动构建一次时才设为 `true`；同时必须保持 `generate_resource_pack=true`。
 
 !> **三个不要碰的选项：**
 - `creative_reverse_mapping_enabled=true` — 启动验证会拒绝。功能未完成。

@@ -1,10 +1,10 @@
 # Farmer's Delight Refabricated walkthrough
 
-This is a hands-on tutorial. We'll add Farmer's Delight Refabricated (a farming and cooking mod) to a test server, then check one specific item end-to-end. You'll see a real modded Tomato on the server side, with a vanilla-friendly stand-in on the client side. It's the best way to understand what PolyMc Reborn actually does.
+This is a hands-on tutorial. We'll add Farmer's Delight Refabricated (a farming and cooking Mod) to a test server, check a Tomato manually, and explain the broader 0.9 release evidence. The server keeps the real Mod objects and mechanics while an ordinary client receives safe vanilla forms and a generated resource pack.
 
-**What we'll test:** server start, a vanilla client joining, eating a Tomato, and reconnecting. That's it — we're not claiming every Farmer's Delight block, GUI, or entity works. Just this one item, on this exact version.
+**What you'll test manually:** server start, an ordinary client joining, resource-pack acceptance, Tomato use, and reconnect. The formal 0.9 gate separately covers cutting, crops, a cabinet, a live cooking pot, a heated stove, a four-serving feast, Nourishment, a bowl remainder, and the loaded-recipe display audit.
 
-?> **The full locked scope:** `FULL_FOR_TESTED_SCOPE` for four scenarios — server start, clean client join, Tomato eating, and reconnect. "Tested" means *we actually tested these four things*. Everything else is outside that scope.
+?> **Scope matters:** the locked `26.1-3.6.7+refabricated` benchmark classifies 551 of 671 entries as `SUPPORTED` and 120 as `DEGRADED`; it does not claim total Farmer's Delight equivalence. Eleven of seventeen gameplay groups are partial and three remain untested.
 
 ## Before you start
 
@@ -19,14 +19,14 @@ Work on a **copy** of your server, not your production world. Back up that copy 
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` (bundled JAR) |
-| PolyMc Reborn | `0.4.0-rc.2+26.1.2` |
+| PolyMc Reborn | `0.9.0+26.1.2` |
 | Farmer's Delight Refabricated | `26.1-3.6.7+refabricated` |
 
 You'll also need a clean Minecraft `26.1.2` test client — **no** Farmer's Delight, no PolyMc Reborn, no Polymer. This is the server-only path we're testing.
 
 ## Step 1: Download the mods
 
-Download `polymc-reborn-0.4.0-rc.2+26.1.2.jar` from the public [RC2 release page](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.4.0-rc.2%2B26.1.2). RC2 is a prerelease, not a stable release; do not substitute a similarly named file from a mirror.
+Download `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2). Do not substitute a similarly named file from a mirror.
 
 Get Farmer's Delight Refabricated from [its Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated). Select the Fabric file for Minecraft `26.1.2`, version `26.1-3.6.7+refabricated`. The verified filename is:
 
@@ -60,7 +60,7 @@ With the server stopped, your `mods/` folder should look like this:
 mods/
 ├── fabric-api-0.155.2+26.1.2.jar
 ├── polymer-bundled-0.16.5+26.1.2.jar
-├── polymc-reborn-0.4.0-rc.2+26.1.2.jar
+├── polymc-reborn-0.9.0+26.1.2.jar
 └── FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
@@ -83,6 +83,7 @@ pmcr about
 pmcr config validate
 pmcr mapping validate
 pmcr report
+pmcr pack build
 pmcr why farmersdelight:tomato
 ```
 
@@ -122,6 +123,20 @@ Now run through the full test:
 6. The remaining Tomatoes are still there and usable. ✔
 
 Don't test more Farmer's Delight content until this sequence passes.
+
+## What the 0.9 release gate additionally proves
+
+The automated ordinary-client scenario also passed these real server-authoritative interactions:
+
+- cutting-board placement, loading, visual observation, cutting, knife durability, and cleanup;
+- Tomato planting, bone-meal growth, and harvesting;
+- cabinet opening and a cooking-pot menu with live progress, Tomato Sauce completion, bowl input, and Shift-click result transfer;
+- a lit stove heating the pot;
+- all four serving states of a Roast Chicken feast, empty-tray cleanup, Nourishment icon/timer projection, and the returned bowl;
+- resource-pack hash stability and reconnect;
+- safe browse-only displays for 308 of 310 loaded Farmer's Delight recipes, including 107 cutting recipes synthesized by the generic path.
+
+These checks use no Farmer's Delight-specific production branch. They still do not cover every food, automation route, game mode, concurrent menu, restart/removal transition, or reference-client visual. In particular, 98 blocks retain measured rather than exact vanilla collision/outline contracts.
 
 ## Step 6: Understand the mapping
 
@@ -180,9 +195,9 @@ Then restart, validate, and retest.
 
 ## Wrap-up
 
-When all four Tomato checks pass, write down:
+When your manual baseline passes, write down:
 - The exact versions you used
-- The four scenarios you tested (start, join, eat, reconnect)
+- The scenarios you personally tested
 - Whether they passed or failed
 
-Say `FULL_FOR_TESTED_SCOPE` only for what you actually tested — not for "all of Farmer's Delight." That's the difference between honest documentation and wishful thinking.
+Say `FULL_FOR_TESTED_SCOPE` only for the scenarios you actually tested — not for "all of Farmer's Delight." The release benchmark's 551/120 classification is broader evidence, but it keeps every degraded and untested boundary visible.

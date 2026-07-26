@@ -1,6 +1,6 @@
 # Configuration reference
 
-The config file is `config/polymc-reborn/config.json`. Schema version 1 requires every field. Unknown keys, comments, wrong types, or out-of-range values are errors — not silent ignores.
+The config file is `config/polymc-reborn/config.json`. Schema version 1 rejects unknown keys, comments, wrong types, or out-of-range values instead of silently ignoring them. The startup pack field is optional for older files and defaults to `false`; generated defaults include it explicitly.
 
 Stop the server, edit, run `/pmcr config validate`, and restart.
 
@@ -11,6 +11,7 @@ Stop the server, edit, run `/pmcr config validate`, and restart.
 | `schema_version` | int (must be `1`) | `1` | Schema version |
 | `enabled` | bool | `true` | Master on/off for planning and services |
 | `generate_resource_pack` | bool | `true` | Build the resource pack |
+| `build_resource_pack_on_startup` | bool | `false` | Build the final pack once after the startup plan freezes; requires `generate_resource_pack=true` |
 | `resource_pack_policy` | `REQUIRED` / `OPTIONAL` / `DISABLED` | `REQUIRED` | Whether clients must accept the pack |
 | `persistent_mappings` | bool | `true` | Reuse assignments across restarts |
 | `safe_mode` | bool | `true` | Refuse/quarantine instead of guessing |
@@ -34,6 +35,7 @@ Single-file limit must not exceed total limit.
   "schema_version": 1,
   "enabled": true,
   "generate_resource_pack": true,
+  "build_resource_pack_on_startup": false,
   "resource_pack_policy": "REQUIRED",
   "persistent_mappings": true,
   "safe_mode": true,
