@@ -29,16 +29,16 @@
   - [Write an adapter](/en/development/write-an-adapter.md)
   - [GUI and entity adapters](/en/development/gui-and-entity-adapters.md)
   - [Compatibility profiles](/en/development/compatibility-profiles.md)
-  - [Test and publish an adapter](/en/development/testing-and-publishing.md)
+  - [Test an adapter before publishing](/en/development/testing-and-publishing.md)
   - [Migrate the legacy API](/en/development/legacy-api.md)
 
 - **Reference**
-  - [Requirements and versions](/en/reference/requirements-and-versions.md)
+  - [Version requirements](/en/reference/requirements-and-versions.md)
   - [Commands](/en/reference/commands.md)
   - [Configuration](/en/reference/configuration.md)
   - [Statuses and terms](/en/reference/statuses-and-terms.md)
-  - [Known limitations](/en/reference/known-limitations.md)
-  - [Safety rules](/en/reference/safety-rules.md)
+  - [Current limitations](/en/reference/known-limitations.md)
+  - [Protecting world and inventory data](/en/reference/safety-rules.md)
   - [FAQ](/en/reference/faq.md)
 
 - **Project**

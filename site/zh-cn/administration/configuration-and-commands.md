@@ -1,8 +1,8 @@
 # 常用配置与命令
 
-主配置文件是 `config/polymc-reborn/config.json`。PolyMc Reborn 严格验证它——拼写错误或未知字段会报错，而不是默默忽略。停服时编辑，验证，然后重启。
+主配置文件是 `config/polymc-reborn/config.json`。写错字段时，PolyMc Reborn 会在启动日志里直接指出，而不是假装设置已经生效。修改前停止服务器，改完后验证并重启即可。
 
-## 安全默认值
+## 默认配置怎么理解
 
 开箱即用的配置：
 
@@ -23,21 +23,22 @@
 
 各项含义：
 
-- **`safe_mode=true`** — 拒绝或隔离，而不是猜测。保持开启。
-- **`persistent_mappings=true`** — 重启后记住映射方案。保持开启。
+- **`safe_mode=true`** — 遇到无法可靠转换的内容时先放弃转换，避免客户端和服务器产生不同理解。一般保持开启。
+- **`persistent_mappings=true`** — 重启后记住显示方案，已有物品不会随意换外形。一般保持开启。
 - **`log_decision_chains=true`** — 为报告和日志保留解释信息。调试时有用。
-- **`build_resource_pack_on_startup=false`** — 默认由管理员决定何时生成最终资源包。只有需要在启动计划冻结后自动构建一次时才设为 `true`；同时必须保持 `generate_resource_pack=true`。
+- **`build_resource_pack_on_startup=false`** — 默认由管理员决定何时生成最终资源包。希望启动后自动构建一次时再设为 `true`，并同时使用 `generate_resource_pack=true`。
 
-!> **三个不要碰的选项：**
-- `creative_reverse_mapping_enabled=true` — 启动验证会拒绝。功能未完成。
-- `packet_fallback_enabled=true` — 警告但实际什么都不做。不是真正的功能。
-- `override_native_polymer=true` — 一个危险的全局开关。即使开了，也要有窄规则才能真正覆盖任何东西。
+### 几个暂时不用开启的选项
+
+- `creative_reverse_mapping_enabled=true`：功能尚未完成，启动检查会拒绝这个值。
+- `packet_fallback_enabled=true`：目前只有提示信息，不会启用数据包转换。
+- `override_native_polymer=true`：只为非常具体的覆盖场景准备，而且还需要另一条窄规则配合。普通服务器保持 `false` 即可。
 
 ## 常用命令
 
 根命令是 `/pmcr`（别名：`/polymcreborn`，以及该名字空闲时的 `/polymc`——但脚本应该用 `/pmcr`）。
 
-### 检查类（安全，只读）
+### 查看状态
 
 | 命令 | 做什么 |
 |---|---|
@@ -68,6 +69,6 @@
 | `/pmcr pack build` | 重建资源包。 |
 | `/pmcr support bundle` | 创建脱敏支持包。 |
 
-?> 影响启动计划、配置文件、映射或安全策略的任何设置都需要重启。命令改不了已冻结的计划。
+影响启动分析、兼容配置和映射的设置在重启后生效。运行中的查看命令不会突然改变玩家已经看到的内容。
 
 每个字段、子命令和边界情况的详细信息，看[配置参考](../reference/configuration.md)和[命令参考](../reference/commands.md)。

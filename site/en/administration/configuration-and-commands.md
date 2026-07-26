@@ -1,8 +1,8 @@
 # Common configuration and commands
 
-The main config file is `config/polymc-reborn/config.json`. PolyMc Reborn validates it strictly — a typo or unknown field throws an error, not a silent ignore. Edit while the server is stopped, validate, and restart.
+The main configuration file is `config/polymc-reborn/config.json`. If a field is misspelled, PolyMc Reborn points it out in the startup log instead of pretending the setting took effect. Stop the server before editing, then validate and restart.
 
-## Safe defaults
+## Understanding the defaults
 
 Here's what you get out of the box:
 
@@ -23,21 +23,22 @@ Here's what you get out of the box:
 
 What each does:
 
-- **`safe_mode=true`** — refuses or quarantines instead of guessing. Leave this on.
-- **`persistent_mappings=true`** — remembers assignments across restarts. Leave this on.
+- **`safe_mode=true`** — leaves content untranslated when no reliable form is available, avoiding a client/server disagreement. It is normally best left on.
+- **`persistent_mappings=true`** — reuses the same presentation after a restart, so existing items do not unexpectedly change appearance. It is normally best left on.
 - **`log_decision_chains=true`** — keeps explanations for reports and logs. Useful for debugging.
-- **`build_resource_pack_on_startup=false`** — keeps final pack assembly under administrator control. Set it to `true` only if you want one automatic build after the startup plan freezes; `generate_resource_pack=true` must also stay enabled.
+- **`build_resource_pack_on_startup=false`** — lets the administrator choose when to build the final pack. Set it to `true` when you want one automatic build after startup, together with `generate_resource_pack=true`.
 
-!> **Three settings you should NOT touch:**
-- `creative_reverse_mapping_enabled=true` — startup validation rejects this. It's unfinished.
-- `packet_fallback_enabled=true` — warns but doesn't actually do anything. Not a real feature.
-- `override_native_polymer=true` — a dangerous global gate. Even if enabled, you also need a narrow rule to actually override anything.
+### Options most servers do not need
+
+- `creative_reverse_mapping_enabled=true`: this is unfinished and startup validation rejects it.
+- `packet_fallback_enabled=true`: this currently produces a notice but does not enable packet translation.
+- `override_native_polymer=true`: this exists for a very specific override and still needs a separate narrow rule. Ordinary servers can leave it `false`.
 
 ## Commands you'll use regularly
 
 The root command is `/pmcr` (aliases: `/polymcreborn`, and `/polymc` if that name is free — but scripts should use `/pmcr`).
 
-### Inspection (safe, read-only)
+### Viewing the current state
 
 | Command | What it does |
 |---|---|
@@ -68,6 +69,6 @@ The root command is `/pmcr` (aliases: `/polymcreborn`, and `/polymc` if that nam
 | `/pmcr pack build` | Rebuilds the resource pack. |
 | `/pmcr support bundle` | Creates a sanitized support archive. |
 
-?> Any setting that affects startup planning, profiles, mappings, or safety needs a restart. Commands never change a frozen plan.
+Settings that affect startup analysis, compatibility profiles, or mappings take effect after a restart. The inspection commands do not suddenly change content players are already seeing.
 
 For every field, subcommand, and edge case, see the [configuration reference](../reference/configuration.md) and [command reference](../reference/commands.md).

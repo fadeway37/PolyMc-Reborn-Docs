@@ -1,10 +1,10 @@
 # Write an adapter
 
-A **CompatibilityProvider** is your way of telling PolyMc Reborn: "I know this specific item or block — here's a safe vanilla form to use." Write one when a JSON profile isn't enough and you need code-level decisions.
+When a JSON rule cannot describe an item or block, write a **CompatibilityProvider**. It receives the content information Reborn has already analysed and returns a suitable client presentation.
 
 ## Minimal provider
 
-Here's a provider that handles one item and one simple block. Replace the IDs and paths with your own tested content.
+This example handles one item and one simple block so the minimum structure is easy to see. Replace the IDs, strategies, and resource paths with content you have checked.
 
 ```java
 public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
@@ -63,22 +63,22 @@ You'll need imports from `io.github.polymcreborn.api` plus `java.util.List` and 
 
 ## Block safety
 
-The block example only works if you've proven it's a real safe full cube for **every matched state**. If the block has:
+The block example fits content whose every matched state can be treated as a full cube. If the block has:
 - Complex collision or shapes
 - Orientation or waterlogging
 - Block entity rendering
 - Interactive state
 
-...then you need narrower state decisions, or the block should stay unsupported. Don't copy-paste this branch for an arbitrary block.
+Those cases normally need a more specific decision for each state. Until that is known, keeping the previous simplified handling is easier to diagnose than applying the full-cube branch broadly.
 
-## Common mistakes
+## Easy details to miss
 
 - **Matching too broadly** — a namespace wildcard that catches untested future content
 - **No reconnect test** — an item looks right on first join but corrupts after relog
-- **Mutating registries** — `evaluate()` must be side-effect free and deterministic
+- **Mutating registries** — `evaluate()` participates in deterministic planning and should only read facts and return a result
 - **Relying on iteration order** — providers compete by tier and stable ID, not call order
 - **Overriding native content** — native Polymer is protected. Overriding needs both the global gate and a narrow rule
-- **Missing or variable resources** — asset paths must exist and be deterministic
+- **Missing or variable resources** — check that asset paths exist and produce the same content on each build
 
 ## Verify your adapter
 
@@ -89,4 +89,4 @@ After starting a test server:
 /pmcr why examplemod:safe_cube
 ```
 
-Check the report, then follow [testing and publishing](testing-and-publishing.md) for the full verification checklist.
+Confirm that the expected provider won, then use the [adapter testing guide](testing-and-publishing.md) for the short tests relevant to this adapter.

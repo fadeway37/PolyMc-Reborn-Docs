@@ -1,6 +1,6 @@
 # Client can't join
 
-First, prove it's not a version mismatch: both server and client must be Minecraft `26.1.2`. Keep the **server's disconnect reason** and the **client's matching log section** — looking at only one side can hide the real cause.
+First confirm that both server and client use Minecraft `26.1.2`, then compare the **server disconnect reason** with the **matching client log section** from the same attempt. The two sides together usually make the cause much clearer.
 
 ## Registry sync or decoder errors
 
@@ -17,23 +17,23 @@ Start by running on the server:
 /pmcr report
 ```
 
-Don't "fix" this by broadly cancelling packets or enabling `packet_fallback_enabled` — that setting is a warning-only no-op, not a real feature.
+`packet_fallback_enabled` does not currently enable packet translation, so switching it on will not solve these errors. Broad packet cancellation can also hide the real cause.
 
 Run `/pmcr client-profile <player>` after a connection attempt. Unknown clients default to `VANILLA`. There is no "trusted modded passthrough" mode to enable.
 
 ## Check the client
 
-For the vanilla-client test, your client should have:
+Keep the client simple:
 - Minecraft `26.1.2`
 - **No** server content mods (e.g., no Farmer's Delight)
 - **No** Polymer, PolyMc Reborn, or incompatible client helpers
 
-Installing half the server's mods on the client changes negotiation without providing a supported modded-client path. Keep it clean.
+Installing only part of the server mod set changes connection negotiation without giving a complete modded-client experience. A matching Minecraft client is the clearest test.
 
 ## Check the resource pack
 
 Under `REQUIRED`:
-- Player must accept the pack
+- The pack needs to download and load successfully
 - Download failure or hash mismatch blocks the connection
 - Ask the player what the prompt said, then check the client log
 
@@ -50,8 +50,8 @@ Record:
 - Server's first disconnect message
 - Client's first decoder or pack error
 - Full version list
-- Whether a clean client can reproduce it
+- Whether another client without the server mods can reproduce it
 
 Then generate `/pmcr report` and a support bundle. Redact addresses and player data before sharing.
 
-If one registry ID triggers the disconnect, stop giving that object to players and run `/pmcr why <registry-id>`. `UNSUPPORTED` means it needs explicit support — it doesn't mean you can force it through.
+If one registry ID triggers the disconnect, pause use of that content and run `/pmcr why <registry-id>`. `UNSUPPORTED` means no reliable client form exists yet; include that result when reporting the problem.

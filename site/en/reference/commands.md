@@ -1,10 +1,10 @@
 # Command reference
 
-All commands use `/pmcr` in-game or `pmcr` (no slash) in the server console. The full root is `/polymcreborn`. `/polymc` works only when that name isn't taken — scripts should stick to `/pmcr`.
+Use `/pmcr` in game and `pmcr` in the server console without the leading slash. `/polymcreborn` is the full name, while `/polymc` only exists when no other mod has claimed it. `/pmcr` is the stable choice for scripts.
 
-`/pmcr about` is public. Everything else needs operator/game-master permission. No command mutates the frozen mapping plan while the server is running.
+Any player can use `/pmcr about` to see the version; the other commands require administrator permission. Content presentation is chosen during startup, so these commands inspect state, create files, make backups, or schedule a rollback for the next start.
 
-## Quick reference — all commands
+## Command overview
 
 | Command | What it does | Writes files? |
 |---|---|---|
@@ -38,4 +38,4 @@ All commands use `/pmcr` in-game or `pmcr` (no slash) in the server console. The
 /pmcr client-profile Steve
 ```
 
-Use IDs your own server returns, not examples from docs. Configuration, profile, registration, and mapping changes need a restart. Reports and scans can't make unsupported content supported.
+Use IDs returned by your own server rather than examples from the documentation. Configuration, compatibility rules, registrations, and mappings take effect after a restart. Reports and scans explain the current state; they do not change how content is handled.

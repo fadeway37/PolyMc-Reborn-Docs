@@ -1,56 +1,50 @@
-# Safety rules
+# Protecting world and inventory data
 
-These rules show up throughout the documentation. We've collected them here so you can refer to them in one place instead of reading the same warnings on every page.
+PolyMc Reborn changes what the client sees; the world still stores real modded content. Once that distinction is clear, most safety guidance becomes a few ordinary server habits.
 
-## The Mapping Store is not a cache
+## Back up mappings with the world
 
-**`mappings-v1.json` is operational state.** It records which vanilla forms are assigned to which modded objects across restarts. Treat it like your world save — not like something you can delete and regenerate.
+`config/polymc-reborn/mappings-v1.json` records which vanilla form is used for each piece of modded content. It is part of the server's state, not a texture cache.
 
-- Deleting it changes item appearances unpredictably
-- It can exhaust the carrier pool differently on regeneration
-- It can break the connection between your world and its saved state
-- Never delete it to "refresh" an appearance or "fix" an unknown error
+Keep these together in one server backup:
 
-## Three settings you should never enable
+- the world;
+- `mods/`;
+- `config/polymc-reborn/`;
+- launch arguments and the previous JAR versions.
 
-| Setting | What happens | Why it's dangerous |
-|---|---|---|
-| `creative_reverse_mapping_enabled: true` | Startup validation rejects it | Feature is unfinished and unsafe |
-| `packet_fallback_enabled: true` | Warns but does nothing | Not a real feature — doesn't actually help |
-| `override_native_polymer: true` | Opens a global gate | Even if enabled, you also need a narrow authorizing rule. Alone it does nothing safe |
+Restoring them together keeps registry IDs, the mods that define them, and their visible mappings in agreement. Restoring only one part can leave an item definition or appearance without its matching state.
 
-## Native Polymer is protected — on purpose
+## Rehearse mod removal in a copy
 
-When a content mod provides its own Polymer behavior, PolyMc Reborn protects it by default. This is intentional. To override it, you need **both**:
-1. `override_native_polymer: true` in the main config
-2. A narrow rule (profile or adapter) that explicitly authorizes the override
+Seeing paper or a vanilla block on the client does not mean the server converted that object into vanilla content. Removing a content mod also removes the registry IDs that its world data depends on.
 
-This dual-gate exists so you can't accidentally strip native support. If a rule isn't overriding native content, that's the protection system working.
+Before removing or making a major update to a mod, copy the server, start the copy, and check inventories and placed blocks. This protects existing content; it is not a ceremony for a release process.
 
-## Never delete mods from a live production world
+## Restart after configuration changes
 
-The vanilla carrier is just a display. The real modded object is still stored in the world. Removing the mod that defines it erases the registry entries — regardless of what the vanilla carrier showed.
+Compatibility rules, mappings, and resource-pack settings are read during startup. Commands can explain current choices, create reports, and make backups, but they do not replace item appearances while players are online.
 
-- Always rehearse mod removal on a copy first
-- Always back up the world, `mods/`, config, and `mappings-v1.json` together
-- Always expect item loss if you skip this step
+Changes therefore take effect after a normal restart. This also makes behaviour reproducible: every player sees the same set of choices during one server run.
 
-## Rollbacks need matching backup sets
+## Understand the advanced options
 
-World, mod set, config, and Mapping Store must come from the **same backup**. Mixing a newer world with older registry objects will lose content. Mapping-only rollback (`/pmcr mapping rollback <backup-id>`) only covers mapping state — it can't restore registry entries from a mod you've already removed.
+| Option | Current meaning |
+|---|---|
+| `creative_reverse_mapping_enabled` | This is unfinished, and startup validation rejects `true`. |
+| `packet_fallback_enabled` | This is currently reserved and does not enable general packet translation. |
+| `override_native_polymer` | This permits a specific narrow rule to replace a mod's own Polymer form; enabling it alone replaces nothing. |
 
-## Frozen plans can't be changed at runtime
+Ordinary servers can keep the defaults. These options are not shortcuts for appearance, capacity, or connection problems.
 
-Commands inspect the plan. They never mutate it. Registrations, profiles, configuration, and mappings all require a proper stop-edit-validate-restart cycle. No online command changes how items are represented while players are connected.
+## Vanilla client forms are finite
 
-## Carriers and block states are finite
+Reborn reuses a limited pool of vanilla items and block states as visible forms. If a capacity notice appears, inspect `/pmcr mapping diff` to find which content requested new mappings, then choose better forms for important content or reduce the scope you do not need.
 
-You can't add unlimited mappings. Vanilla carriers and block states are a limited pool. If you hit capacity:
-- Stop adding mappings
-- Use `/pmcr mapping diff` and `dry-run` to identify what's consuming it
-- Add explicit representations or split your use case
-- Never enable dangerous overrides to "create" imaginary capacity
+Deleting `mappings-v1.json` does not create capacity; it only discards existing assignments.
 
-## Fail closed, not fail open
+## Content that cannot be translated yet
 
-When PolyMc Reborn doesn't know how to safely represent something, it marks it `UNSUPPORTED` or uses a conservative `FALLBACK`. This is by design. Forcing `UNSUPPORTED` content through with broad overrides will cause crashes, item loss, or security problems.
+When Reborn has no reliable path, it uses a simpler `FALLBACK` appearance or marks the content `UNSUPPORTED`. Try the real gameplay to decide whether a fallback is acceptable. Unsupported content should remain unavailable to the client for now.
+
+That avoids harder-to-recover failures such as disconnects, incorrect transactions, or missing items. To improve support, keep the exact registry ID and reproduction steps, then extend the general runtime or write an adapter.

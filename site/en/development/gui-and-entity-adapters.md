@@ -1,10 +1,10 @@
 # GUI and entity adapters
 
-Custom GUIs and entities carry behavior that can't be inferred from a registry type alone. An adapter needs to specify both the client form *and* which interactions are safe. Looking right visually isn't enough — the server must stay in control.
+Custom GUIs and entities have clicks, damage, permissions, and other behaviour that a registry type cannot describe. An adapter defines both what the client sees and how an interaction returns to the real server object.
 
 ## GUI projections
 
-A `GuiProjectionAdapter` targets one registered server `MenuType`. Its `project` method receives the real container menu and the player, then returns a bounded vanilla projection. The container you pass in must be the **actual authoritative container** — never a copied inventory.
+A `GuiProjectionAdapter` targets one server `MenuType`. Its `project` method receives the menu currently in use and the player, then returns a vanilla form the client can show. The container in the example should come directly from the real menu; a copied inventory would let the client view state separate from the server transaction.
 
 ```java
 registry.register(new GuiProjectionAdapter() {
@@ -29,12 +29,12 @@ registry.register(new GuiProjectionAdapter() {
 
 | Policy | When to use |
 |---|---|
-| `readOnly()` | Player can look but not touch. Safest option when you're unsure. |
+| `readOnly()` | The player can look but not change anything. Use it while reliable writes are not implemented. |
 | `safeStandard()` | Chest-like actions allowed. Excludes creative clone. |
 
 ### What to test for GUIs
 
-Pickup, shift-click, drag, hotbar/offhand swap, throw, pickup-all, close, disconnect, permission rejection, and **simultaneous viewers**. Every click path the client claims must be revalidated against the real menu transaction. The server is authoritative — never trust the client's word.
+Cover pickup, Shift-click, drag, hotbar/offhand swap, throw, close, disconnect, permission rejection, and **simultaneous viewers**. Watch whether every item change appears in the real menu rather than only changing the client display.
 
 ## Entity projections
 
@@ -48,12 +48,12 @@ registry.register(EntityProjectionAdapter.of(
         EntityProjectionInteraction.denyAll()));
 ```
 
-Register through `registerEntityProjections`. The backend still enforces session, tracking, dimension, liveness, and distance checks. If you allow use or attack interactions, implement them explicitly — only invoke behavior on the real target after the guards pass. Keep `maxInteractionDistance` conservative.
+Register through `registerEntityProjections`. The backend still checks the session, tracking, dimension, liveness, and distance. When allowing use or attack, hand the action to the real target only after those checks pass. Choose `maxInteractionDistance` to match the actual gameplay.
 
 ### What to test for entities
 
 Spawn, tracking range, movement, metadata changes, dimension changes, reconnect, removal, damage, use, attack, passengers, and equipment. A surrogate that outlives the real entity is a failure.
 
-!> Both projection APIs are explicit and marked experimental. Don't try to auto-classify unknown menus or entities. Unsupported is safer than an exploitable inventory or interaction.
+Both projection APIs are still marked experimental. For an unknown menu or entity, leave interaction unavailable until the behaviour and test scope are understood instead of guessing from a class name.
 
 For writing your first basic provider, see [write an adapter](write-an-adapter.md). For the testing checklist, see [testing and publishing](testing-and-publishing.md).

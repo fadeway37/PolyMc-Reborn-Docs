@@ -1,37 +1,49 @@
-# Known limitations
+# Current limitations
 
-PolyMc Reborn translates presentation — not arbitrary client code. These boundaries exist to prevent item loss, bad transactions, and protocol failures. They're not bugs; they're deliberate safety rails.
+PolyMc Reborn is meant to let clients join without installing the server's content mods. It can translate many items, blocks, and familiar interactions into forms the client understands, but a resource pack and server-side translation cannot replace every piece of client code.
 
-## What we don't do
+This page is not a failure list. It is a guide to what usually works directly and what is worth trying before inviting players.
 
-**No universal mod compatibility.** Every registry object and interaction needs a safe plan. A clean server start proves nothing about what happens when players actually use the modded content.
+## Content that usually translates well
 
-**No automatic client rendering.** Custom renderers, animations, shaders, and code-driven screens need client-side code or a deliberately simpler form. We can't magically recreate those on a vanilla client.
+- ordinary items and common food, tool, and equipment properties;
+- blocks and state changes that can be expressed with vanilla models;
+- menus shaped like familiar vanilla containers;
+- entities that can use a vanilla appearance;
+- names, textures, models, sounds, particles, effects, and displayable recipes.
 
-**Items and blocks may look simpler.** A vanilla carrier preserves identity and server behavior while trading away shape or animation. The generic runtime can project resolvable state models and measured collision carriers, but an approximation is not an exact shape and arbitrary block-entity render programs are not recreated.
+The real items and game logic remain on the server. A vanilla item or block shown by the client is only a visible form; it does not convert the modded content stored in the world.
 
-**GUI support is bounded.** Qualified slot menus with a standard player-inventory tail can use the generic bridge, including read-only live progress rows. Arbitrary widgets, drawing code, and unknown layouts still need an explicit adapter.
+## Where the experience can differ from a modded client
 
-**Entity visuals are semantic surrogates.** Automatic entities can use guarded vanilla forms while the real entity keeps AI, movement, persistence, damage, and interaction authority. Arbitrary models, animations, tracked render data, equipment, and passenger graphs are not reproduced exactly.
+**Visuals may be simpler.** A resource pack can provide names, textures, and models, but it cannot run a mod's own renderer, animation, shader, or block-entity rendering code. Complex blocks may also need a close vanilla collision shape rather than an exact one.
 
-**Unknown clients are treated as vanilla.** Architecture names like `REBORN_COMPANION` and `TRUSTED_MODDED` exist in code but don't mean any trusted passthrough is active.
+**Special screens may keep only their core function.** Menus that resemble vanilla containers can be translated, and progress can be shown in a small read-only area. Custom buttons, drawing code, and unusual interactions may not carry over.
 
-**Creative reverse mapping is off.** The `creative_reverse_mapping_enabled` setting fails startup validation because safe restoration isn't finished.
+**Entities usually use a vanilla appearance.** Their AI, movement, damage, and saved state still run on the server, while the model and animation seen by the client can differ. Equipment, passengers, and special rendering also need individual checks.
 
-**Packet fallback is off.** `packet_fallback_enabled` warns but is a no-op. Broad packet cancellation isn't provided.
+**Unusual packets have no universal translator.** When a mod expects its own client code to handle network data, a resource pack cannot supply that code.
 
-**Native Polymer is protected.** Overriding it needs both `override_native_polymer: true` and a narrow rule. The global gate alone doesn't do anything.
+## Farmer's Delight today
 
-**Mappings have finite capacity.** Carriers and block states aren't unlimited. Don't delete the Mapping Store to "free up space" — that's not how it works.
+As of 0.9, many practical routes work for common Farmer's Delight Refabricated items, crops, cutting boards, cabinets, cooking pots, and feasts. It still cannot be promised as nearly identical to installing Farmer's Delight on the client. Some block shapes and collision, special visuals, automation routes, entities, and less common interactions need more work or individual testing.
 
-**A formal release is not a universal compatibility promise.** 0.9.0 passed the complete release gate, but you must still back up and validate your exact Mod set, game modes, automation, concurrency, and lifecycle transitions before production use.
+If you plan to use the mod regularly, start with the [Farmer's Delight walkthrough](../getting-started/farmers-delight-tutorial.md), then try the recipes, machines, and blocks your players will actually use.
 
-## Farmer's Delight scope
+## A few options that are not ready
 
-The locked Farmer's Delight Refabricated `26.1-3.6.7+refabricated` benchmark classifies all 671 discovered entries: 551 `SUPPORTED`, 120 `DEGRADED`, zero `UNSUPPORTED` or `UNCLASSIFIED`. It passes cutting board, cooking pot, and feast groups; eleven gameplay groups are partial and three are untested. It exposes safe browse-only displays for 308 of 310 loaded recipes.
+- `creative_reverse_mapping_enabled` does not yet have a safe implementation, so enabling it stops startup.
+- `packet_fallback_enabled` is currently a reserved setting; enabling it does not create universal packet translation.
+- A mod's own Polymer presentation takes priority by default. `override_native_polymer` only replaces it when paired with a specific narrow rule.
 
-This evidence does not cover every food, recipe execution path, automation route, game mode, concurrent menu, restart/removal transition, or reference-client visual. Ninety-eight blocks still use measured rather than exact vanilla collision/outline contracts.
+These boundaries keep the client and server from disagreeing about the same item. When something looks or behaves incorrectly, start with:
 
-## When you hit a boundary
+```
+/pmcr why <registry-id>
+```
 
-Use `/pmcr why <registry-id>` and the reports. Prefer a narrow adapter or profile for content you need. Never present a global override as a compatibility solution.
+It explains whether the content has a direct rule, an automatically recognised form, a simpler appearance, or no reliable path yet. You can then test that one piece of content without beginning with the full internal report.
+
+## When a server is ready for players
+
+A successful startup and login are only the beginning. Before opening the server, try the items, blocks, menus, entities, automation, and reconnect paths players will use most. A simpler appearance can be acceptable. Content disappearing, an incorrect interaction result, a disconnected client, or state that cannot be saved is a reason to stop and investigate.

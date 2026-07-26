@@ -1,6 +1,6 @@
 # Architecture explained
 
-Let's walk through what actually happens when PolyMc Reborn starts with a content mod installed. No jargon dumps — just the concepts you need to write an adapter.
+This page uses one Tomato to explain what PolyMc Reborn does during startup. Seeing the whole path first makes the class names much easier to understand.
 
 ## The problem
 
@@ -33,7 +33,7 @@ Modded content (farmersdelight:tomato)
 
 **ContentDescriptor** — a fact card for one registered object. It records the registry ID, owning mod, content type (item, block, etc.), and analyzed attributes. It doesn't contain client code — it's just metadata.
 
-**CompatibilityProvider** — reads a ContentDescriptor and proposes a **MappingDecision**. The decision says: "use this strategy, this vanilla carrier item, these resource paths." Providers propose. They never mutate registries or send packets.
+**CompatibilityProvider** — reads a ContentDescriptor and proposes a **MappingDecision**: which client form can be used and which resources it needs. A provider offers a decision; it does not directly mutate registries or send data.
 
 **The planner** — collects all providers' proposals, evaluates them in a fixed order, and locks in the winners as the **MappingPlan**. Native Polymer behavior gets first priority, then explicit adapters, then profiles, heuristics, fallbacks, and finally unsupported.
 
@@ -46,17 +46,17 @@ Modded content (farmersdelight:tomato)
 3. PolyMc Reborn analyzes all content and asks providers for proposals.
 4. The planner picks winners deterministically, persists mappings, and **freezes** the plan.
 5. The backend applies the plan — builds client forms and resource pack assets.
-6. Commands and reports let you inspect the result. Nothing can change the frozen plan.
+6. Commands and reports let you inspect the result. New registrations wait for the next start.
 
-This order is why late registration fails. You can't add a provider from a command because the plan is already frozen by then.
+This is why providers register in startup callbacks: once players begin joining, the chosen presentation should remain stable.
 
-## Safety boundaries
+## Why these boundaries exist
 
-- Unknown clients are treated as vanilla. No "trusted modded passthrough" mode.
-- Native Polymer behavior is protected by default. Overriding it requires both a global gate and a narrow rule.
-- Unsafe content becomes `UNSUPPORTED` or a conservative `FALLBACK`. We don't guess.
-- GUI transactions stay bound to the real server container. Entity interactions target the real server entity.
-- There's no creative reverse mapping, no general packet transformation. Those escape hatches don't exist.
+- A client that declares no extra capabilities is handled as an ordinary Minecraft client.
+- A mod's own Polymer form normally understands its content best, so it takes priority.
+- Content without a reliable form uses a simpler presentation or remains unavailable for now.
+- GUI item changes still pass through the real server menu, and entity interactions target the real server entity.
+- Creative-item reverse recognition and general packet translation are not enabled because mistakes there can easily make client and server state disagree.
 
 ## Choosing the right tool
 

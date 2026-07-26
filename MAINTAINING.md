@@ -10,6 +10,6 @@ Use this order when PolyMc Reborn or a documented external mod changes:
 6. Open a pull request and inspect its Cloudflare Preview if available.
 7. After merge, confirm the production deployment commit matches GitHub `main` and request the key routes.
 
-For every product release or candidate, recheck Minecraft, Java, Fabric Loader, Fabric API, Polymer, the download channel, public API coordinate, commands, configuration schema, compatibility-profile schema, mapping format, support bundle behavior, and known limitations.
+For every product release or candidate, recheck Minecraft, Java, Fabric Loader, Fabric API, Polymer, the download channel, public API coordinate, commands, configuration schema, compatibility-profile schema, mapping format, support bundle behavior, and known limitations. Update installation facts where needed, but keep release-specific benchmarks and gate summaries in the product release notes. The main documentation should continue to read naturally after the next release replaces the current one.
 
 If code and old prose disagree, correct the documentation and record the discrepancy in the pull request. Do not invent a migration, stable download, compatibility result, or product feature.

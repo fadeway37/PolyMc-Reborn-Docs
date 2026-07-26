@@ -1,16 +1,12 @@
 # Farmer's Delight Refabricated walkthrough
 
-This is a hands-on tutorial. We'll add Farmer's Delight Refabricated (a farming and cooking Mod) to a test server, check a Tomato manually, and explain the broader 0.9 release evidence. The server keeps the real Mod objects and mechanics while an ordinary client receives safe vanilla forms and a generated resource pack.
+This walkthrough installs Farmer's Delight Refabricated on the server and then joins with a Minecraft client that does not have the server-side mods installed. By the end, you will know whether the resource pack arrived, whether a Tomato works, and how to check the other parts of the mod that matter to your server.
 
-**What you'll test manually:** server start, an ordinary client joining, resource-pack acceptance, Tomato use, and reconnect. The formal 0.9 gate separately covers cutting, crops, a cabinet, a live cooking pot, a heated stove, a four-serving feast, Nourishment, a bowl remainder, and the loaded-recipe display audit.
+It helps to set expectations first. As of 0.9, common items, crops, cutting boards, cabinets, cooking pots, and feasts have usable server-side paths. The overall experience still should not be treated as nearly identical to installing Farmer's Delight on the client. Some visual details, special screens, entities, and less common interactions may be simplified or not covered yet. Trying the gameplay your server actually uses remains the best compatibility test.
 
-?> **Scope matters:** the locked `26.1-3.6.7+refabricated` benchmark classifies 551 of 671 entries as `SUPPORTED` and 120 as `DEGRADED`; it does not claim total Farmer's Delight equivalence. Eleven of seventeen gameplay groups are partial and three remain untested.
+## Prepare a test server
 
-## Before you start
-
-Work on a **copy** of your server, not your production world. Back up that copy outside the directory you'll change.
-
-### Exact versions you'll use
+Make a copy of your server instead of using a live world for the first attempt. This version set reproduces the walkthrough:
 
 | Component | Version |
 |---|---|
@@ -22,39 +18,29 @@ Work on a **copy** of your server, not your production world. Back up that copy 
 | PolyMc Reborn | `0.9.0+26.1.2` |
 | Farmer's Delight Refabricated | `26.1-3.6.7+refabricated` |
 
-You'll also need a clean Minecraft `26.1.2` test client — **no** Farmer's Delight, no PolyMc Reborn, no Polymer. This is the server-only path we're testing.
+Download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest PolyMc Reborn release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). Get Farmer's Delight Refabricated from its [Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated) and choose the Fabric file named `FarmersDelight-26.1-3.6.7+refabricated.jar`.
 
-## Step 1: Download the mods
-
-Download `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2). Do not substitute a similarly named file from a mirror.
-
-Get Farmer's Delight Refabricated from [its Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated). Select the Fabric file for Minecraft `26.1.2`, version `26.1-3.6.7+refabricated`. The verified filename is:
-
-```
-FarmersDelight-26.1-3.6.7+refabricated.jar
-```
-
-Verify the SHA-256 hash we locked against:
+To confirm that your Farmer's Delight download is the same file used by this walkthrough, check its SHA-256:
 
 ```
 25adee6361b37f1e559373bf6aedc90fa62b2da8ab084e3dee53f037ffcac636
 ```
 
-**PowerShell:**
+PowerShell:
+
 ```powershell
 (Get-FileHash .\FarmersDelight-26.1-3.6.7+refabricated.jar -Algorithm SHA256).Hash.ToLower()
 ```
 
-**Linux:**
+Linux:
+
 ```bash
 sha256sum FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
-The hash must match exactly. Avoid reposting sites — a matching filename proves nothing about authorship, loader, or integrity.
+## Install the server mods
 
-## Step 2: Set up the server
-
-With the server stopped, your `mods/` folder should look like this:
+Stop the server and put these files in `mods/`:
 
 ```
 mods/
@@ -64,19 +50,11 @@ mods/
 └── FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
-?> Don't put any of these JARs in your clean test client's `mods/`. No original PolyMc. No PolyMc-Extra.
+The client joining the server only needs the matching Minecraft `26.1.2`. It does not need Farmer's Delight, Polymer, or PolyMc Reborn. Original PolyMc and PolyMc-Extra conflict with Reborn, so do not install them on the server either.
 
-## Step 3: Start and check the plan
+## Start the server and build the resource pack
 
-Start the server. Before connecting anyone, confirm:
-
-- Fabric starts without missing-dependency errors
-- PolyMc Reborn initializes and logs `final plan locked`
-- Farmer's Delight appears in the loaded mod list
-- `config/polymc-reborn/config.json` and `mappings-v1.json` exist
-- No errors say the plan, mapping store, or resource pack failed
-
-Then run these in the console:
+Start the server and wait for `Done` in the console. Then run:
 
 ```
 pmcr about
@@ -87,117 +65,87 @@ pmcr pack build
 pmcr why farmersdelight:tomato
 ```
 
-If anything fails, stop here. Don't connect a client yet. Head to [server won't start](../troubleshooting/server-wont-start.md) or [configuration problems](../troubleshooting/configuration-and-mappings.md).
+The configuration and mapping checks should pass, the pack command should return a digest and an entry count, and the last command should explain how the Tomato will be shown to the client.
 
-## Step 4: Connect the clean client
+If one of these commands reports an error, hold off on connecting players. See [Server will not start](../troubleshooting/server-wont-start.md) for startup trouble or [Configuration and mapping problems](../troubleshooting/configuration-and-mappings.md) for state problems.
 
-Join with your Minecraft `26.1.2` client — the one without Farmer's Delight.
+## Join from the client
 
-!> The default `REQUIRED` resource pack policy means: **accept the pack, or you won't connect.** If they refuse or the download fails, the connection path stops. Under `OPTIONAL`, they might get in but with plain-looking items and missing names.
+Connect with the Minecraft client prepared above and accept the server resource pack. The default configuration requires the pack. If it is rejected or cannot be downloaded, the connection stops because many items would otherwise appear as hard-to-distinguish vanilla stand-ins.
 
-A successful join means the player reaches the world without a registry-sync or decoder disconnect. If not, check [client can't join](../troubleshooting/client-cant-join.md).
+Once you are in the world, start with a single Tomato instead of handing out the whole mod at once.
 
-## Step 5: Test the Tomato — the full baseline
+## Check a Tomato
 
-From the console (replace `<player>` with your name):
+In the console, replace `<player>` with the player's name:
 
 ```
 give <player> farmersdelight:tomato 4
 ```
 
-Or in-game:
+Or run this in game:
 
 ```
 /give @s farmersdelight:tomato 4
 ```
 
-You should see 4 items in your inventory. They might look like a vanilla item (that's the "carrier" — a deliberate stand-in). But the server still stores the real `farmersdelight:tomato` and runs Farmer's Delight's actual food behavior underneath.
+The Tomato may use a vanilla item for its visible form, but the server still stores a real `farmersdelight:tomato`. Try these steps:
 
-Now run through the full test:
+1. Move the Tomatoes between inventory and hotbar slots.
+2. Eat one while hungry and confirm that the count and hunger bar change.
+3. Drop one and pick it up again.
+4. Leave and rejoin, then confirm the remaining Tomatoes are present and still usable.
 
-1. Put the Tomatoes in your hotbar.
-2. Get hungry (you can't eat at full hunger).
-3. Eat one Tomato. The stack should decrease by 1 and hunger should change. ✔
-4. Drop one Tomato and pick it back up. Same item, same stack. ✔
-5. Disconnect, reconnect with the same clean client, accept the pack again.
-6. The remaining Tomatoes are still there and usable. ✔
+If all four work, the Tomato path is ready for further use. When its appearance seems too simple, first confirm that the resource pack loaded, then read `/pmcr why farmersdelight:tomato`.
 
-Don't test more Farmer's Delight content until this sequence passes.
+## Try the gameplay your server needs
 
-## What the 0.9 release gate additionally proves
+The Tomato is only a small check. Before opening a server with Farmer's Delight, it is useful to try the routes your players will actually use:
 
-The automated ordinary-client scenario also passed these real server-authoritative interactions:
+- plant, grow, and harvest crops;
+- place a cutting board, process food with a knife, and check durability;
+- open a cabinet and move items;
+- add ingredients and containers to a cooking pot, watch progress, and take the result;
+- place a feast, take each serving, and check the empty container;
+- leave and rejoin, then check block state, inventory contents, and the resource pack again.
 
-- cutting-board placement, loading, visual observation, cutting, knife durability, and cleanup;
-- Tomato planting, bone-meal growth, and harvesting;
-- cabinet opening and a cooking-pot menu with live progress, Tomato Sauce completion, bowl input, and Shift-click result transfer;
-- a lit stove heating the pot;
-- all four serving states of a Roast Chicken feast, empty-tray cleanup, Nourishment icon/timer projection, and the returned bowl;
-- resource-pack hash stability and reconnect;
-- safe browse-only displays for 308 of 310 loaded Farmer's Delight recipes, including 107 cutting recipes synthesized by the generic path.
+These are common routes, not a complete compatibility list. Add automation, unusual recipes, entities, or specific block states when they matter to your server.
 
-These checks use no Farmer's Delight-specific production branch. They still do not cover every food, automation route, game mode, concurrent menu, restart/removal transition, or reference-client visual. In particular, 98 blocks retain measured rather than exact vanilla collision/outline contracts.
+## Read `/pmcr why`
 
-## Step 6: Understand the mapping
+The status in this command describes one piece of content. It is not a score for the entire mod:
 
-Run:
-
-```
-/pmcr why farmersdelight:tomato
-```
-
-The output tells you which strategy was used. Here's what each status means:
-
-| Status | What it means |
+| Status | Practical meaning |
 |---|---|
-| `NATIVE` | Farmer's Delight already provides Polymer behavior — protected by default |
-| `EXPLICIT` | A registered adapter or admin rule chose this form |
-| `PROFILE` | A declarative compatibility profile matched |
-| `HEURISTIC` | An automatic rule recognized a safe case |
-| `FALLBACK` | A conservative vanilla carrier was used. This is fine if identity and behavior stay correct |
-| `UNSUPPORTED` | No safe form — don't force this object onto vanilla clients |
-| `ERROR` | Planning failed. Investigate before anyone connects |
+| `NATIVE` | The mod already supplies its own Polymer presentation. |
+| `EXPLICIT` / `PROFILE` / `HEURISTIC` | Reborn found a registered rule, a data rule, or a recognised safe pattern. |
+| `FALLBACK` | The client sees a simpler vanilla form. This can be fine when the real behaviour works. |
+| `UNSUPPORTED` | Reborn does not currently have a reliable client form for this content. Keep it away from players for now. |
+| `ERROR` | Planning failed for this entry; check the log and report first. |
 
-The "provider tier" tells you which source won. Native Polymer normally wins unless you've deliberately overridden it.
+## Common problems
 
-## Common failures
-
-| Symptom | Most likely cause | What to check |
-|---|---|---|
-| Server crashes during start | Wrong Java or incompatible JAR | Compare every version with the table, then see [server start issues](../troubleshooting/server-wont-start.md) |
-| Missing dependency message | Fabric API or Polymer modules absent | Check `mods/` against the list in Step 2 |
-| Clean client won't join | Version mismatch or registry packet issue | Save both logs, see [client connection](../troubleshooting/client-cant-join.md) |
-| Resource pack download fails | Network issue, stale cache, or hash mismatch | See [pack problems](../troubleshooting/resource-pack-or-models.md) |
-| Tomato looks like plain vanilla item | Conservative carrier is in use — that's normal | Check `/pmcr why` and the pack state before calling it broken |
-| Tomato name is wrong | Pack was refused, stale, or didn't load | Clear the client's server-pack cache and reconnect |
-| Can't eat the Tomato | Hunger is full or server behavior failed | Get hungry, retry, check the server log |
-| Item disappears after reconnect | Persistence or mapping problem | Stop testing, validate `mappings-v1.json` |
-| `/pmcr why` says `UNSUPPORTED` | No safe decision exists | Don't force it. Save the report, look for an adapter |
-| Other Farmer's Delight content fails | It's outside the tested scope | Test that ID separately. See [content troubleshooting](../troubleshooting/content-doesnt-work.md) |
+| Symptom | First thing to check |
+|---|---|
+| The server does not start | Java, Minecraft, and all four JAR versions match the table |
+| The client cannot join | Client Minecraft version, resource-pack prompt, and the first server and client errors |
+| The Tomato looks like a plain item | Whether the resource pack loaded and whether `/pmcr why` describes a simplified form |
+| The Tomato cannot be eaten | The player is hungry and the server log has no use error |
+| Content disappears after reconnecting | Stop the test and check world saving and `mappings-v1.json` |
+| Other Farmer's Delight content fails | Run `/pmcr why` for its exact registry ID, then see [Content troubleshooting](../troubleshooting/content-doesnt-work.md) |
 
 ## Removing or rolling back
 
-!> Don't delete Farmer's Delight from a live production server while modded objects exist in worlds or inventories. Removing the mod removes the registry entries. A vanilla carrier is just a display — it never converts the real modded item into a vanilla one.
+The vanilla-looking client form is only a presentation. The world still stores Farmer's Delight content, so removing the mod directly from a production world that uses it can lose that content.
 
-To remove safely:
-1. Stop the test server.
-2. Back up the world, config, `mods/`, and `mappings-v1.json` together.
-3. Check where Farmer's Delight objects are used in the world.
-4. Rehearse removal on a copy first.
-
-To roll back: restore the world, mod set, config, and Mapping Store from the **same matching backup**. For mapping-only recovery, use:
+A safer route is to stop the server, back up the world, `mods/`, configuration, and `mappings-v1.json` together, and rehearse the removal in a copy. To restore a mapping backup, use:
 
 ```
 pmcr mapping rollback <backup-id>
 ```
 
-Then restart, validate, and retest.
+The world, mods, and configuration also need to come from the same backup set. Restoring mappings alone cannot bring back content from a removed mod.
 
-## Wrap-up
+## Where to go next
 
-When your manual baseline passes, write down:
-- The exact versions you used
-- The scenarios you personally tested
-- Whether they passed or failed
-
-Say `FULL_FOR_TESTED_SCOPE` only for the scenarios you actually tested — not for "all of Farmer's Delight." The release benchmark's 551/120 classification is broader evidence, but it keeps every degraded and untested boundary visible.
+After the walkthrough works, list the Farmer's Delight features your server will actually use and mark each one as working, visually simplified, or not ready. That gives players a much clearer picture than a benchmark count or a blanket "fully supported" claim.

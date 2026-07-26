@@ -1,6 +1,6 @@
 # Support and security
 
-When something goes wrong, a support bundle collects the sanitized diagnostics another person needs to investigate — without handing over your world, logs, or private data. The command creates a local ZIP; it never uploads anything.
+When you need another person to help investigate, a **support bundle** collects a sanitized configuration and diagnostic summary. It creates a local ZIP, does not upload it automatically, and avoids handing over a complete world or full log.
 
 ## Generate a bundle
 
@@ -25,12 +25,12 @@ The bundle includes sanitized configuration, diagnostic reports, a runtime summa
 - Raw logs
 - Process environment variables
 
-!> Exclusion is a safety layer, not permission to share without looking. Open the ZIP, read every file, and remove anything you're not comfortable sharing. If someone asks for your world, tokens, private keys, or full unredacted environment as step one — stop. That's not a legitimate support request.
+Automatic sanitizing reduces risk, but it is still worth opening the ZIP before sharing and removing anything you would rather keep private. World files, tokens, private keys, and a full unredacted environment are not normally needed to troubleshoot an ordinary bug.
 
 ## Is it a bug or a security issue?
 
-**For ordinary problems:** follow [ask for help](../troubleshooting/ask-for-help). Include exact versions, a minimal reproduction, the registry ID in question, your report, and what happened vs. what you expected.
+**For ordinary problems:** follow [ask for help](../troubleshooting/ask-for-help) and include the versions, a short reproduction, any relevant registry ID, and the actual and expected result.
 
-**For security issues** (unauthorized access, data exposure, privilege bypass, harmful inputs): report privately through the product repository's [security advisory form](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new). Don't post exploits or secrets in a public issue.
+**For security issues** (unauthorized access, data exposure, privilege bypass, harmful inputs): report privately through the product repository's [security advisory form](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new). A public issue is not the right place for exploit details or secrets.
 
-?> The support bundle is not a world backup. Keep operational backups separately. For rollback use [mappings and recovery](mappings-and-recovery.md).
+The support bundle does not contain a full world and cannot replace routine backups. For rollback, see [mappings and recovery](mappings-and-recovery.md).

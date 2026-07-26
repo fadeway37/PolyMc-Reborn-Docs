@@ -1,18 +1,18 @@
 # Configuration reference
 
-The config file is `config/polymc-reborn/config.json`. Schema version 1 rejects unknown keys, comments, wrong types, or out-of-range values instead of silently ignoring them. The startup pack field is optional for older files and defaults to `false`; generated defaults include it explicitly.
+The configuration file is `config/polymc-reborn/config.json`. During startup, field names, value types, and ranges are checked, and the log points to a mistake. Older files can omit `build_resource_pack_on_startup`, which then defaults to `false`; newly generated files include it.
 
-Stop the server, edit, run `/pmcr config validate`, and restart.
+A common editing flow is to stop the server, change the file, run `/pmcr config validate`, and then restart.
 
-## All fields
+## Field reference
 
 | Key | Type | Default | What it controls |
 |---|---|---|---|
-| `schema_version` | int (must be `1`) | `1` | Schema version |
+| `schema_version` | int (currently only `1`) | `1` | Schema version |
 | `enabled` | bool | `true` | Master on/off for planning and services |
 | `generate_resource_pack` | bool | `true` | Build the resource pack |
 | `build_resource_pack_on_startup` | bool | `false` | Build the final pack once after the startup plan freezes; requires `generate_resource_pack=true` |
-| `resource_pack_policy` | `REQUIRED` / `OPTIONAL` / `DISABLED` | `REQUIRED` | Whether clients must accept the pack |
+| `resource_pack_policy` | `REQUIRED` / `OPTIONAL` / `DISABLED` | `REQUIRED` | Whether a client may join without loading the pack |
 | `persistent_mappings` | bool | `true` | Reuse assignments across restarts |
 | `safe_mode` | bool | `true` | Refuse/quarantine instead of guessing |
 | `log_decision_chains` | bool | `true` | Keep reasons for reports and logs |
@@ -26,7 +26,7 @@ Stop the server, edit, run `/pmcr config validate`, and restart.
 | `resource_extraction_limits.max_single_file_bytes` | int (1–268,435,456) | `8388608` | Max per-file (8 MiB) |
 | `resource_extraction_limits.max_total_bytes` | int (1–8,589,934,592) | `268435456` | Max total (256 MiB) |
 
-Single-file limit must not exceed total limit.
+The single-file limit cannot be larger than the total extraction limit.
 
 ## Default config (complete)
 
@@ -53,4 +53,4 @@ Single-file limit must not exceed total limit.
 }
 ```
 
-All settings are startup-only. Plan-affecting changes require restart, and configuration never overrides dependency versions.
+These fields are read during startup. Configuration changes how Reborn works, but it cannot make mismatched Minecraft, Fabric, or Polymer versions compatible.

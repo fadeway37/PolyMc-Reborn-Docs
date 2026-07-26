@@ -5,7 +5,7 @@ PolyMc Reborn 第一次启动时，会按顺序做几件事：读取你的配置
 ## 阅读启动日志
 
 1. 启动服务器，等 "Done" 出现。
-2. 找到 `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`。版本不一致时先停下，从官方发布页面核验 JAR。
+2. 找到 `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`。这里应该与[版本要求](../reference/requirements-and-versions.md)中的版本一致。
 3. 找 `pre-start plan registered` 和 `final plan locked` 消息。数量取决于你装的模组。
 4. 如果在 `final plan locked` *之前*看到错误，启动失败。
 
@@ -24,7 +24,7 @@ PolyMc Reborn 第一次启动时，会按顺序做几件事：读取你的配置
 
 有些只在使用时才出现。
 
-!> **永远不要删 `mappings-v1.json`** 来"刷新"外观。这个文件记录了哪些原版替身被分配给哪些模组对象。删掉它可能改变物品外观、耗尽替身池、或断开世界和已保存状态的关联。
+`mappings-v1.json` 不是缓存，而是服务器状态的一部分。为了“刷新”外观而删除它，可能改变已有物品的显示方式，甚至让保存的世界与映射失去对应关系；请把它和世界一起备份。
 
 ## 运行首次检查
 
@@ -41,9 +41,9 @@ pmcr pack build
 
 正常结果：`about` 返回版本信息、配置验证通过、诊断和映射状态可读、报告出现在 `reports/` 下，资源包构建返回 SHA-256 和条目数。
 
-## 连接一个干净客户端
+## 连接客户端
 
-用 Minecraft `26.1.2` 客户端连接，**不要安装**服务端的任何内容模组。接受资源包。
+用 Minecraft `26.1.2` 客户端连接并接受资源包。客户端不需要安装服务器上的内容模组。
 
 ?> 默认 `REQUIRED` 策略下，拒绝资源包就进不了。`OPTIONAL` 下玩家能进，但物品可能显示为无名字无模型的原始替身。
 

@@ -1,60 +1,70 @@
-# Test and publish an adapter
+# Test an adapter before publishing
 
-Test the behavior your adapter actually claims — not the mod as a whole. A narrow, reproducible scope is worth more than "compatible" without conditions.
+The easiest adapter bugs to miss are not complete failures. They look fine on first login and only appear after another inventory action or a reconnect. This page suggests a small set of tests that catch those problems without turning every change into a full release exercise. Use the parts that match what your adapter actually handles.
 
-## Minimum verification
+## Start with the problem it intends to solve
 
-Use a copied world and a clean Minecraft `26.1.2` client (no content mod). Record all exact versions.
+Before testing, write a few lines describing the adapter's scope:
 
-### For items and blocks
+- the mod and version it targets;
+- the registry IDs or content types it handles;
+- the actions players can take;
+- anything deliberately left out for now.
 
-- `/pmcr why <registry-id>` and the report
-- First connection and resource pack load
-- Obtain, place/use, move in inventory
-- Persistence across drop/break and world save
-- Disconnect and reconnect — item must survive
+That short list tells you which tests matter and keeps a result for one item from becoming a claim about the whole mod.
 
-### For GUIs
+## Take each piece of content through a round trip
 
-- Every allowed click path works
-- Every disallowed click path is rejected
-- Close, disconnect, and simultaneous viewers
-- Inventory transactions remain authoritative
+Join the test server from a client. The client does not need the server's content mods.
 
-### For entities
+For most items and blocks, this is enough:
 
-- Tracking, movement, metadata, and dimension changes
-- Lifecycle (spawn, persist, removal)
-- Explicit interactions (use, attack, damage)
-- Reconnect — entity must still be there and correct
-- Passengers and equipment if declared
+1. obtain the item or place the block;
+2. move, use, drop, or break it;
+3. save the world and rejoin;
+4. repeat the same action.
 
-### Determinism
+Check `/pmcr why <registry-id>` as well. It should show your rule, rather than an unrelated provider or a simpler automatic form.
 
-Run two equivalent resource builds. Same inputs → same hash. If the hash drifts with no changes, something's non-deterministic in your adapter.
+For a GUI adapter, try ordinary clicks, Shift-click, dragging, closing, and two players viewing the same menu. The point is not to mechanically exercise every mouse gesture. It is to confirm that every item change goes through the real server menu without duplication or loss.
 
-### Negative case
+For an entity adapter, cover spawning, movement, leaving tracking range, reconnecting, damage, and removal. If players can attack or use the entity, add distance, permission, and invalid-target cases.
 
-Content outside your adapter's exact match must fall through safely. Malformed input must be rejected. Native Polymer content must stay native.
+## Add two short negative checks
 
-## Describe the result honestly
+First, choose a neighbouring ID that the adapter should not match and confirm it remains untouched. Second, if the target mod supplies native Polymer support, confirm your rule does not replace it accidentally.
 
-After testing, write a scope statement. Use `FULL_FOR_TESTED_SCOPE` only for scenarios you actually ran.
+Those two checks often find overly broad matching more effectively than a long list of repeated success cases.
 
-A good scope statement:
-> "With target mod X version Y on Minecraft 26.1.2, IDs A and B passed give/use/reconnect on an ordinary client. Status: `FULL_FOR_TESTED_SCOPE`. GUIs, entities, other IDs, and future versions are not covered."
+## Check that the resource pack is stable
 
-Don't shorten that to "full support for the mod." Don't imply coverage you didn't test.
+Build the pack twice without changing the inputs:
 
-## Publishing
+```
+/pmcr pack build
+/pmcr pack build
+```
 
-Ship your adapter as its own server-side Fabric mod:
+The two digests should match. If they do not, look for traversal order, temporary file names, timestamps, or dynamically generated content. An unstable pack makes clients download it repeatedly and makes bugs harder to reproduce.
 
-- Stable mod ID and provider IDs
-- Declare the `polymc-reborn` entrypoint
-- Pin the minimum compatible API/product version
-- Don't bundle PolyMc Reborn, Polymer, or a second API copy
+## Describe results for people
 
-Your release page should include: source code, license, changelog, checksums, exact supported versions, the scope statement, and rollback notes.
+A useful release note says what a player can expect. For example:
 
-After any target-mod, Minecraft, API, or Polymer update, rerun your full test scope. If you're unsure about something, narrow or remove the rule so the system fails closed.
+> Tested on Minecraft 26.1.2 with version Y of mod X. Item A and block B work through obtain, use, save, and reconnect. Custom GUIs, entities, and other IDs have not been tested yet.
+
+That is more useful than "full support for mod X" and does not leave future maintainers assuming that every feature was covered. The internal `FULL_FOR_TESTED_SCOPE` label only means that the listed scenarios passed; it does not need to lead the public description.
+
+## What to include when publishing
+
+An adapter is normally published as a separate server-side Fabric mod. Give readers the information they need to decide whether it fits:
+
+- supported mod and adapter versions;
+- installation location and required dependencies;
+- content you verified and content that remains outside the scope;
+- backup advice for updating or removing it;
+- source, licence, and change history.
+
+Use stable mod and provider IDs and register through the `polymc-reborn` entrypoint. The adapter compiles against the Reborn API but does not need to bundle PolyMc Reborn, Polymer, or another API copy in its JAR.
+
+After an update to the target mod, Minecraft, Reborn API, or Polymer, repeat the tests that match the adapter's scope. If a new version introduces uncertain behaviour, narrow the rule first and let unverified content keep its previous handling while support is improved.

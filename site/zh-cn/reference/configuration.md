@@ -1,18 +1,18 @@
 # 配置参考
 
-配置文件是 `config/polymc-reborn/config.json`。Schema 版本 1 会拒绝未知键、注释、错误类型和超出范围的值，而不是默默忽略。旧配置可以不写启动资源包字段，此时默认 `false`；新生成的默认配置会明确写出它。
+配置文件位于 `config/polymc-reborn/config.json`。启动时会检查字段名、数据类型和取值范围，写错时日志会指出具体位置。旧配置没有 `build_resource_pack_on_startup` 时按 `false` 处理，新生成的配置会直接写出这个字段。
 
-停服，编辑，运行 `/pmcr config validate`，重启。
+修改配置的常用顺序是：停止服务器、编辑文件、运行 `/pmcr config validate`，再重启。
 
-## 全部字段
+## 字段说明
 
 | 键 | 类型 | 默认值 | 控制什么 |
 |---|---|---|---|
-| `schema_version` | int（必须为 `1`） | `1` | Schema 版本 |
+| `schema_version` | int（当前只支持 `1`） | `1` | Schema 版本 |
 | `enabled` | bool | `true` | 总开关：计划和服务 |
 | `generate_resource_pack` | bool | `true` | 构建资源包 |
 | `build_resource_pack_on_startup` | bool | `false` | 启动计划冻结后构建一次最终资源包；要求 `generate_resource_pack=true` |
-| `resource_pack_policy` | `REQUIRED`/`OPTIONAL`/`DISABLED` | `REQUIRED` | 客户端是否必须接受资源包 |
+| `resource_pack_policy` | `REQUIRED`/`OPTIONAL`/`DISABLED` | `REQUIRED` | 资源包未加载时是否允许客户端加入 |
 | `persistent_mappings` | bool | `true` | 重启后复用映射 |
 | `safe_mode` | bool | `true` | 拒绝/隔离而非猜测 |
 | `log_decision_chains` | bool | `true` | 为报告和日志保留理由 |
@@ -53,4 +53,4 @@
 }
 ```
 
-所有设置都为启动时配置。影响计划的变更需要重启，配置永不替代依赖版本。
+这些字段在启动时读取。配置可以改变 Reborn 的工作方式，但不能让不匹配的 Minecraft、Fabric 或 Polymer 版本变得兼容。

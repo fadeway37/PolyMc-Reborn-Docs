@@ -29,7 +29,7 @@
   - [编写 Adapter](/zh-cn/development/write-an-adapter.md)
   - [GUI 与实体 Adapter](/zh-cn/development/gui-and-entity-adapters.md)
   - [兼容性 Profile](/zh-cn/development/compatibility-profiles.md)
-  - [验证与发布 Adapter](/zh-cn/development/testing-and-publishing.md)
+  - [把适配器测好再发布](/zh-cn/development/testing-and-publishing.md)
   - [迁移旧 API](/zh-cn/development/legacy-api.md)
 
 - **参考**
@@ -37,8 +37,8 @@
   - [命令参考](/zh-cn/reference/commands.md)
   - [配置参考](/zh-cn/reference/configuration.md)
   - [状态与术语](/zh-cn/reference/statuses-and-terms.md)
-  - [已知限制](/zh-cn/reference/known-limitations.md)
-  - [安全规则](/zh-cn/reference/safety-rules.md)
+  - [目前有哪些限制](/zh-cn/reference/known-limitations.md)
+  - [保护世界和背包数据](/zh-cn/reference/safety-rules.md)
   - [常见问题](/zh-cn/reference/faq.md)
 
 - **项目信息**

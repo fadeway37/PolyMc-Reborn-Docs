@@ -5,7 +5,7 @@ When PolyMc Reborn starts for the first time, it does a few things in order: rea
 ## Read the startup log
 
 1. Start the server and wait for "Done".
-2. Find `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`. If the version differs, stop and verify the JAR from the official release.
+2. Find `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`. It should match the [version requirements](../reference/requirements-and-versions.md).
 3. Look for `pre-start plan registered` and `final plan locked`. Expect to see several of each, depending on your mods.
 4. If you see an error *before* `final plan locked`, the start failed.
 
@@ -24,7 +24,7 @@ The first run creates `config/polymc-reborn/` with these key files:
 
 Some only appear when first used. 
 
-!> **Never delete `mappings-v1.json`** to "refresh" an appearance. That file preserves which vanilla forms are assigned to which modded objects. Deleting it can change how things look, exhaust the carrier pool, or break the link between your world and its saved state.
+`mappings-v1.json` is part of the server's saved state, not a cache. Deleting it to "refresh" an appearance can change existing items or break the relationship between the world and its mappings, so back it up with the world.
 
 ## Run the first checks
 
@@ -41,9 +41,9 @@ pmcr pack build
 
 Expected results: `about` responds with version info, config validation passes, diagnostics and mapping status return readable output, reports appear under `reports/`, and pack build returns a SHA-256 plus entry count.
 
-## Connect a clean client
+## Connect from the client
 
-Join with a Minecraft `26.1.2` client that has **none** of the server's content mods. Accept the resource pack.
+Join from a Minecraft `26.1.2` client and accept the resource pack. The server's content mods do not need to be installed there.
 
 ?> Under the default `REQUIRED` policy, refusing the pack stops the connection. Under `OPTIONAL`, the player stays connected but items may show plain carriers with missing names or models.
 

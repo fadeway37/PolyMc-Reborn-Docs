@@ -1,27 +1,27 @@
 # 状态和术语
 
-**状态（status）**说明一项内容是如何被映射到客户端形式的。它是单个注册条目的标签——不是对整个模组的评分。
+运行 `/pmcr why` 或打开报告时，会看到 `NATIVE`、`FALLBACK` 等状态。它们只说明**这一项内容**采用了哪种展示方式，不是对整个模组打分。
 
 ## 状态
 
 | 状态 | 含义 | 示例 |
 |---|---|---|
-| `NATIVE` | 内容模组自己提供了 Polymer 行为。默认受保护。 | 一个 Polymer-aware 物品保留自己的形式。 |
-| `EXPLICIT` | 专用适配器做了经过测试的选择。 | 你的 CompatibilityProvider 映射一个素材物品。 |
+| `NATIVE` | 内容模组自己提供了 Polymer 展示。 | 一个已经适配 Polymer 的物品保留自己的形式。 |
+| `EXPLICIT` | 注册的适配器为这项内容给出了明确选择。 | CompatibilityProvider 映射一个素材物品。 |
 | `LEGACY` | 移植的旧 PolyMc 注册提供了候选项。 | 重编译的 `registerItemPoly` 通过桥接参与。 |
 | `PROFILE` | 数据型 JSON 配置文件匹配到了。 | 一个确切 ID 被分类为 food。 |
-| `HEURISTIC` | 自动规则识别到安全模式。 | 简单已知物品获得语义分类。 |
-| `FALLBACK` | 保守的最后一招原版替身。 | 物品外表朴素但保持服务端身份和逻辑。 |
-| `UNSUPPORTED` | 无安全形式——拒绝猜测。 | 一个自定义屏幕需要不可用的客户端代码。 |
-| `ERROR` | 该条目的计划失败。 | 无效决策数据无法应用。 |
+| `HEURISTIC` | 自动分析识别到一个已知模式。 | 简单物品被识别为食物或工具。 |
+| `FALLBACK` | 使用较简单的原版外形。 | 外表朴素，但服务器身份和逻辑仍然保留。 |
+| `UNSUPPORTED` | 目前没有可靠的客户端形式。 | 一个自定义屏幕需要客户端代码。 |
+| `ERROR` | 处理这一项时发生错误。 | 无效的决策数据无法应用。 |
 
-## Provider 优先级
+## 多条规则同时命中时
 
 多个 provider 提议决策时，按以下顺序决出胜者：
 
 `NATIVE` > `ADMIN_FORCE` > `EXPLICIT` > `LEGACY` > `PROFILE` > `HEURISTIC` > `FALLBACK` > `UNSUPPORTED`
 
-原生 Polymer 胜出，除非你同时开启了全局开关（`override_native_polymer: true`）和窄范围授权规则。
+顺序越靠左，越优先。模组自己提供的 Polymer 展示默认保留；只有同时开启 `override_native_polymer` 并提供明确的窄规则时，才会替换它。
 
 ## 关键术语
 
