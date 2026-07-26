@@ -1,37 +1,41 @@
 # Ask for help
 
-A good bug report lets someone else reproduce your problem without access to your private server. Here's how to write one.
+A useful report does not need to be long. If another person knows the versions, the action you took, and the first point where reality differed from your expectation, they can usually reproduce the problem.
 
-## What to include
+## A report that is easy to use
 
-- **Exact versions** of Java, Minecraft, Fabric Loader, Fabric API, Polymer, PolyMc Reborn, and the affected content mod
-- Whether the server reaches "Done" and whether a clean client can join
-- The **exact registry ID** and the output of `/pmcr why <registry-id>` (for content issues)
-- The **first** relevant error from server and client logs, with a few lines of context
-- `/pmcr report` output and (when safe to share) a sanitized support bundle
-- Numbered reproduction steps: what you did, what you expected, what actually happened, and whether it happens after reconnect
-- What changed since the last working start
+Write it in this order:
 
-## Creating a safe support bundle
+1. versions of Java, Minecraft, Fabric Loader, Fabric API, Polymer, PolyMc Reborn, and the affected content mod;
+2. whether the server reaches `Done` and whether the client can join;
+3. the shortest reproduction steps;
+4. what you expected and what actually happened;
+5. the earliest relevant error from the server and client logs;
+6. for one piece of content, its registry ID and `/pmcr why <registry-id>` result;
+7. what changed since the last working start.
+
+Mention whether the problem remains after leaving and rejoining. That is especially helpful for inventory, block-state, and mapping issues.
+
+## Create a support bundle
 
 ```
 /pmcr support bundle
 ```
 
-The archive is at `config/polymc-reborn/support/polymc-reborn-support.zip`. Open it, read every file, and remove anything you shouldn't share before attaching it.
+The file appears at `config/polymc-reborn/support/polymc-reborn-support.zip`. Common sensitive data is excluded, but it is still worth opening the archive before attaching it.
 
-!> **Never share:** worlds, access tokens, private keys, IP addresses, player identifiers, credentials, raw private logs, or mod JARs.
+World files, access tokens, private keys, player IPs, credentials, and complete private logs are not normally needed. If someone genuinely needs another file, they should be able to explain its purpose and the exact portion required.
 
-## Example report
+## An example you can adapt
 
-Here's what a good one looks like:
+> Minecraft 26.1.2; full versions attached. The server starts and the client joins after accepting the resource pack. `/give @s examplemod:food` creates the item, but eating one does not reduce the stack. The problem remains after reconnecting. `/pmcr why examplemod:food` reports `FALLBACK`. Reproduced twice in a server copy, with an inspected support bundle attached.
 
-> Minecraft 26.1.2, exact versions attached. Server starts and a clean client joins after accepting the required pack. `/give @s examplemod:food` works, but after eating one item the stack doesn't decrease. `/pmcr why examplemod:food` shows `FALLBACK`. Reproduced twice on a copied world, including after reconnect. No other content mods installed. Redacted report and inspected support bundle attached.
+This describes an observable result without guessing the cause. A maintainer can start directly with item use and stack synchronization.
 
-This states one observable problem. It doesn't claim the fallback itself is wrong — it describes a specific behavior that's broken.
+## Where to send it
 
-## Where to report
+- Documentation content or broken links: [documentation issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
+- Reborn behaviour: [product issues](https://github.com/fadeway37/PolyMc-Reborn/issues)
+- Unauthorized access, data exposure, or permission bypass: [private security advisory](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)
 
-- **Documentation errors** → [docs repository issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
-- **Product bugs** → [product repository issues](https://github.com/fadeway37/PolyMc-Reborn/issues)
-- **Security vulnerabilities** → [private security advisory](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new) — never post exploits publicly
+Use the private channel for security reports. Do not attach exploit details or secrets to an ordinary public issue.

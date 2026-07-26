@@ -1,16 +1,16 @@
 # Migrate the legacy API
 
-PolyMc Reborn keeps some familiar concepts from the original TheEpicBlock/PolyMc API to make porting easier. But this is source-level compatibility only — you can't just drop an old JAR in and expect it to work.
+PolyMc Reborn keeps some names and registration ideas from the original TheEpicBlock/PolyMc API so existing adapters can move gradually. Migration means rebuilding the source; the old JAR itself cannot be placed directly in a new server.
 
 ## Source compatibility vs. binary compatibility
 
-**Source compatibility** means a familiar class name like `PolyMcEntrypoint` or `PolyRegistry` has an equivalent that you can recompile against. **Binary compatibility** would mean an old JAR loads unchanged — and that's impossible across old Minecraft classes, mappings, and bytecode differences.
+**Source compatibility** means familiar concepts such as `PolyMcEntrypoint` and `PolyRegistry` have migration entry points that can be edited and recompiled. **Binary compatibility** would mean loading the old JAR unchanged; that path is not provided because Minecraft classes, mappings, and bytecode have changed.
 
 ## What to expect
 
-- Create a migration branch on your adapter.
-- Move to Java 25 and official Minecraft `26.1.2` mappings. Remove Yarn.
-- Compile against the current Reborn API. Don't install the old PolyMc JAR alongside Reborn.
+- Keep a migration branch for the adapter so the old and new implementations are easy to compare.
+- Move to Java 25 and the official Minecraft `26.1.2` mappings, replacing Yarn imports.
+- Compile against the current Reborn API and keep only Reborn in the test server rather than loading the old PolyMc JAR too.
 
 ## What the legacy bridge supports
 
@@ -30,6 +30,6 @@ What's **not** preserved:
 4. Test resources, item components, block states, GUI transactions, entities, persistence, and hostile inputs.
 5. Move new work to `PolyMcRebornEntrypoint`, `CompatibilityProvider`, `ResourceContributor`, and the explicit projection APIs.
 
-The legacy package is a bridge — not the preferred API for new features. For a fresh adapter, start with [development setup](setup.md) and [write an adapter](write-an-adapter.md).
+The legacy package is useful for getting existing code running first. New work can then move to the current API. For a fresh adapter, [development setup](setup.md) and [write an adapter](write-an-adapter.md) are the simpler starting points.
 
-?> Keep upstream copyright and license notices in adapted files. The original authors' code deserves proper attribution.
+When porting existing source, keep its original copyright and licence notices so upstream contributions remain correctly attributed.

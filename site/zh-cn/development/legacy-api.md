@@ -1,16 +1,16 @@
 # 迁移旧版 API
 
-PolyMc Reborn 保留了原 TheEpicBlock/PolyMc API 中的部分熟悉概念，让移植变得可行。但这只是源码级别的兼容——你不能直接丢旧 JAR 进去就指望它工作。
+PolyMc Reborn 保留了原 TheEpicBlock/PolyMc API 中的一部分名字和注册思路，方便已有适配器逐步迁移。迁移需要重新编译源码；旧 JAR 本身不能直接放进新服务器。
 
 ## 源码兼容 vs 二进制兼容
 
-**源码兼容**意味着熟悉的名字如 `PolyMcEntrypoint` 或 `PolyRegistry` 有等效的替代品可以重新编译。**二进制兼容**意味着旧 JAR 原封不动地加载——而跨旧的 Minecraft 类、映射和字节码来说，这是不可能的。
+**源码兼容**表示 `PolyMcEntrypoint`、`PolyRegistry` 等熟悉概念仍有迁移入口，可以修改后重新编译。**二进制兼容**则表示旧 JAR 完全不改就能加载；由于 Minecraft 类、映射和字节码已经变化，这条路径没有提供。
 
 ## 预期什么
 
-- 在你的适配器中创建迁移分支。
-- 迁移到 Java 25 和官方 Minecraft `26.1.2` 映射。去掉 Yarn。
-- 对照当前 Reborn API 编译。别把旧 PolyMc JAR 和 Reborn 放一起。
+- 为适配器保留一个迁移分支，方便和旧实现比较。
+- 改用 Java 25 和 Minecraft `26.1.2` 官方映射，并替换 Yarn 导入。
+- 对照当前 Reborn API 编译；测试服务器中只保留 Reborn，不再加载旧 PolyMc JAR。
 
 ## 旧版桥接支持什么
 
@@ -30,6 +30,6 @@ PolyMc Reborn 保留了原 TheEpicBlock/PolyMc API 中的部分熟悉概念，�
 4. 测试资源、物品组件、方块状态、GUI 交易、实体、持久化和恶意输入。
 5. 新工作迁移到 `PolyMcRebornEntrypoint`、`CompatibilityProvider`、`ResourceContributor` 和显式投影 API。
 
-旧版包是迁移桥——不是新功能的首选 API。从头写适配器的话，建议从[开发环境](setup.md)和[编写适配器](write-an-adapter.md)开始。
+旧版包适合让现有代码先跑起来。新功能可以逐步转到当前 API；如果从零开始，直接看[开发环境](setup.md)和[编写适配器](write-an-adapter.md)会更简单。
 
-?> 在适配文件中保留上游版权和许可声明。原作者代码应当有适当的署名。
+移植已有源码时，请保留文件原有的版权和许可声明，让上游作者的贡献继续得到正确署名。

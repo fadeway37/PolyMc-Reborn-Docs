@@ -4,7 +4,7 @@ If you already have a working Fabric server, this page gets PolyMc Reborn runnin
 
 ## What you need
 
-You need these exact versions — "or newer" doesn't count:
+PolyMc Reborn is currently built for this exact version set:
 
 | Component | Version |
 |---|---|
@@ -15,23 +15,23 @@ You need these exact versions — "or newer" doesn't count:
 | Polymer | `0.16.5+26.1.2` (bundled JAR) |
 | PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> Get `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2), not a repost site.
+Get `polymc-reborn-0.9.0+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest).
 
-**Before you touch anything:** stop the server and back up the whole server directory. At minimum, copy the world, `mods/`, and `config/`. Keep the backup outside the directory you'll be editing.
+Before starting, it is worth stopping the server and copying the whole directory. Keep at least the world, `mods/`, and `config/` so you can return to the previous state if a version or mapping problem appears.
 
 ## Install and start
 
-1. Remove old PolyMc and PolyMc-Extra if you have them. They don't play nice with Reborn.
+1. Move original PolyMc and PolyMc-Extra out of `mods/` if present; they conflict with Reborn.
 2. Put Fabric API, Polymer, and PolyMc Reborn JARs into the server's `mods/` folder.
 3. Start the server. Wait for the "Done" line.
 4. Watch the startup log for PolyMc Reborn messages — look for `pre-start plan registered` and `final plan locked`.
 5. Check that `config/polymc-reborn/config.json` exists. The default resource pack policy is `REQUIRED`.
 6. Run `pmcr about` in the server console. You should see PolyMc Reborn's version and runtime state.
 7. Run `pmcr report` — it writes compatibility reports under `config/polymc-reborn/reports/`.
-8. Run `pmcr pack build`. The safe default is manual final assembly; wait for the SHA-256 and entry count.
-9. Join with a clean Minecraft `26.1.2` client (no server mods installed). Accept the resource pack when prompted.
+8. Run `pmcr pack build`. The default is for an administrator to build the final pack manually; the command prints its SHA-256 and entry count.
+9. Join from a Minecraft `26.1.2` client. The server's content mods do not need to be installed there. Accept the resource pack when prompted.
 
-?> **Tip:** Under the default `REQUIRED` policy, players *must* accept the resource pack. If they refuse or the download fails, they won't be able to connect.
+?> The default `REQUIRED` policy stops the connection when the pack is declined or cannot be downloaded, so players do not enter with a collection of indistinguishable vanilla stand-ins.
 
 ## What a successful run proves
 

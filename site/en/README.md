@@ -2,7 +2,7 @@
 
 PolyMc Reborn lets your Fabric server keep real modded items, blocks, and game rules while showing them to players in forms that a vanilla Minecraft client can understand.
 
-Here's the idea: your server runs content mods like Farmer's Delight. Players join with ordinary, unmodded Minecraft. The server translates modded objects into vanilla-friendly lookalikes — complete with a resource pack for names and textures. Your players don't install anything extra.
+Here's the idea: your server runs content mods such as Farmer's Delight. Players join from Minecraft without installing those server-side mods. The server presents modded objects in forms the client recognises and uses a resource pack for names, textures, and models.
 
 Under the hood, PolyMc Reborn uses [Polymer](https://github.com/Patbox/polymer) to do the actual client-facing work. What we add on top is planning, compatibility rules, persistent mappings, reports, and recovery tools.
 
@@ -10,15 +10,12 @@ Under the hood, PolyMc Reborn uses [Polymer](https://github.com/Patbox/polymer) 
 
 ## Is this right for your server?
 
-Use PolyMc Reborn if:
+PolyMc Reborn is usually a good fit if:
 - You're running the exact supported Minecraft and Fabric versions (see below)
 - You want to test specific server-side content with vanilla clients
 - You're okay with items sometimes looking like vanilla stand-ins (while still *behaving* like the real thing on the server)
 
-Don't use it if:
-- You expect every Fabric mod to work out of the box — it won't
-- You need arbitrary animation graphs, custom widgets, or exact reference-client visuals — these still need client code or explicit adapter work
-- You're running a public server and haven't tested your exact mod list first
+If you expect every Fabric mod to work completely as soon as it is installed, or need custom animation, screens, and visuals to match a modded client exactly, PolyMc Reborn is not at that point yet. It is also worth trying your exact mod list in a copy before opening a public server.
 
 Read [known limitations](reference/known-limitations.md) before planning a public server.
 
@@ -41,13 +38,13 @@ Read [known limitations](reference/known-limitations.md) before planning a publi
 | Polymer | `0.16.5+26.1.2` |
 | PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> **Download note:** Download only `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2). Back up and test your exact mod set before production; don't grab similarly named files from mirror sites.
+Download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). The release also includes `SHA256SUMS` so you can confirm that the file was downloaded intact.
 
 ## Project background
 
 PolyMc Reborn started as a fork of [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc) and is now maintained independently. The original authors are not involved.
 
 - **Polymer** is the separate upstream project we use as a backend.
-- **PolyMc-Extra** is a different project and conflicts with ours — don't run both.
+- **PolyMc-Extra** is a different project and cannot be installed alongside Reborn.
 
 Source code and issues live in the [product repository](https://github.com/fadeway37/PolyMc-Reborn). For history details and license info, see the [project page](project/about-history-license.md).

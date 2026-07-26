@@ -2,7 +2,7 @@
 
 PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和游戏规则，同时把它们以原版客户端能理解的形式展示给玩家。
 
-核心思路很简单：你的服务器跑着 Farmer's Delight 之类的内容模组，玩家用普通的、没装模组的 Minecraft 加入。服务器把模组内容翻译成原版友好的替身——配合资源包补充名字和贴图。你的玩家什么额外的都不用装。
+核心思路很简单：服务器运行 Farmer's Delight 之类的内容模组，玩家直接用 Minecraft 客户端加入，不需要安装这些服务端模组。服务器把模组内容换成客户端认识的形式，再用资源包补上名字、贴图和模型。
 
 底层技术上，PolyMc Reborn 使用 [Polymer](https://github.com/Patbox/polymer) 来做实际的客户端展示工作。我们在此基础上增加了兼容规划、规则引擎、持久映射、诊断报告和恢复工具。
 
@@ -10,15 +10,12 @@ PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和�
 
 ## 适合你的服务器吗？
 
-以下情况适合用 PolyMc Reborn：
+以下情况通常很适合：
 - 你跑的是完全匹配的 Minecraft 和 Fabric 版本（往下看）
 - 你打算逐个验证指定的服务端内容，用原版客户端测试
 - 你能接受物品有时看起来像原版替身（但它在服务器上仍然*是*那个真实模组物品）
 
-以下情况不太适合：
-- 你指望所有 Fabric 模组开箱即用——做不到
-- 你要求任意动画图、自定义控件或与模组客户端完全一致的视觉——这些仍需要客户端代码或显式适配
-- 你在运营公开服务器，但还没测试过你的具体模组组合
+如果你希望所有 Fabric 模组安装后立刻完整工作，或者要求自定义动画、界面和视觉效果与安装客户端模组时完全一致，那么目前的 PolyMc Reborn 还不适合这个目标。公开开服前，也建议先在副本中试玩自己的模组组合。
 
 正式开服前先看[已知限制](reference/known-limitations.md)。
 
@@ -41,13 +38,13 @@ PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和�
 | Polymer | `0.16.5+26.1.2` |
 | PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> **下载说明：** 只从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)下载 `polymc-reborn-0.9.0+26.1.2.jar`。用于生产服前先备份并测试你的确切模组组合；别去镜像转载站下载同名文件。
+从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。发布页同时提供 `SHA256SUMS`，可以用来确认文件没有损坏或被替换。
 
 ## 项目背景
 
 PolyMc Reborn 最初 Fork 自 [TheEpicBlock/PolyMc](https://github.com/TheEpicBlock/PolyMc)，现在由独立团队维护。原作者不参与本项目。
 
 - **Polymer** 是我们依赖的独立上游项目，作为后端。
-- **PolyMc-Extra** 是另一个项目，跟我们的冲突——别同时装。
+- **PolyMc-Extra** 是另一个项目，不能和 Reborn 同时安装。
 
 源码和 Issue 跟踪在[产品仓库](https://github.com/fadeway37/PolyMc-Reborn)。项目沿革、署名与许可见[项目信息](project/about-history-license.md)。

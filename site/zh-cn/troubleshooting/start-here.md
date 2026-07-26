@@ -1,6 +1,6 @@
 # 从这里开始排查
 
-出问题了。在同时改十个设置之前，停下来，走这个决策树。一次改一个，并且保留第一条错误信息——后面的连锁反应通常会误导你。
+出问题时，先不要同时改很多设置。按下面的顺序一次确认一件事，通常很快就能把范围缩小。日志里最早出现的错误往往最有用，后面的重复消息多半只是连锁反应。
 
 ## 决策树
 
@@ -8,7 +8,7 @@
 - **不能** → [服务器无法启动](server-wont-start.md)
 - **能** → 运行 `/pmcr about`、`/pmcr config validate`、`/pmcr diagnostics status`、`/pmcr mapping validate`。如果都 OK，到 2。
 
-**2. 干净 Minecraft 26.1.2 客户端能加入世界吗？**
+**2. Minecraft 26.1.2 客户端能加入世界吗？**
 - **不能** → [客户端无法加入](client-cant-join.md)
 - **能** → 记下资源包有没有加载。到 3。
 
@@ -29,6 +29,6 @@
 
 ## 先保留证据
 
-复制日志里的**第一条**错误，不是后面重复的几千行。记录每一个版本：Java、Minecraft、Fabric Loader、Fabric API、Polymer、PolyMc Reborn、涉及的内容模组。连接失败时服务器和客户端的日志都要保留。
+复制日志里的**第一条**错误，并记录 Java、Minecraft、Fabric Loader、Fabric API、Polymer、PolyMc Reborn 和相关内容模组的版本。连接失败时，服务器和客户端两边的同一时间段日志都很有帮助。
 
-!> 永远不要删 `mappings-v1.json` 或乱开危险覆盖开关来"试一下"。一个朴素的 vanilla carrier 可能是故意的安全降级——但断连、物品丢失、或强推 `UNSUPPORTED` 内容是真正的问题。分清这两种情况，你就不会在追视觉问题时破坏服务器数据。
+为了试外观而删除 `mappings-v1.json`，可能会把一个显示问题变成存档问题。普通的原版外形有时只是有意的简化；真正值得优先处理的是断连、内容丢失和错误交互。

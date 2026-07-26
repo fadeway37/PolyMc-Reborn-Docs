@@ -1,16 +1,12 @@
-# Farmer's Delight Refabricated 实战教程
+# Farmer's Delight Refabricated 实战
 
-这是一个操作型教程。我们把 Farmer's Delight Refabricated（农业与烹饪模组）装到测试服上，手动检查 Tomato，并说明 0.9 正式版更广的验证证据。服务器保留真实模组对象和机制，普通客户端接收安全的原版形式与生成的资源包。
+这篇教程会把 Farmer's Delight Refabricated 装到服务器上，再用一个没有安装这些服务端模组的 Minecraft 客户端加入。走完以后，你会知道资源包有没有正常发送、番茄能不能使用，以及该从哪里继续检查其他内容。
 
-**你会手动测试：** 服务器启动、普通客户端加入、接受资源包、使用 Tomato 和重连。0.9 正式版门禁还另外覆盖切菜、作物、橱柜、实时烹饪锅、加热炉灶、四份宴席、Nourishment、碗返还和已加载配方展示审计。
+先说清楚目前的边界：截至 0.9，常见物品、作物、切菜板、橱柜、烹饪锅和宴席已经有可用的服务端路径，但整体体验还不能看作与客户端直接安装 Farmer's Delight 几乎完全相同。一些视觉细节、特殊界面、实体和较少见的交互仍可能被简化，或者还没有覆盖。最可靠的判断方法仍然是在自己的模组组合中试玩实际会用到的内容。
 
-?> **范围很重要：** 锁定的 `26.1-3.6.7+refabricated` 基准把 671 个条目中的 551 个归为 `SUPPORTED`、120 个归为 `DEGRADED`；这不等于 Farmer's Delight 完全等价。17 个玩法组中有 11 个仍是部分覆盖，3 个仍未测试。
+## 准备一个测试服务器
 
-## 开始之前
-
-在**副本**上操作，别用生产服。备份文件放在这次不会改动的位置。
-
-### 你需要的确切版本
+先复制一份服务器，不要直接拿正在运营的世界做第一次尝试。下面这组版本可以复现本教程：
 
 | 组件 | 版本 |
 |---|---|
@@ -22,39 +18,29 @@
 | PolyMc Reborn | `0.9.0+26.1.2` |
 | Farmer's Delight Refabricated | `26.1-3.6.7+refabricated` |
 
-还需要一个干净的 Minecraft `26.1.2` 测试客户端——**不装** Farmer's Delight、PolyMc Reborn、Polymer。我们测的就是纯服务端的路径。
+从 [PolyMc Reborn 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。Farmer's Delight Refabricated 从它的 [Modrinth 页面](https://modrinth.com/mod/farmers-delight-refabricated)下载，选择 Fabric 文件 `FarmersDelight-26.1-3.6.7+refabricated.jar`。
 
-## 第一步：下载模组
-
-从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)下载 `polymc-reborn-0.9.0+26.1.2.jar`。不要用镜像站上的同名文件替代。
-
-Farmer's Delight Refabricated 从 [Modrinth 页面](https://modrinth.com/mod/farmers-delight-refabricated)下载。选 Fabric 文件，Minecraft `26.1.2`，版本 `26.1-3.6.7+refabricated`。验证过的文件名为：
-
-```
-FarmersDelight-26.1-3.6.7+refabricated.jar
-```
-
-验证 SHA-256 哈希（我们锁定的值）：
+如果你想确认下载的 Farmer's Delight 文件与本教程使用的是同一份，它的 SHA-256 是：
 
 ```
 25adee6361b37f1e559373bf6aedc90fa62b2da8ab084e3dee53f037ffcac636
 ```
 
-**PowerShell：**
+PowerShell 可以这样检查：
+
 ```powershell
 (Get-FileHash .\FarmersDelight-26.1-3.6.7+refabricated.jar -Algorithm SHA256).Hash.ToLower()
 ```
 
-**Linux：**
+Linux 使用：
+
 ```bash
 sha256sum FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
-哈希必须完全匹配。同名文件不保证来源、Loader、或完整性——别用转载站。
+## 安装服务端模组
 
-## 第二步：配置服务器
-
-服务器停止后，你的 `mods/` 文件夹应该是这样：
+停止服务器，把文件放进 `mods/`：
 
 ```
 mods/
@@ -64,19 +50,11 @@ mods/
 └── FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
-?> 别把这些 JAR 放到干净测试客户端的 `mods/` 里。也别装原 PolyMc 或 PolyMc-Extra。
+用来加入服务器的客户端只需要匹配的 Minecraft `26.1.2`，不需要 Farmer's Delight、Polymer 或 PolyMc Reborn。原 PolyMc 和 PolyMc-Extra 与 Reborn 冲突，也不要放进服务器。
 
-## 第三步：启动并检查计划
+## 启动服务器并生成资源包
 
-启动服务器。在任何人连接之前，先确认：
-
-- Fabric 启动无依赖缺失错误
-- PolyMc Reborn 初始化并输出 `final plan locked`
-- Farmer's Delight 出现在已加载模组列表中
-- `config/polymc-reborn/config.json` 和 `mappings-v1.json` 都生成
-- 没有计划、映射存储或资源包失败的错误
-
-然后在控制台运行：
+启动服务器，等到控制台出现 `Done`。然后依次运行：
 
 ```
 pmcr about
@@ -87,117 +65,87 @@ pmcr pack build
 pmcr why farmersdelight:tomato
 ```
 
-如果有任何失败，停在这里。别连客户端。去看[服务器无法启动](../troubleshooting/server-wont-start.md)或[配置问题](../troubleshooting/configuration-and-mappings.md)。
+正常情况下，配置与映射检查会通过，资源包命令会返回文件摘要和条目数，最后一条命令会解释番茄将以什么形式显示给客户端。
 
-## 第四步：连接干净客户端
+如果命令报错，先不要让玩家加入。启动问题可以看[服务器无法启动](../troubleshooting/server-wont-start.md)，配置或映射问题可以看[配置与映射问题](../troubleshooting/configuration-and-mappings.md)。
 
-用你的 Minecraft `26.1.2` 客户端——那个没装 Farmer's Delight 的——加入。
+## 用客户端加入
 
-!> 默认 `REQUIRED` 资源包策略意味着：**接受资源包，否则连不进。** 如果玩家拒绝或下载失败，连接就会断开。如果是 `OPTIONAL`，玩家可能进得去，但物品可能是光秃秃的替身。
+使用前面准备的 Minecraft 客户端连接服务器，并接受服务器资源包。默认配置把资源包设为必需；拒绝或下载失败时，服务器会中止连接，因为没有资源包时很多物品只会显示成难以区分的原版替身。
 
-连接成功就是玩家进入了世界，没有被 registry-sync 或 decoder 相关错误踢出。如果没有，看[客户端无法加入](../troubleshooting/client-cant-join.md)。
+能进入世界后，先别急着把所有 Farmer's Delight 内容都发给玩家。我们从一个番茄开始。
 
-## 第五步：测试 Tomato——完整基线
+## 检查番茄
 
-控制台（把 `<player>` 换你的名字）：
+在控制台把 `<player>` 换成玩家名：
 
 ```
 give <player> farmersdelight:tomato 4
 ```
 
-或者在游戏里：
+也可以在游戏里运行：
 
 ```
 /give @s farmersdelight:tomato 4
 ```
 
-你应该看到背包里多了 4 个物品。它们可能看起来像普通原版物品（这就是"载体"——一个故意的替身）。但服务器上存的还是真正的 `farmersdelight:tomato`，走的是 Farmer's Delight 的食物行为。
+番茄可能使用某个原版物品作为外形，不过服务器里保存的仍是真正的 `farmersdelight:tomato`。依次试一下：
 
-现在跑完整测试序列：
+1. 把番茄在背包和快捷栏之间移动。
+2. 饥饿时吃掉一个，确认数量和饱食度正常变化。
+3. 丢出一个再捡回来。
+4. 退出服务器并重新加入，确认剩余番茄仍在并且还能使用。
 
-1. 把 Tomato 放到快捷栏。
-2. 让自己饥饿（满饱食度不能吃东西）。
-3. 吃掉一个 Tomato。数量减 1，饥饿值变化。✔
-4. 丢一个 Tomato 再捡起来。还是同一个物品，一样的数量。✔
-5. 正常断开，重连同一个干净客户端，再次接受资源包。
-6. 剩下的 Tomato 还在，还能用。✔
+这四步都正常，说明番茄这条路径可以继续使用。外形不够还原时，先确认资源包已经加载，再查看 `/pmcr why farmersdelight:tomato` 的说明。
 
-这些全通过之前，别去测试 Farmer's Delight 的其他内容。
+## 再试几个常用玩法
 
-## 0.9 正式版门禁还证明了什么
+番茄只是最小检查。准备正式使用 Farmer's Delight 时，建议按服务器实际玩法再试：
 
-自动化的普通客户端场景还通过了这些真实、服务端权威的交互：
+- 种植、催熟和收获作物；
+- 放置切菜板，使用刀具加工并检查耐久；
+- 打开橱柜并移动物品；
+- 给烹饪锅放入材料和容器，观察进度并取出结果；
+- 放置宴席，逐份取餐，再检查空容器；
+- 断开并重新加入，确认方块状态、背包内容和资源包都保持正常。
 
-- 放置、装载、观察和使用切菜板，验证刀具耐久并完成清理；
-- 种植 Tomato、使用骨粉生长并收获；
-- 打开橱柜；在烹饪锅中观察实时进度，完成 Tomato Sauce，放入碗并用 Shift-click 取出结果；
-- 点燃的炉灶为烹饪锅加热；
-- Roast Chicken 宴席的四个取餐状态、空托盘清理、Nourishment 图标/计时投影和碗返还；
-- 资源包哈希稳定和断线重连；
-- 310 个已加载 Farmer's Delight 配方中有 308 个安全的只读浏览展示，其中 107 个切菜配方由通用路径合成。
+这些是常见路线，不是完整兼容清单。如果自动化机器、特殊配方、实体或某个方块状态对你的服务器很重要，请把它单独加入测试。
 
-生产代码中没有 Farmer's Delight 专用分支。这些检查仍未覆盖每一种食物、自动化路径、游戏模式、并发菜单、重启/移除转换或与模组客户端逐像素一致的视觉。特别是，98 个方块仍使用测量近似，而不是完全相同的原版碰撞/轮廓契约。
+## 看懂 `/pmcr why`
 
-## 第六步：理解映射结果
+命令输出里的状态是给单个内容看的，不是对整个模组打分：
 
-运行：
-
-```
-/pmcr why farmersdelight:tomato
-```
-
-输出告诉你用了什么策略。各状态的含义：
-
-| 状态 | 含义 |
+| 看到的状态 | 可以怎么理解 |
 |---|---|
-| `NATIVE` | Farmer's Delight 自己提供了 Polymer 行为——默认受保护 |
-| `EXPLICIT` | 一个注册的适配器或管理员规则选定了此形式 |
-| `PROFILE` | 一个声明式兼容配置文件匹配到了 |
-| `HEURISTIC` | 自动规则识别到一个安全的模式 |
-| `FALLBACK` | 用了保守的原版载体。只要身份和行为正确，这完全没问题 |
-| `UNSUPPORTED` | 没有安全形式——别强推这个物品给原版客户端 |
-| `ERROR` | 计划失败。调查清楚再让人连接 |
+| `NATIVE` | 模组已经提供自己的 Polymer 展示方式。 |
+| `EXPLICIT` / `PROFILE` / `HEURISTIC` | Reborn 找到了明确规则、配置规则或自动识别方案。 |
+| `FALLBACK` | 使用较简单的原版外形；只要实际行为正常，就不一定是问题。 |
+| `UNSUPPORTED` | 暂时没有可靠的客户端形式，先不要把这项内容交给玩家使用。 |
+| `ERROR` | 规划过程出错，需要先查看日志和报告。 |
 
-provider tier 告诉你哪个来源胜出。原生 Polymer 通常胜出，除非你故意覆盖它。
+## 常见问题
 
-## 常见失败
+| 现象 | 先检查什么 |
+|---|---|
+| 服务器启动失败 | Java、Minecraft 和四个 JAR 的版本是否与上表一致 |
+| 客户端进不去 | 客户端 Minecraft 版本、资源包提示、服务器和客户端的第一条错误 |
+| 番茄显示成普通物品 | 资源包是否加载，以及 `/pmcr why` 是否说明使用了简化外形 |
+| 番茄不能吃 | 玩家是否已经满饱食度；服务器日志是否记录了使用错误 |
+| 重连后内容消失 | 立即停止测试，检查世界保存和 `mappings-v1.json` |
+| 其他 Farmer's Delight 内容异常 | 对具体 Registry ID 运行 `/pmcr why`，再看[内容排查](../troubleshooting/content-doesnt-work.md) |
 
-| 症状 | 最可能的原因 | 检查什么 |
-|---|---|---|
-| 服务器启动就崩 | Java 版本不对或 JAR 不兼容 | 逐一核对版本表，然后看[启动问题](../troubleshooting/server-wont-start.md) |
-| 提示缺少依赖 | Fabric API 或 Polymer 模块缺失 | 对照第二步的 `mods/` 清单 |
-| 干净客户端连不上 | 版本不匹配或 registry 包问题 | 保留两份日志，看[客户端连接](../troubleshooting/client-cant-join.md) |
-| 资源包下载失败 | 网络问题、缓存过期、哈希不匹配 | 看[资源包问题](../troubleshooting/resource-pack-or-models.md) |
-| Tomato 看起来像普通原版物品 | 用了保守载体——这是正常的 | 先查 `/pmcr why` 和资源包状态，再下结论 |
-| Tomato 名字不对 | 资源包被拒绝、缓存过期或没加载 | 清掉客户端的服务器资源包缓存，重连 |
-| 吃不了 Tomato | 饱食度满格或服务端行为失败 | 先饿一下，再试，看服务器日志 |
-| 重连后物品消失 | 持久化或映射问题 | 停止测试，验证 `mappings-v1.json` |
-| `/pmcr why` 显示 `UNSUPPORTED` | 没有安全决策 | 别强推。保存报告，找适配器 |
-| 其他 Farmer's Delight 内容不行 | 那不在已测试范围内 | 单独测那个 ID。看[内容故障排查](../troubleshooting/content-doesnt-work.md) |
+## 移除或回滚
 
-## 删除或回滚
+客户端看到的原版外形只是展示层，世界里保存的仍是 Farmer's Delight 内容。因此，不要直接从正在使用这些物品的生产世界里移除模组。
 
-!> 别在生产服上直接删 Farmer's Delight——如果世界或背包里还有它的物品的话。移除模组就移除了注册表条目。原版载体只是显示层的替身，它从不会把真正的模组物品转成原版物品。
-
-安全删除方法：
-1. 停止测试服。
-2. 同时备份世界、配置、`mods/` 和 `mappings-v1.json`。
-3. 检查世界里哪些地方用到了 Farmer's Delight 的内容。
-4. 先在副本上预演。
-
-回滚：从**同一个配套备份**中恢复世界、模组、配置和 Mapping Store。仅恢复映射用：
+比较稳妥的做法是停止服务器，同时备份世界、`mods/`、配置和 `mappings-v1.json`，然后在副本中预演移除。如果需要恢复映射，可以使用：
 
 ```
 pmcr mapping rollback <backup-id>
 ```
 
-然后重启、验证、重测。
+世界、模组和配置也要来自同一份备份。只恢复映射并不能找回已经被移除的模组内容。
 
-## 总结
+## 接下来
 
-你的手动基线通过后，写下：
-- 你用的确切版本
-- 你亲自测试的场景
-- 是否通过
-
-只有在*实际测过的场景*上才能说 `FULL_FOR_TESTED_SCOPE`——不能说成“整个 Farmer's Delight”。正式版基准的 551/120 分类是更广的证据，但仍明确保留每个降级和未测试边界。
+如果这次测试顺利，可以把服务器真正会用到的 Farmer's Delight 玩法列出来，逐项记录“正常”“外观简化”或“暂不可用”。这比用一个数字或一句“完整支持”更能反映玩家实际会遇到什么。

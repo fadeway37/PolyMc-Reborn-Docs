@@ -1,49 +1,61 @@
 # Frequently asked questions
 
-## Will PolyMc Reborn make every Fabric mod work with vanilla clients?
+## Do players need to install mods?
 
-No. It can automatically project many items, resolvable block models, qualified slot menus, semantic entity surrogates, recipes, sounds, particles, and effects, and it protects any Polymer support the Mod already provides. But arbitrary renderer programs, animation graphs, custom widgets, unknown payload semantics, and content without a safe vanilla form still need client code or an explicit adapter. Start with `/pmcr report` and test concrete gameplay paths.
+No. Players join from a matching Minecraft client. Farmer's Delight, Polymer, and PolyMc Reborn stay on the server. On first connection, players accept the server resource pack, which supplies names, textures, and models.
 
-## Can I just download and install it right now?
+## Does every Fabric mod work automatically?
 
-Yes. Download only `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2), back up your server, and test your exact mod set and gameplay paths before production use. A formal release is not a universal compatibility promise; don't use similarly named files from mirror sites.
+Not yet. There are general paths for common items, convertible block models, container menus, entities with a vanilla appearance, recipes, sounds, particles, and effects. Custom rendering, animation, unusual screens, and a mod's own client networking may still need extra support.
 
-## Do my players need to install anything?
+Rather than relying on the word "supported", list the gameplay your server will use and try each part. See [current limitations](known-limitations.md) for the practical boundary.
 
-No. Players join with ordinary, unmodded Minecraft `26.1.2`. The server handles translation. They do need to accept the generated resource pack (under the default `REQUIRED` policy).
+## Where do I download it?
 
-## What's the difference between PolyMc Reborn and Polymer?
+Download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). The API JAR beside it is for adapter developers; an ordinary server does not install it. Use `SHA256SUMS` if you want to verify the download.
 
-**Polymer** is the backend — it creates the vanilla-friendly client overlays and resource pack. **PolyMc Reborn** sits on top, adding the planning layer: it decides which Polymer strategy to use for each piece of content, handles compatibility rules, persists mappings, and provides reports and diagnostics.
+## What is the difference between PolyMc Reborn and Polymer?
 
-Think of it as: Polymer does the actual translation work. PolyMc Reborn decides *what* to translate and *how*.
+Polymer presents server-side content in forms the client understands. PolyMc Reborn sits above it, chooses a suitable presentation for each piece of content, remembers those choices, and provides reports and recovery tools.
 
-## Can I switch from the original PolyMc?
+In short: Polymer handles the presentation, while Reborn analyses and organises it.
 
-PolyMc Reborn was forked from TheEpicBlock/PolyMc and rebuilt for a newer Minecraft generation. There's a legacy API bridge that accepts ported old registration code (they'll show as `LEGACY` in reports). But you can't just drop an old PolyMc JAR in — it needs recompilation for Java 25, official mappings, and the current API. See the [legacy migration guide](../development/legacy-api.md).
+## How do I know whether one item works?
 
-## What about PolyMc-Extra?
+Run this on the server:
 
-It's a separate project and explicitly incompatible. Don't install it alongside PolyMc Reborn — they'll conflict.
+```
+/pmcr why <registry-id>
+```
 
-## How do I know if a specific item will work?
+For example, `/pmcr why farmersdelight:tomato`. It explains whether the item uses a direct rule, automatic recognition, or a simpler appearance. Then obtain it, use it, drop it, and reconnect once. A simplified appearance can be acceptable when behaviour and saved state are correct.
 
-Run `/pmcr why <registry-id>` on your server. The output tells you the exact status and which provider decided. Then test the item end-to-end: give it, use it, drop/pickup, disconnect, reconnect. A `FALLBACK` status with working behavior is fine. `UNSUPPORTED` means no — don't force it.
+`UNSUPPORTED` means there is no reliable client form yet. `ERROR` means the log and report need attention first.
 
-## Can resource packs fix everything?
+## What can the resource pack fix?
 
-No. Resource packs handle names, textures, and models. They can't fix missing behavior, broken interactions, or `UNSUPPORTED` content. If an item's status is `UNSUPPORTED`, no amount of resource pack tweaking will make it safe.
+The resource pack supplies names, textures, and models. It cannot provide a mod's program logic, so it cannot by itself repair an incorrect interaction, custom screen, or special entity behaviour.
 
-## What happens if a player refuses the resource pack?
+## What happens if a player declines the resource pack?
 
-Under `REQUIRED` (default), they can't connect. Under `OPTIONAL`, they can join but items will show plain vanilla carriers with missing names and models. Under `DISABLED`, the pack isn't even offered.
+The default `REQUIRED` policy stops the connection. With `OPTIONAL`, the player can join, but some content appears as vanilla stand-ins without the intended name or model. With `DISABLED`, the pack is not offered.
 
-## My server started fine but content doesn't work. Why?
+## The server starts, so why does some content still fail?
 
-A clean server start only proves the compatibility plan was created — not that every item works in practice. You need to test specific content: give items, place blocks, check GUIs, test entities, disconnect and reconnect. Run `/pmcr report` and check for `UNSUPPORTED` or `ERROR` entries.
+Startup shows that the server completed its analysis; it does not mean every gameplay route has been tried. Run `/pmcr why` for the item, block, menu, or entity involved and reproduce the actual action. Use `/pmcr report` when you need the broader picture.
 
-## Where do I report bugs?
+## Can I migrate from original PolyMc?
 
-- Documentation issues → [docs repo](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
-- Product bugs → [product repo](https://github.com/fadeway37/PolyMc-Reborn/issues)
-- Security vulnerabilities → [private advisory](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new) — not public
+Source can be ported, but an old JAR cannot load directly. Recompile the adapter for Java 25, the official Minecraft 26.1.2 mappings, and the current Reborn API. See [migrating the legacy API](../development/legacy-api.md).
+
+## Can PolyMc-Extra be installed too?
+
+No. It is a separate project and its registration path conflicts with Reborn.
+
+## Where can I report a problem?
+
+- Documentation: [documentation issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
+- Product behaviour: [product issues](https://github.com/fadeway37/PolyMc-Reborn/issues)
+- Security vulnerabilities: [private security advisory](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)
+
+Use the private channel for security reports. For ordinary bugs, [asking for help](../troubleshooting/ask-for-help.md) includes a short, reproducible report template.

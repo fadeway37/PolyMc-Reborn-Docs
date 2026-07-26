@@ -1,14 +1,14 @@
 # Install from scratch
 
-Building your first server? This guide takes you from zero to a running PolyMc Reborn test server. We'll install Fabric, add the mods, and confirm everything works. Work in a test directory — not inside a live world.
+Building your first server? This guide starts with an empty directory and takes you through Fabric, the mods, and a client connection. Learn the process in a separate test directory before bringing over an existing world.
 
 ## What you need
 
 - **Java 25** (64-bit). Run `java -version` to check. If it says anything else, fix that first.
 - The [Fabric installer](https://fabricmc.net/use/server/) — choose the server option.
 - **Fabric API** `0.155.2+26.1.2` and **Polymer** `0.16.5+26.1.2` — grab these from their official Modrinth pages.
-- **PolyMc Reborn** `0.9.0+26.1.2` — download `polymc-reborn-0.9.0+26.1.2.jar` from the [official 0.9.0 release](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2).
-- A clean Minecraft `26.1.2` client for testing connections.
+- **PolyMc Reborn** `0.9.0+26.1.2` — download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest).
+- A Minecraft `26.1.2` client for testing the connection. It does not need the server mods.
 
 ## Step 1: Create the server directory
 
@@ -55,7 +55,7 @@ mods/
 
 The Polymer bundled JAR includes `polymer-core`, `polymer-blocks`, `polymer-resource-pack`, `polymer-virtual-entity`, and `polymer-registry-sync-manipulator` — everything PolyMc Reborn needs from Polymer.
 
-!> Do **not** add original PolyMc or PolyMc-Extra. They're incompatible and will cause conflicts.
+Original PolyMc and PolyMc-Extra cannot be installed alongside Reborn. Move them out of `mods/` if they are present.
 
 ## Step 4: Start and verify
 
@@ -70,9 +70,9 @@ If something fails, don't edit mod metadata to bypass Fabric's version checks. I
 
 ## Step 5: Connect a client
 
-Use a Minecraft `26.1.2` client with no server mods, no Polymer, no PolyMc Reborn. Connect and accept the resource pack.
+Connect from a Minecraft `26.1.2` client and accept the resource pack. The client does not need the server's content mods, Polymer, or PolyMc Reborn.
 
-Before the first connection, run `pmcr pack build` in the server console after the plan is locked. Manual final assembly is the safe default. If you deliberately want one automatic build on every start, see [resource packs](../administration/resource-packs.md).
+Before the first connection, run `pmcr pack build` in the server console after the plan is locked. By default, the administrator chooses when to build the final pack. If you want one automatic build on every start, see [resource packs](../administration/resource-packs.md).
 
 This empty-server test only proves the connection path works. Next, you'll want to:
 

@@ -2,6 +2,18 @@
 
 Write for a reader who may not know Fabric, Polymer, registries, or server administration. Explain a term in ordinary language when it first appears, then introduce its technical name. Give concrete paths and commands, say what a normal result looks like, and point to a specific next check when it does not.
 
+Documentation is a long-lived guide, not a release report. Keep exact download
+versions where readers need them to install or troubleshoot, but put
+version-specific test counts, gate results, and change summaries in release
+notes. Describe the current practical boundary in ordinary language.
+
+Start with the words a reader would use. For example, say "client" before
+introducing an internal client-profile name, and explain what a status means
+before showing its enum value. Reserve "must", "never", and warning boxes for
+real incompatibility, security, or data-loss risks. Elsewhere, explain the
+reason and offer a useful next step instead of sounding like an instruction
+issued to the reader.
+
 ## Keep both languages complete
 
 Every formal page has one Simplified Chinese file and one English file under the same page ID in `content-manifest.json`.
@@ -22,5 +34,9 @@ Use the current `main` branch of [PolyMc Reborn](https://github.com/fadeway37/Po
 3. Run `python scripts/serve.py` and read both versions of every affected page.
 4. Open a focused pull request against `main`.
 5. Inspect the Cloudflare Preview deployment when the integration provides one. A successful GitHub check does not by itself prove the site rendered correctly.
+
+Before submitting, read the changed prose once as a first-time server owner.
+If a sentence sounds like an internal acceptance test, legal notice, or AI
+policy rather than help for a person, rewrite it.
 
 Do not add analytics, runtime downloads, private paths, secrets, internal delivery records, or claims of universal mod compatibility. Contributions are licensed under `LGPL-3.0-or-later`.

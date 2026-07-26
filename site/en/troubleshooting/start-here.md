@@ -1,6 +1,6 @@
 # Start troubleshooting here
 
-Something's broken. Before you try ten things at once, stop and follow this decision tree. One change at a time, and always preserve the first error message — the cascade that comes after is usually misleading.
+When something breaks, avoid changing several settings at once. Follow the order below and confirm one thing at a time; the scope usually becomes clear quickly. The earliest error in the log is often the useful one, while later messages are consequences.
 
 ## The decision tree
 
@@ -8,7 +8,7 @@ Something's broken. Before you try ten things at once, stop and follow this deci
 - **No** → [Server won't start](server-wont-start.md)
 - **Yes** → Run `/pmcr about`, `/pmcr config validate`, `/pmcr diagnostics status`, and `/pmcr mapping validate`. If all pass, go to 2.
 
-**2. Can a clean Minecraft 26.1.2 client join the world?**
+**2. Can a Minecraft 26.1.2 client join the world?**
 - **No** → [Client can't join](client-cant-join.md)
 - **Yes** → Note whether the resource pack loaded. Go to 3.
 
@@ -29,6 +29,6 @@ Something's broken. Before you try ten things at once, stop and follow this deci
 
 ## Preserve your evidence
 
-Copy the **first** error from the log, not the wall of repeated messages that follows. Record every version: Java, Minecraft, Fabric Loader, Fabric API, Polymer, PolyMc Reborn, and the affected content mods. Keep both server and client logs when a connection fails.
+Copy the **first** error from the log and record the versions of Java, Minecraft, Fabric Loader, Fabric API, Polymer, PolyMc Reborn, and the affected content mods. For connection failures, the matching time period from both server and client logs is especially useful.
 
-!> Never delete `mappings-v1.json` or flip a dangerous override as "an experiment." A plain vanilla carrier can be a deliberate safe downgrade — but a disconnect, missing real item, or forced `UNSUPPORTED` object is a real problem. Knowing the difference keeps you from damaging server state while chasing a visual issue.
+Deleting `mappings-v1.json` to experiment with appearance can turn a visual issue into a saved-state problem. A plain vanilla form can simply be an intentional simplification; disconnects, missing content, and incorrect interactions deserve attention first.

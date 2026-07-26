@@ -1,14 +1,14 @@
 # 从零安装
 
-第一次搭服务器？这篇指南带你从零开始，到最后跑起一个 PolyMc Reborn 测试服。我们会安装 Fabric、添加模组、确认一切正常。请在测试目录里操作——别在生产世界搞。
+第一次搭服务器？这篇指南从创建目录开始，一直带你完成 Fabric、模组和客户端连接。先在单独的测试目录里熟悉流程，确认没问题后再考虑迁移现有世界。
 
 ## 需要准备
 
 - **Java 25**（64 位）。先跑 `java -version` 确认。如果不是 25，先搞定这个。
 - [Fabric 安装器](https://fabricmc.net/use/server/)——选服务端选项。
 - **Fabric API** `0.155.2+26.1.2` 和 **Polymer** `0.16.5+26.1.2`——从各自 Modrinth 页面下载。
-- **PolyMc Reborn** `0.9.0+26.1.2`——从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)下载 `polymc-reborn-0.9.0+26.1.2.jar`。
-- 一个干净的 Minecraft `26.1.2` 客户端，用来测试连接。
+- **PolyMc Reborn** `0.9.0+26.1.2`——从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。
+- 一个 Minecraft `26.1.2` 客户端，用来测试连接；它不需要安装服务器模组。
 
 ## 第一步：创建服务器目录
 
@@ -55,7 +55,7 @@ mods/
 
 Polymer bundled JAR 包含了 `polymer-core`、`polymer-blocks`、`polymer-resource-pack`、`polymer-virtual-entity` 和 `polymer-registry-sync-manipulator`——PolyMc Reborn 需要从 Polymer 拿的全部模块。
 
-!> **别**装原 PolyMc 或 PolyMc-Extra。它们不兼容，会导致冲突。
+原 PolyMc 和 PolyMc-Extra 不能与 Reborn 同时安装。如果 `mods/` 中已有它们，请先移出。
 
 ## 第四步：启动并验证
 
@@ -70,9 +70,9 @@ Polymer bundled JAR 包含了 `polymer-core`、`polymer-blocks`、`polymer-resou
 
 ## 第五步：连接客户端
 
-用 Minecraft `26.1.2` 客户端连接——不要装任何服务端模组、Polymer、PolyMc Reborn。接受资源包。
+用 Minecraft `26.1.2` 客户端连接并接受资源包。客户端不需要安装服务器上的内容模组、Polymer 或 PolyMc Reborn。
 
-第一次连接前，等计划锁定后在服务端控制台运行 `pmcr pack build`。管理员手动生成最终包是安全默认值。如果你确实需要每次启动自动构建一次，见[资源包](../administration/resource-packs.md)。
+第一次连接前，等计划锁定后在服务端控制台运行 `pmcr pack build`。默认由管理员决定何时生成最终包；如果你希望每次启动自动构建一次，见[资源包](../administration/resource-packs.md)。
 
 这次空服测试只证明了连接路径能通。接下来你应该：
 

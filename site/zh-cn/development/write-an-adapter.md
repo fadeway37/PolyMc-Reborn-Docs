@@ -1,10 +1,10 @@
 # 编写适配器
 
-**CompatibilityProvider** 是你告诉 PolyMc Reborn 的方式："我知道这个特定物品或方块——这儿有个安全的原版形式。"当 JSON 配置文件不够用、需要代码级别的决策时就用它。
+当 JSON 规则不足以描述一个物品或方块时，可以写一个 **CompatibilityProvider**。它接收 Reborn 已经分析出的内容信息，再返回适合客户端的展示方案。
 
 ## 最小 Provider
 
-下面是一个处理一个物品和一个简单方块的 provider。把 ID 和路径替换成你自己测试过的内容。
+下面的示例只处理一个物品和一个简单方块，方便看清最小结构。实际使用时，把 ID、策略和资源路径换成自己验证过的内容。
 
 ```java
 public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
@@ -63,22 +63,22 @@ public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
 
 ## 方块安全
 
-方块示例仅当你证明了它在**每一个匹配状态**下都是真正安全的实心立方时才适用。如果方块有：
+方块示例适合每个匹配状态都能按完整立方体处理的情况。如果方块有：
 - 复杂碰撞或形状
 - 旋转或含水
 - 方块实体渲染
 - 交互状态
 
-...那么你需要更窄的状态决策，否则方块应该保持 unsupported。别把这段分支复制粘贴到任意方块上。
+这类情况通常需要按状态给出更具体的方案。还没有确认时，让它继续使用原来的简化处理，比直接套用完整立方体更容易排查。
 
-## 常见错误
+## 容易忽略的地方
 
 - **匹配范围太广**——命名空间通配符捕获了未经测试的未来内容
 - **没做重连测试**——物品首次连接看起来对，但重连后损坏
-- **在 evaluate 中修改注册表**——`evaluate()` 必须无副作用且确定
+- **在 evaluate 中修改注册表**——`evaluate()` 会参与确定性规划，适合只读取信息并返回结果
 - **依赖遍历顺序**——provider 按 tier 和稳定 ID 竞争，不是按调用顺序
 - **覆盖原生内容**——原生 Polymer 受保护。覆盖需要全局开关加窄规则
-- **缺失或可变的资源**——素材路径必须存在且确定
+- **缺失或可变的资源**——确认素材路径存在，并且每次构建使用相同内容
 
 ## 验证你的适配器
 
@@ -89,4 +89,4 @@ public final class ExampleCompatibility implements PolyMcRebornEntrypoint {
 /pmcr why examplemod:safe_cube
 ```
 
-检查报告，然后按[测试与发布](testing-and-publishing.md)做完整的验证清单。
+确认命中的是预期 Provider，再按[适配器测试指南](testing-and-publishing.md)走一遍与本适配器有关的短测试。

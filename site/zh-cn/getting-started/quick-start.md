@@ -4,7 +4,7 @@
 
 ## 需要什么
 
-你需要这些精确版本——别用"以上版本"代替：
+PolyMc Reborn 目前按下面这组精确版本构建：
 
 | 组件 | 版本 |
 |---|---|
@@ -15,23 +15,23 @@
 | Polymer | `0.16.5+26.1.2`（bundled JAR） |
 | PolyMc Reborn | `0.9.0+26.1.2` |
 
-!> 从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)获取 `polymc-reborn-0.9.0+26.1.2.jar`，不要使用转载站文件。
+从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)获取 `polymc-reborn-0.9.0+26.1.2.jar`。
 
-**动手前先备份：** 停止服务器，复制整个服务器目录。至少备份世界、`mods/` 和 `config/`。备份放在这次不会改动的位置。
+开始前，最好先停止服务器并复制整个目录。至少保留世界、`mods/` 和 `config/`，这样遇到版本或映射问题时可以轻松回到原状。
 
 ## 安装和启动
 
-1. 如果有原 PolyMc 或 PolyMc-Extra，先删掉。它们和 Reborn 不兼容。
+1. 如果服务器里有原 PolyMc 或 PolyMc-Extra，请先移出；它们和 Reborn 不兼容。
 2. 把 Fabric API、Polymer、PolyMc Reborn 的 JAR 放进服务器的 `mods/` 文件夹。
 3. 启动服务器，等 "Done" 出现。
 4. 在启动日志里找 PolyMc Reborn 的消息——关注 `pre-start plan registered` 和 `final plan locked`。
 5. 检查 `config/polymc-reborn/config.json` 是否生成。默认资源包策略是 `REQUIRED`。
 6. 在服务器控制台运行 `pmcr about`。应该能看到 PolyMc Reborn 的版本和运行状态。
 7. 运行 `pmcr report`——兼容性报告会写入 `config/polymc-reborn/reports/`。
-8. 运行 `pmcr pack build`。安全默认值是由管理员手动生成最终资源包；等待命令返回 SHA-256 和条目数。
-9. 用一个干净的 Minecraft `26.1.2` 客户端（没装服务端模组）连接。接受资源包。
+8. 运行 `pmcr pack build`。默认由管理员手动生成最终资源包；命令完成后会显示 SHA-256 和条目数。
+9. 用 Minecraft `26.1.2` 客户端连接，不需要安装服务器里的内容模组。按提示接受资源包。
 
-?> **提示：** 默认 `REQUIRED` 策略下，玩家*必须*接受资源包。如果拒绝或下载失败，就进不了服务器。
+?> 默认的 `REQUIRED` 策略会在资源包被拒绝或下载失败时中止连接，避免玩家看到一堆无法区分的原版替身。
 
 ## 这次成功说明了什么
 

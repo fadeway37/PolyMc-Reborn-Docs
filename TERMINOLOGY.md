@@ -26,3 +26,8 @@ The table keeps recurring words consistent; it does not replace the plain-langua
 | support bundle | 支持包 | A local, sanitized archive of configuration and diagnostic reports for troubleshooting. |
 | release candidate | 发布候选版 | A pre-release intended for evaluation, not a stable release promise. |
 | `FULL_FOR_TESTED_SCOPE` | 已完整覆盖测试范围 | Every scenario explicitly listed in that test scope passed; nothing outside it is implied. |
+
+The table is for consistency behind the scenes. Reader-facing pages should not
+lead with internal labels when a common phrase works. Say "client" rather than
+"clean test client", and explain "shown in a simpler form" before introducing
+`DEGRADED` or `FALLBACK`.

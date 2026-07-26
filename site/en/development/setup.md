@@ -1,6 +1,6 @@
 # Development setup
 
-Writing an adapter for PolyMc Reborn? An adapter is a small server-side mod that tells PolyMc Reborn how to present content it knows about. Here's how to set up your dev environment.
+An adapter is a small server-side mod that fills in content PolyMc Reborn cannot yet recognise automatically. This page starts with building the project and prepares an environment for writing and testing one.
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ java -version
 ./gradlew build
 ```
 
-If `java -version` says 25, the toolchain resolves, and the build completes, you're ready.
+When Java reports 25, Gradle finds the toolchain, and the build completes, the environment is ready.
 
 ## Add the API dependency
 
@@ -53,9 +53,9 @@ In `fabric.mod.json`, declare your mod as server-side and register under the Pol
 
 ## Implement the entrypoint
 
-Create a class that implements `PolyMcRebornEntrypoint`. Providers, resource contributors, GUI adapters, and entity adapters all register during their callbacks — before the plan freezes. A command can't add them after startup.
+Create a class that implements `PolyMcRebornEntrypoint`. Providers, resources, GUI adapters, and entity adapters register during startup callbacks. Once the server has analysed its content, those choices stay fixed, so online commands inspect them rather than adding adapters.
 
-?> Registration is front-loaded during init for a reason. Changing the carrier for an item already in someone's inventory would make different players see different things. The plan freezes once, intentionally.
+Registration happens during startup so that one item always has one client form. If it could change after players joined, two clients might see different results for the same object.
 
 ## What to read next
 

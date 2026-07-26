@@ -1,49 +1,61 @@
 # 常见问题
 
-## PolyMc Reborn 能让所有 Fabric 模组对原版客户端可用吗？
+## 玩家需要安装模组吗？
 
-不能。它可以自动投影许多物品、可解析方块模型、合格槽位菜单、语义实体替身、配方、声音、粒子和效果，也会保护模组自带的 Polymer 支持。但任意渲染程序、动画图、自定义控件、未知数据包语义和没有安全原版形式的内容仍需要客户端代码或显式 Adapter。先看 `/pmcr report`，再测试具体玩法路径。
+不需要。玩家使用匹配的 Minecraft 客户端加入即可，服务器上的 Farmer's Delight、Polymer 和 PolyMc Reborn 都不用装到客户端。第一次连接时需要接受服务器资源包，资源包负责名字、贴图和模型。
 
-## 我现在就能下载安装吗？
+## 能让所有 Fabric 模组都直接使用吗？
 
-可以。只从[官方 0.9.0 发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/tag/v0.9.0%2B26.1.2)下载 `polymc-reborn-0.9.0+26.1.2.jar`，先备份服务器，并在用于生产服前测试你的确切模组组合和玩法路径。正式版不等于对所有模组的通用兼容承诺；别去镜像转载站找同名文件。
+目前还不能。常见物品、可转换的方块模型、容器菜单、原版形象的实体、配方、声音、粒子和效果都有通用处理方式，但自定义渲染、动画、特殊界面和模组自己的客户端网络逻辑可能需要额外支持。
 
-## 我的玩家需要安装什么吗？
+与其只看“支持”两个字，更实用的方法是列出服务器会用到的玩法，然后逐项试玩。参见[目前有哪些限制](known-limitations.md)。
 
-不需要。玩家用普通、没装模组的 Minecraft `26.1.2` 加入就好。服务器端负责翻译。他们需要接受生成的资源包（默认 `REQUIRED` 策略下）。
+## 从哪里下载？
+
+从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。适配器开发者才需要旁边的 API JAR；普通服务器不用安装它。`SHA256SUMS` 可用于核对下载。
 
 ## PolyMc Reborn 和 Polymer 有什么区别？
 
-**Polymer** 是后端——它创建原版友好的客户端覆盖层和资源包。**PolyMc Reborn** 坐在上面，增加了规划层：决定每项内容用哪个 Polymer 策略、处理兼容规则、持久化映射、提供报告和诊断。
+Polymer 负责把服务端内容呈现成客户端能认识的形式。PolyMc Reborn 在它之上决定每项内容该采用哪种方式，并保存这些选择、生成报告和提供恢复工具。
 
-可以这样理解：Polymer 做实际的翻译工作。PolyMc Reborn 决定*翻译什么*和*怎么翻译*。
+可以简单理解为：Polymer 负责实际展示，Reborn 负责分析和安排。
 
-## 我能从原 PolyMc 迁移过来吗？
+## 怎么知道某个物品能不能用？
 
-PolyMc Reborn Fork 自 TheEpicBlock/PolyMc，为更新的 Minecraft 世代重新构建。有一个旧版 API 桥接可以接受移植的旧注册代码（报告中显示为 `LEGACY`）。但你不能直接把旧 PolyMc JAR 丢进去——需要用 Java 25、官方映射和当前 API 重新编译。详见[旧版迁移指南](../development/legacy-api.md)。
+在服务器上运行：
 
-## PolyMc-Extra 呢？
+```
+/pmcr why <registry-id>
+```
 
-那是独立的项目，明确不兼容。别和 PolyMc Reborn 一起装——会冲突。
+例如 `/pmcr why farmersdelight:tomato`。命令会说明它使用了明确规则、自动识别还是较简单的外形。然后实际获取、使用、丢出并重新连接一次。只要行为和保存都正常，外观有所简化不一定是问题。
 
-## 怎么知道某个具体物品能不能用？
+如果结果是 `UNSUPPORTED`，表示目前没有可靠的客户端形式；如果是 `ERROR`，请先查看日志和报告。
 
-在你的服务器上跑 `/pmcr why <registry-id>`。输出会告诉你确切的状态和哪个 provider 的决策胜出。然后端到端测试：给予、使用、丢/捡、断线、重连。`FALLBACK` 状态配上正常行为是可以的。`UNSUPPORTED` 就是不行——别硬来。
+## 资源包能解决哪些问题？
 
-## 资源包能解决所有问题吗？
+资源包能补上名字、贴图和模型。它不能补上模组自己的程序逻辑，所以无法单独修复错误交互、自定义界面或特殊实体行为。
 
-不能。资源包处理的是名字、贴图和模型。它修不了缺失的行为、坏的交互或 `UNSUPPORTED` 的内容。如果物品状态是 `UNSUPPORTED`，怎么调资源包都没用。
+## 拒绝资源包会怎样？
 
-## 如果玩家拒绝资源包会怎样？
+默认的 `REQUIRED` 策略会中止连接。改成 `OPTIONAL` 后可以进入服务器，但不少内容会显示成没有正确名字或模型的原版替身。`DISABLED` 则不会发送资源包。
 
-默认 `REQUIRED` 下，他们连不上。`OPTIONAL` 下可以进，但物品会显示光秃秃的原版载体，名字和模型缺失。`DISABLED` 下根本不提供资源包。
+## 服务器已经正常启动，为什么内容还是有问题？
 
-## 服务器启动正常但内容不工作——为什么？
+启动成功说明服务器完成了分析，并不代表每个玩法都已经试过。对出问题的具体物品、方块、界面或实体运行 `/pmcr why`，再按实际操作复现一次。需要总览时再使用 `/pmcr report`。
 
-服务器干净启动只证明兼容计划生成了——不证明每个物品在实际使用中都正常。你需要测试具体内容：给予物品、放置方块、检查 GUI、测试实体、断线重连。运行 `/pmcr report` 检查 `UNSUPPORTED` 或 `ERROR` 条目。
+## 可以从原 PolyMc 迁移吗？
 
-## 去哪里报告 Bug？
+可以迁移源码，但旧 JAR 不能直接加载。适配器需要针对 Java 25、Minecraft 26.1.2 的官方映射和当前 Reborn API 重新编译。详细步骤见[迁移旧版 API](../development/legacy-api.md)。
 
-- 文档问题 → [文档仓库](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
-- 产品 Bug → [产品仓库](https://github.com/fadeway37/PolyMc-Reborn/issues)
-- 安全漏洞 → [私有公告](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)——不要公开
+## PolyMc-Extra 可以一起装吗？
+
+不可以。它是独立项目，并且与 Reborn 的注册方式冲突。
+
+## 在哪里反馈问题？
+
+- 文档问题：[文档仓库 Issues](https://github.com/fadeway37/PolyMc-Reborn-Docs/issues)
+- 产品问题：[产品仓库 Issues](https://github.com/fadeway37/PolyMc-Reborn/issues)
+- 安全漏洞：[私有安全公告](https://github.com/fadeway37/PolyMc-Reborn/security/advisories/new)
+
+安全漏洞请使用私有渠道；普通问题可以先看[如何求助](../troubleshooting/ask-for-help.md)，里面有一份容易复现的报告模板。

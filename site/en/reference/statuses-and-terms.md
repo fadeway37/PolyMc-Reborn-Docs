@@ -1,27 +1,27 @@
 # Statuses and terms
 
-A **status** explains how one piece of content was mapped to a client form. It's a label for a single registry entry — not a grade for an entire mod.
+`/pmcr why` and compatibility reports show labels such as `NATIVE` and `FALLBACK`. Each status only explains the presentation chosen for **one piece of content**; it is not a score for the entire mod.
 
 ## Statuses
 
 | Status | What it means | Example |
 |---|---|---|
-| `NATIVE` | The content mod already provides Polymer behavior. Protected by default. | A Polymer-aware item keeps its own form. |
-| `EXPLICIT` | A purpose-built adapter picked a tested choice. | Your CompatibilityProvider maps one material item. |
+| `NATIVE` | The content mod provides its own Polymer presentation. | A Polymer-aware item keeps its own form. |
+| `EXPLICIT` | A registered adapter made a direct choice for this content. | A CompatibilityProvider maps one material item. |
 | `LEGACY` | A ported old PolyMc registration provided the candidate. | Recompiled `registerItemPoly` feeds the bridge. |
 | `PROFILE` | A data-only JSON profile matched. | One exact ID classified as food. |
-| `HEURISTIC` | An automatic rule recognized a safe pattern. | A simple known item gets a semantic category. |
-| `FALLBACK` | A conservative last-resort vanilla form. | Item looks plain but keeps server identity and behavior. |
-| `UNSUPPORTED` | No safe form — refused to guess. | A custom screen needs unavailable client code. |
-| `ERROR` | Planning failed for this entry. | Invalid decision data couldn't be applied. |
+| `HEURISTIC` | Automatic analysis recognised a known pattern. | A simple item is recognised as food or a tool. |
+| `FALLBACK` | A simpler vanilla form is used. | The item looks plain but keeps its server identity and behaviour. |
+| `UNSUPPORTED` | No reliable client form exists yet. | A custom screen needs client code. |
+| `ERROR` | Processing failed for this entry. | Invalid decision data could not be applied. |
 
-## Provider precedence
+## When several rules match
 
 When multiple providers propose decisions, this order decides the winner:
 
 `NATIVE` > `ADMIN_FORCE` > `EXPLICIT` > `LEGACY` > `PROFILE` > `HEURISTIC` > `FALLBACK` > `UNSUPPORTED`
 
-Native Polymer wins unless you've enabled both the global gate (`override_native_polymer: true`) and a narrow authorizing rule.
+Entries farther left take priority. A mod's own Polymer presentation is retained by default and is only replaced when `override_native_polymer` is enabled together with a specific narrow rule.
 
 ## Key terms
 
