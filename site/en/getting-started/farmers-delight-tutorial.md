@@ -1,6 +1,8 @@
 # Farmer's Delight Refabricated walkthrough
 
-This walkthrough installs Farmer's Delight Refabricated on the server and then joins with a Minecraft client that does not have the server-side mods installed. By the end, you will know whether the resource pack arrived, whether a Tomato works, and how to check the other parts of the mod that matter to your server.
+This walkthrough uses Farmer's Delight Refabricated as a complete example of installing a content mod, building the resource pack, and trying it in game. The same approach works when you evaluate another content mod: install it on a test server, join from a client without that content mod, and check the gameplay your server will actually use. Replace the file names, registry IDs, and test cases below with the ones that belong to the mod you are evaluating.
+
+The example installs Farmer's Delight Refabricated on the server and then joins with a Minecraft client that does not have the server-side mods installed. By the end, you will know whether the resource pack arrived, whether a Tomato works, and how to check the other parts of the mod that matter to your server.
 
 It helps to set expectations first. As of 0.9, common items, crops, cutting boards, cabinets, cooking pots, and feasts have usable server-side paths. The overall experience still should not be treated as nearly identical to installing Farmer's Delight on the client. Some visual details, special screens, entities, and less common interactions may be simplified or not covered yet. Trying the gameplay your server actually uses remains the best compatibility test.
 
