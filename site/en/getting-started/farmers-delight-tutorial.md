@@ -4,7 +4,14 @@ This walkthrough uses Farmer's Delight Refabricated as a complete example of ins
 
 The example installs Farmer's Delight Refabricated on the server and then joins with a Minecraft client that does not have the server-side mods installed. By the end, you will know whether the resource pack arrived, whether a Tomato works, and how to check the other parts of the mod that matter to your server.
 
-It helps to set expectations first. As of 0.9, common items, crops, cutting boards, cabinets, cooking pots, and feasts have usable server-side paths. The overall experience still should not be treated as nearly identical to installing Farmer's Delight on the client. Some visual details, special screens, entities, and less common interactions may be simplified or not covered yet. Trying the gameplay your server actually uses remains the best compatibility test.
+It helps to set expectations first. Common items, crops, cutting boards,
+cabinets, cooking pots, feasts, Canvas Signs, and several visual feedback
+paths have useful server-side presentations. The overall experience still
+should not be treated as nearly identical to installing Farmer's Delight on
+the client. Some block collision, effect icons, special screens, particle
+motion, and less common interactions may be simplified or not covered yet.
+Trying the gameplay your server actually uses remains the best compatibility
+test.
 
 ## Prepare a test server
 
@@ -108,10 +115,17 @@ The Tomato is only a small check. Before opening a server with Farmer's Delight,
 - place a cutting board, process food with a knife, and check durability;
 - open a cabinet and move items;
 - add ingredients and containers to a cooking pot, watch progress, and take the result;
+- put items into a basket or skillet and check that the visible item follows
+  the real stored stack;
 - place a feast, take each serving, and check the empty container;
 - write on both faces of a Canvas Sign and confirm its text still updates after
   reconnecting; plain content should remain, while rich formatting and click
   actions may be simplified;
+- trigger steam, sparkle, and similar feedback and check that the particle uses
+  its own artwork without a missing-texture square; custom motion can still
+  differ from a modded client;
+- if you use throwable food, check its visible item, movement, hit result, and
+  dropped or applied result separately;
 - leave and rejoin, then check block state, inventory contents, and the resource pack again.
 
 These are common routes, not a complete compatibility list. Add automation, unusual recipes, entities, or specific block states when they matter to your server.

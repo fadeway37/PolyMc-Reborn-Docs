@@ -34,7 +34,11 @@ For example, `/pmcr why farmersdelight:tomato`. It explains whether the item use
 
 ## What can the resource pack fix?
 
-The resource pack supplies names, textures, and models. It cannot provide a mod's program logic, so it cannot by itself repair an incorrect interaction, custom screen, or special entity behaviour.
+The resource pack supplies names, textures, models, sign sheets, and standard
+particle frames. Reborn can arrange those resources into several generic
+presentations, but the pack cannot provide a mod's Java logic. It therefore
+cannot by itself repair an incorrect interaction, custom screen, special
+entity behaviour, or a particle whose movement lives entirely in client code.
 
 ## What happens if a player declines the resource pack?
 
