@@ -5,7 +5,7 @@ PolyMc Reborn 第一次启动时，会按顺序做几件事：读取你的配置
 ## 阅读启动日志
 
 1. 启动服务器，等 "Done" 出现。
-2. 找到 `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`。这里应该与[版本要求](../reference/requirements-and-versions.md)中的版本一致。
+2. 找到 `PolyMc Reborn 0.9.1+26.1.2 initializing for Minecraft 26.1.2`。这里应该与[版本要求](../reference/requirements-and-versions.md)中的版本一致。
 3. 找 `pre-start plan registered` 和 `final plan locked` 消息。数量取决于你装的模组。
 4. 如果在 `final plan locked` *之前*看到错误，启动失败。
 
@@ -39,11 +39,11 @@ pmcr report
 pmcr pack build
 ```
 
-正常结果：`about` 返回版本信息、配置验证通过、诊断和映射状态可读、报告出现在 `reports/` 下，资源包构建返回 SHA-256 和条目数。
+正常结果：`about` 返回版本信息、配置验证通过、诊断和映射状态可读、报告出现在 `reports/` 下，资源包构建返回内容 UUID、SHA-1、SHA-256 和下载地址。
 
 ## 连接客户端
 
-用 Minecraft `26.1.2` 客户端连接并接受资源包。客户端不需要安装服务器上的内容模组。
+用 Minecraft `26.1.2` 客户端连接并接受资源包。客户端不需要安装服务器上的内容模组。如果玩家不在服务器这台电脑上，先确认 `resource_pack_host.public_base_url` 从玩家网络可以访问。
 
 ?> 默认 `REQUIRED` 策略下，拒绝资源包就进不了。`OPTIONAL` 下玩家能进，但物品可能显示为无名字无模型的原始替身。
 

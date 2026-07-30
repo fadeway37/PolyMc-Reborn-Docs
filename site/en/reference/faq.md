@@ -12,7 +12,7 @@ Rather than relying on the word "supported", list the gameplay your server will 
 
 ## Where do I download it?
 
-Download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). The API JAR beside it is for adapter developers; an ordinary server does not install it. Use `SHA256SUMS` if you want to verify the download.
+Download `polymc-reborn-0.9.1+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). The API JAR beside it is for adapter developers; an ordinary server does not install it. Use `SHA256SUMS` if you want to verify the download.
 
 ## What is the difference between PolyMc Reborn and Polymer?
 

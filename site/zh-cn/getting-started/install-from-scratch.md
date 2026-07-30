@@ -7,7 +7,7 @@
 - **Java 25**（64 位）。先跑 `java -version` 确认。如果不是 25，先搞定这个。
 - [Fabric 安装器](https://fabricmc.net/use/server/)——选服务端选项。
 - **Fabric API** `0.155.2+26.1.2` 和 **Polymer** `0.16.5+26.1.2`——从各自 Modrinth 页面下载。
-- **PolyMc Reborn** `0.9.0+26.1.2`——从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。
+- **PolyMc Reborn** `0.9.1+26.1.2`——从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.1+26.1.2.jar`。
 - 一个 Minecraft `26.1.2` 客户端，用来测试连接；它不需要安装服务器模组。
 
 ## 第一步：创建服务器目录
@@ -50,7 +50,7 @@ java -version
 mods/
 ├── fabric-api-0.155.2+26.1.2.jar
 ├── polymer-bundled-0.16.5+26.1.2.jar
-└── polymc-reborn-0.9.0+26.1.2.jar
+└── polymc-reborn-0.9.1+26.1.2.jar
 ```
 
 Polymer bundled JAR 包含了 `polymer-core`、`polymer-blocks`、`polymer-resource-pack`、`polymer-virtual-entity` 和 `polymer-registry-sync-manipulator`——PolyMc Reborn 需要从 Polymer 拿的全部模块。

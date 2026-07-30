@@ -17,10 +17,10 @@ Make a copy of your server instead of using a live world for the first attempt. 
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` (bundled JAR) |
-| PolyMc Reborn | `0.9.0+26.1.2` |
+| PolyMc Reborn | `0.9.1+26.1.2` |
 | Farmer's Delight Refabricated | `26.1-3.6.7+refabricated` |
 
-Download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest PolyMc Reborn release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). Get Farmer's Delight Refabricated from its [Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated) and choose the Fabric file named `FarmersDelight-26.1-3.6.7+refabricated.jar`.
+Download `polymc-reborn-0.9.1+26.1.2.jar` from the [latest PolyMc Reborn release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). Get Farmer's Delight Refabricated from its [Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated) and choose the Fabric file named `FarmersDelight-26.1-3.6.7+refabricated.jar`.
 
 To confirm that your Farmer's Delight download is the same file used by this walkthrough, check its SHA-256:
 
@@ -48,7 +48,7 @@ Stop the server and put these files in `mods/`:
 mods/
 ├── fabric-api-0.155.2+26.1.2.jar
 ├── polymer-bundled-0.16.5+26.1.2.jar
-├── polymc-reborn-0.9.0+26.1.2.jar
+├── polymc-reborn-0.9.1+26.1.2.jar
 └── FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 

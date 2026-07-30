@@ -12,7 +12,7 @@
 
 ## 从哪里下载？
 
-从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。适配器开发者才需要旁边的 API JAR；普通服务器不用安装它。`SHA256SUMS` 可用于核对下载。
+从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.1+26.1.2.jar`。适配器开发者才需要旁边的 API JAR；普通服务器不用安装它。`SHA256SUMS` 可用于核对下载。
 
 ## PolyMc Reborn 和 Polymer 有什么区别？
 

@@ -35,7 +35,7 @@ java -version
 
 ```groovy
 dependencies {
-    compileOnly 'io.github.polymcreborn:polymc-reborn-api:0.9.0+26.1.2'
+    compileOnly 'io.github.polymcreborn:polymc-reborn-api:0.9.1+26.1.2'
 }
 ```
 

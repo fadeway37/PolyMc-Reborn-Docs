@@ -36,9 +36,9 @@ PolyMc Reborn 让你的 Fabric 服务器保留真实的模组物品、方块和�
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` |
-| PolyMc Reborn | `0.9.0+26.1.2` |
+| PolyMc Reborn | `0.9.1+26.1.2` |
 
-从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。发布页同时提供 `SHA256SUMS`，可以用来确认文件没有损坏或被替换。
+从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.1+26.1.2.jar`。发布页同时提供 `SHA256SUMS`，可以用来确认文件没有损坏或被替换。
 
 ## 项目背景
 

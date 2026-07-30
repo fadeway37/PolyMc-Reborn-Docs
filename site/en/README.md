@@ -36,9 +36,9 @@ Read [known limitations](reference/known-limitations.md) before planning a publi
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` |
-| PolyMc Reborn | `0.9.0+26.1.2` |
+| PolyMc Reborn | `0.9.1+26.1.2` |
 
-Download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). The release also includes `SHA256SUMS` so you can confirm that the file was downloaded intact.
+Download `polymc-reborn-0.9.1+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). The release also includes `SHA256SUMS` so you can confirm that the file was downloaded intact.
 
 ## Project background
 

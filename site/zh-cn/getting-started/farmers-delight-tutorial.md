@@ -17,10 +17,10 @@
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2`（bundled JAR） |
-| PolyMc Reborn | `0.9.0+26.1.2` |
+| PolyMc Reborn | `0.9.1+26.1.2` |
 | Farmer's Delight Refabricated | `26.1-3.6.7+refabricated` |
 
-从 [PolyMc Reborn 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。Farmer's Delight Refabricated 从它的 [Modrinth 页面](https://modrinth.com/mod/farmers-delight-refabricated)下载，选择 Fabric 文件 `FarmersDelight-26.1-3.6.7+refabricated.jar`。
+从 [PolyMc Reborn 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.1+26.1.2.jar`。Farmer's Delight Refabricated 从它的 [Modrinth 页面](https://modrinth.com/mod/farmers-delight-refabricated)下载，选择 Fabric 文件 `FarmersDelight-26.1-3.6.7+refabricated.jar`。
 
 如果你想确认下载的 Farmer's Delight 文件与本教程使用的是同一份，它的 SHA-256 是：
 
@@ -48,7 +48,7 @@ sha256sum FarmersDelight-26.1-3.6.7+refabricated.jar
 mods/
 ├── fabric-api-0.155.2+26.1.2.jar
 ├── polymer-bundled-0.16.5+26.1.2.jar
-├── polymc-reborn-0.9.0+26.1.2.jar
+├── polymc-reborn-0.9.1+26.1.2.jar
 └── FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
