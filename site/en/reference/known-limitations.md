@@ -8,6 +8,7 @@ This page is not a failure list. It is a guide to what usually works directly an
 
 - ordinary items and common food, tool, and equipment properties;
 - blocks and state changes that can be expressed with vanilla models;
+- live plain text on Mod block entities that follow the vanilla sign contract;
 - menus shaped like familiar vanilla containers;
 - entities that can use a vanilla appearance;
 - names, textures, models, sounds, particles, effects, and displayable recipes.
@@ -16,7 +17,7 @@ The real items and game logic remain on the server. A vanilla item or block show
 
 ## Where the experience can differ from a modded client
 
-**Visuals may be simpler.** A resource pack can provide names, textures, and models, but it cannot run a mod's own renderer, animation, shader, or block-entity rendering code. Complex blocks may also need a close vanilla collision shape rather than an exact one.
+**Visuals may be simpler.** A resource pack can provide names, textures, and models; conventional inventories and text inherited from vanilla signs also have generic presentations. It cannot run a mod's own renderer, animation, shader, or arbitrary block-entity rendering code. Complex blocks may also need a close vanilla collision shape rather than an exact one. Sign text keeps its plain content and line layout, but click actions, hover events, and complex formatting are not forwarded.
 
 **Special screens may keep only their core function.** Menus that resemble vanilla containers can be translated, and progress can be shown in a small read-only area. Custom buttons, drawing code, and unusual interactions may not carry over.
 
@@ -26,7 +27,7 @@ The real items and game logic remain on the server. A vanilla item or block show
 
 ## Farmer's Delight today
 
-As of 0.9, many practical routes work for common Farmer's Delight Refabricated items, crops, cutting boards, cabinets, cooking pots, and feasts. It still cannot be promised as nearly identical to installing Farmer's Delight on the client. Some block shapes and collision, special visuals, automation routes, entities, and less common interactions need more work or individual testing.
+Many practical routes work for common Farmer's Delight Refabricated items, crops, cutting boards, cabinets, cooking pots, feasts, and Canvas Sign text. It still cannot be promised as nearly identical to installing Farmer's Delight on the client. Some block shapes and collision, special visuals, automation routes, entities, and less common interactions need more work or individual testing.
 
 If you plan to use the mod regularly, start with the [Farmer's Delight walkthrough](../getting-started/farmers-delight-tutorial.md), then try the recipes, machines, and blocks your players will actually use.
 

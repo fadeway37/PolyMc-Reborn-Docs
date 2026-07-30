@@ -109,6 +109,9 @@ The Tomato is only a small check. Before opening a server with Farmer's Delight,
 - open a cabinet and move items;
 - add ingredients and containers to a cooking pot, watch progress, and take the result;
 - place a feast, take each serving, and check the empty container;
+- write on both faces of a Canvas Sign and confirm its text still updates after
+  reconnecting; plain content should remain, while rich formatting and click
+  actions may be simplified;
 - leave and rejoin, then check block state, inventory contents, and the resource pack again.
 
 These are common routes, not a complete compatibility list. Add automation, unusual recipes, entities, or specific block states when they matter to your server.
