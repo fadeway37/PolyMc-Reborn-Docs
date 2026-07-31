@@ -12,7 +12,7 @@
 
 ## 从哪里下载？
 
-从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.0+26.1.2.jar`。适配器开发者才需要旁边的 API JAR；普通服务器不用安装它。`SHA256SUMS` 可用于核对下载。
+从 [GitHub 最新发布页面](https://github.com/fadeway37/PolyMc-Reborn/releases/latest)下载 `polymc-reborn-0.9.1+26.1.2.jar`。适配器开发者才需要旁边的 API JAR；普通服务器不用安装它。`SHA256SUMS` 可用于核对下载。
 
 ## PolyMc Reborn 和 Polymer 有什么区别？
 
@@ -34,7 +34,9 @@ Polymer 负责把服务端内容呈现成客户端能认识的形式。PolyMc Re
 
 ## 资源包能解决哪些问题？
 
-资源包能补上名字、贴图和模型。它不能补上模组自己的程序逻辑，所以无法单独修复错误交互、自定义界面或特殊实体行为。
+资源包能补上名字、贴图、模型、告示牌牌面和标准粒子帧，Reborn 也能把这些
+资源组织成几种通用展示。不过，资源包不能补上模组自己的 Java 逻辑，因此无法
+单独修复错误交互、自定义界面、特殊实体行为，或完全由客户端代码控制的粒子运动。
 
 ## 拒绝资源包会怎样？
 

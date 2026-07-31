@@ -5,7 +5,7 @@ When PolyMc Reborn starts for the first time, it does a few things in order: rea
 ## Read the startup log
 
 1. Start the server and wait for "Done".
-2. Find `PolyMc Reborn 0.9.0+26.1.2 initializing for Minecraft 26.1.2`. It should match the [version requirements](../reference/requirements-and-versions.md).
+2. Find `PolyMc Reborn 0.9.1+26.1.2 initializing for Minecraft 26.1.2`. It should match the [version requirements](../reference/requirements-and-versions.md).
 3. Look for `pre-start plan registered` and `final plan locked`. Expect to see several of each, depending on your mods.
 4. If you see an error *before* `final plan locked`, the start failed.
 
@@ -39,11 +39,11 @@ pmcr report
 pmcr pack build
 ```
 
-Expected results: `about` responds with version info, config validation passes, diagnostics and mapping status return readable output, reports appear under `reports/`, and pack build returns a SHA-256 plus entry count.
+Expected results: `about` responds with version info, config validation passes, diagnostics and mapping status return readable output, reports appear under `reports/`, and pack build returns a content UUID, SHA-1, SHA-256, and download address.
 
 ## Connect from the client
 
-Join from a Minecraft `26.1.2` client and accept the resource pack. The server's content mods do not need to be installed there.
+Join from a Minecraft `26.1.2` client and accept the resource pack. The server's content mods do not need to be installed there. If the player is not on the server computer, first confirm that `resource_pack_host.public_base_url` is reachable from the player's network.
 
 ?> Under the default `REQUIRED` policy, refusing the pack stops the connection. Under `OPTIONAL`, the player stays connected but items may show plain carriers with missing names or models.
 

@@ -20,7 +20,7 @@ java -version
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` |
-| PolyMc Reborn | `0.9.0+26.1.2` |
+| PolyMc Reborn | `0.9.1+26.1.2` |
 
 替换版本不匹配的 JAR。Fabric 的版本检查是在提醒真实依赖差异，修改模组元数据并不能补上缺失的 API。
 

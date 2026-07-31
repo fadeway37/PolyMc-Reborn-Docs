@@ -7,7 +7,7 @@ Building your first server? This guide starts with an empty directory and takes 
 - **Java 25** (64-bit). Run `java -version` to check. If it says anything else, fix that first.
 - The [Fabric installer](https://fabricmc.net/use/server/) — choose the server option.
 - **Fabric API** `0.155.2+26.1.2` and **Polymer** `0.16.5+26.1.2` — grab these from their official Modrinth pages.
-- **PolyMc Reborn** `0.9.0+26.1.2` — download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest).
+- **PolyMc Reborn** `0.9.1+26.1.2` — download `polymc-reborn-0.9.1+26.1.2.jar` from the [latest GitHub release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest).
 - A Minecraft `26.1.2` client for testing the connection. It does not need the server mods.
 
 ## Step 1: Create the server directory
@@ -50,7 +50,7 @@ Create a `mods/` folder if it doesn't exist, then drop these in:
 mods/
 ├── fabric-api-0.155.2+26.1.2.jar
 ├── polymer-bundled-0.16.5+26.1.2.jar
-└── polymc-reborn-0.9.0+26.1.2.jar
+└── polymc-reborn-0.9.1+26.1.2.jar
 ```
 
 The Polymer bundled JAR includes `polymer-core`, `polymer-blocks`, `polymer-resource-pack`, `polymer-virtual-entity`, and `polymer-registry-sync-manipulator` — everything PolyMc Reborn needs from Polymer.

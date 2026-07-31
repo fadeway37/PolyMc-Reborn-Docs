@@ -4,7 +4,14 @@ This walkthrough uses Farmer's Delight Refabricated as a complete example of ins
 
 The example installs Farmer's Delight Refabricated on the server and then joins with a Minecraft client that does not have the server-side mods installed. By the end, you will know whether the resource pack arrived, whether a Tomato works, and how to check the other parts of the mod that matter to your server.
 
-It helps to set expectations first. As of 0.9, common items, crops, cutting boards, cabinets, cooking pots, and feasts have usable server-side paths. The overall experience still should not be treated as nearly identical to installing Farmer's Delight on the client. Some visual details, special screens, entities, and less common interactions may be simplified or not covered yet. Trying the gameplay your server actually uses remains the best compatibility test.
+It helps to set expectations first. Common items, crops, cutting boards,
+cabinets, cooking pots, feasts, Canvas Signs, and several visual feedback
+paths have useful server-side presentations. The overall experience still
+should not be treated as nearly identical to installing Farmer's Delight on
+the client. Some block collision, effect icons, special screens, particle
+motion, and less common interactions may be simplified or not covered yet.
+Trying the gameplay your server actually uses remains the best compatibility
+test.
 
 ## Prepare a test server
 
@@ -17,10 +24,10 @@ Make a copy of your server instead of using a live world for the first attempt. 
 | Fabric Loader | `0.19.3` |
 | Fabric API | `0.155.2+26.1.2` |
 | Polymer | `0.16.5+26.1.2` (bundled JAR) |
-| PolyMc Reborn | `0.9.0+26.1.2` |
+| PolyMc Reborn | `0.9.1+26.1.2` |
 | Farmer's Delight Refabricated | `26.1-3.6.7+refabricated` |
 
-Download `polymc-reborn-0.9.0+26.1.2.jar` from the [latest PolyMc Reborn release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). Get Farmer's Delight Refabricated from its [Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated) and choose the Fabric file named `FarmersDelight-26.1-3.6.7+refabricated.jar`.
+Download `polymc-reborn-0.9.1+26.1.2.jar` from the [latest PolyMc Reborn release](https://github.com/fadeway37/PolyMc-Reborn/releases/latest). Get Farmer's Delight Refabricated from its [Modrinth page](https://modrinth.com/mod/farmers-delight-refabricated) and choose the Fabric file named `FarmersDelight-26.1-3.6.7+refabricated.jar`.
 
 To confirm that your Farmer's Delight download is the same file used by this walkthrough, check its SHA-256:
 
@@ -48,7 +55,7 @@ Stop the server and put these files in `mods/`:
 mods/
 ├── fabric-api-0.155.2+26.1.2.jar
 ├── polymer-bundled-0.16.5+26.1.2.jar
-├── polymc-reborn-0.9.0+26.1.2.jar
+├── polymc-reborn-0.9.1+26.1.2.jar
 └── FarmersDelight-26.1-3.6.7+refabricated.jar
 ```
 
@@ -108,7 +115,17 @@ The Tomato is only a small check. Before opening a server with Farmer's Delight,
 - place a cutting board, process food with a knife, and check durability;
 - open a cabinet and move items;
 - add ingredients and containers to a cooking pot, watch progress, and take the result;
+- put items into a basket or skillet and check that the visible item follows
+  the real stored stack;
 - place a feast, take each serving, and check the empty container;
+- write on both faces of a Canvas Sign and confirm its text still updates after
+  reconnecting; plain content should remain, while rich formatting and click
+  actions may be simplified;
+- trigger steam, sparkle, and similar feedback and check that the particle uses
+  its own artwork without a missing-texture square; custom motion can still
+  differ from a modded client;
+- if you use throwable food, check its visible item, movement, hit result, and
+  dropped or applied result separately;
 - leave and rejoin, then check block state, inventory contents, and the resource pack again.
 
 These are common routes, not a complete compatibility list. Add automation, unusual recipes, entities, or specific block states when they matter to your server.
